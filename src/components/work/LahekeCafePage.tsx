@@ -19,10 +19,9 @@ import etHospitalityWorld from "../../../public/images/press/et-hospitality-worl
   `calc(<px>*var(--u))` and the layout scales with the viewport.
 
   Images are the Figma layer exports, already cropped to their Figma boxes.
-  Not exported yet (so not drawn): the logo construction grid (Group 139), the
-  hornbill mark over the coasters (Vector 2823:1711) and the "vivek-kumar" photo
-  of the closing band. The four swatch colours
-  are sampled from the brand artwork until the Figma fills are confirmed.
+  Not exported yet (so not drawn): the hornbill mark over the coasters (Vector
+  2823:1711) and the "vivek-kumar" photo of the closing band. The four swatch
+  colours are sampled from the brand artwork until the Figma fills are confirmed.
 */
 
 // String srcs are not basePath-prefixed by next/image, so prefix them here
@@ -342,8 +341,8 @@ export function LahekeCafePage() {
 /*
   Mobile frame (under md), Figma "laheke" 390 x 5946. `--u` = 1 mobile design px,
   so every coordinate below is read off the 390px PNG. Not exported yet and so
-  not drawn: the logo construction grid and the misty-hills photo of the closing band (the hornbill
-  photo stands in, as on desktop).
+  not drawn: the misty-hills photo of the closing band (the hornbill photo
+  stands in, as on desktop).
 */
 function LahekeMobile({ expanded, onToggle }: { expanded: boolean; onToggle: () => void }) {
   return (
@@ -405,6 +404,16 @@ function LahekeMobile({ expanded, onToggle }: { expanded: boolean; onToggle: () 
         <h2 className="font-cormorant text-taupe absolute top-[calc(1324*var(--u))] left-[calc(49*var(--u))] w-[calc(300*var(--u))] text-[length:calc(45*var(--u))] leading-[calc(76*var(--u))] tracking-[-0.06em]">
           Identity
         </h2>
+        {/* Figma "Group 139" (node 4118:4469): the logo on its construction grid. */}
+        <Pic
+          src="logo-construction.png"
+          alt="The Laheké Cafe logo on its construction grid"
+          width={447}
+          height={414}
+          sizes="45vw"
+          className="top-[calc(1459*var(--u))] left-[calc(112*var(--u))] h-[calc(159*var(--u))] w-[calc(171*var(--u))]"
+          imgClassName="object-contain"
+        />
         <Pic
           src="mockup-3.png"
           alt="The Laheké hornbill mark embroidered on an olive uniform"

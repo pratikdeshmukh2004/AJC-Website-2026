@@ -216,18 +216,20 @@ export const projects: Project[] = [
   },
 ];
 
-/** A track in a case-study music player. `cover` is a path under /public. */
+/** A track in a case-study music player. `cover` and `audio` are paths under /public. */
 export type PlaylistTrack = {
   title: string;
   artist: string;
   duration: string;
-  cover?: string;
+  cover: string;
+  audio: string;
 };
 
 /**
  * Farmers' House Cafe "Music Curation" playlist (Figma 2823:1543, AJC-25).
- * Only the first album cover was supplied; the others fall back to a typeset
- * sleeve until their art is exported. Full playlist:
+ * Audio: the client's files, re-encoded to 128 kbps MP3 like the Ranjit's
+ * Svaasa clips. Covers: the Figma exports (People Talking from the page frame,
+ * the rest from "Group 238", node 4301:26). Full playlist:
  * https://open.spotify.com/playlist/41rdexJ91isMLneg1KbX3F
  */
 export const farmersHousePlaylist: PlaylistTrack[] = [
@@ -236,12 +238,43 @@ export const farmersHousePlaylist: PlaylistTrack[] = [
     artist: "Robert John Ardiff",
     duration: "03:54",
     cover: "/images/projects/farmers-house-cafe/cover-people-talking.png",
+    audio: "/audio/farmers-house-cafe/people-talking.mp3",
   },
-  { title: "Vagabond", artist: "Caamp", duration: "02:09" },
-  { title: "Blackbird", artist: "The Beatles", duration: "02:18" },
-  { title: "Cheek to Cheek", artist: "Fred Astaire", duration: "03:18" },
-  { title: "Sunrise", artist: "Norah Jones", duration: "03:21" },
-  { title: "Like a River", artist: "Ocie Elliott", duration: "03:35" },
+  {
+    title: "Vagabond",
+    artist: "Caamp",
+    duration: "02:09",
+    cover: "/images/projects/farmers-house-cafe/cover-vagabond.jpg",
+    audio: "/audio/farmers-house-cafe/vagabond.mp3",
+  },
+  {
+    title: "Blackbird",
+    artist: "The Beatles",
+    duration: "02:18",
+    cover: "/images/projects/farmers-house-cafe/cover-blackbird.jpg",
+    audio: "/audio/farmers-house-cafe/blackbird.mp3",
+  },
+  {
+    title: "Cheek to Cheek",
+    artist: "Fred Astaire",
+    duration: "03:18",
+    cover: "/images/projects/farmers-house-cafe/cover-cheek-to-cheek.jpg",
+    audio: "/audio/farmers-house-cafe/cheek-to-cheek.mp3",
+  },
+  {
+    title: "Sunrise",
+    artist: "Norah Jones",
+    duration: "03:21",
+    cover: "/images/projects/farmers-house-cafe/cover-sunrise.jpg",
+    audio: "/audio/farmers-house-cafe/sunrise.mp3",
+  },
+  {
+    title: "Like a River",
+    artist: "Ocie Elliott",
+    duration: "03:35",
+    cover: "/images/projects/farmers-house-cafe/cover-like-a-river.jpg",
+    audio: "/audio/farmers-house-cafe/like-a-river.mp3",
+  },
 ];
 
 /** Look up a single project by its slug. Returns undefined when not found. */

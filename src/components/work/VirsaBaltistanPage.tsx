@@ -401,9 +401,10 @@ export function VirsaBaltistanPage() {
           <Pic
             file="identity-1.png"
             alt="A pencil sketch of the K2 summit line"
-            x={8}
+            // Figma has it at x8; run it to the page edge so no cream strip shows.
+            x={0}
             top={r(5362)}
-            w={641}
+            w={647}
             h={1133}
             ar="201 / 132"
           />
@@ -542,9 +543,10 @@ export function VirsaBaltistanPage() {
           <Pic
             file="assets-3.png"
             alt="Virsa brochures laid on autumn leaves"
-            x={20}
+            // Figma has it at x20; run it to the page edge so no cream strip shows.
+            x={0}
             top={r(12927)}
-            w={1900}
+            w={1920}
             h={1079}
             ar="369 / 207"
           />
@@ -662,9 +664,10 @@ export function VirsaBaltistanPage() {
           <Pic
             file="assets-7.png"
             alt="A Virsa tote bag hanging from a tree"
-            x={3}
+            // Figma has it at x3; start it at the page edge.
+            x={0}
             top={r(17269)}
-            w={639}
+            w={642}
             h={962}
             ar="130 / 196"
           />

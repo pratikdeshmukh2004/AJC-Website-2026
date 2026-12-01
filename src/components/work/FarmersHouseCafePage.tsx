@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { Expandable } from "@/components/ui/Expandable";
 import OptimizedImage from "@/components/ui/OptimizedImage";
 import { CanvasCopy, CanvasCredit, CanvasHeading } from "@/components/work/CanvasText";
 import { farmersHousePlaylist } from "@/config/projects";
 import { ReadMoreLabel } from "@/components/ui/ReadMoreLabel";
+import { PlaylistRecord } from "@/components/work/PlaylistRecord";
 import { VirsaSlideCarousel, type Slide } from "@/components/work/VirsaSlideCarousel";
 import { assetPath, at, cn } from "@/lib/utils";
 
@@ -25,9 +26,9 @@ import { assetPath, at, cn } from "@/lib/utils";
   they are available (same file names).
 
   Ticket comments: the player's next / previous arrows and a tap on a track
-  change the track, the album cover follows the track, and the disc spins
-  while playing. No audio files were supplied, so play / pause / stop drive the
-  disc only and the Spotify link is the way to listen.
+  change the track, the album cover follows the track, and the record spins
+  while playing. Play / pause / stop play the client's audio files; a track
+  that ends moves on to the next. The Spotify link opens the full playlist.
 */
 
 // String srcs are not basePath-prefixed by next/image, so prefix them here
@@ -52,28 +53,75 @@ export function FarmersHouseCafePage() {
   const [identityExpanded, setIdentityExpanded] = useState(false);
   const [track, setTrack] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const audioRef = useRef<HTMLAudioElement>(null);
 
   const current = farmersHousePlaylist[track];
   const count = farmersHousePlaylist.length;
-  const step = (by: number) => setTrack((i) => (i + by + count) % count);
+
+  // The player drives one <audio> element imperatively: play() has to run inside
+  // the tap itself, or iOS Safari blocks it. `playing` follows the element's own
+  // play / pause events, so the disc only turns while sound is actually playing.
+  // The src is set on first play (preload none), so the page downloads no audio
+  // until someone presses play.
+  // When play() is refused or cut short (a new src aborts it), take the state
+  // from the element: a later play() may already be running.
+  const playOrSettle = () => {
+    const audio = audioRef.current;
+    audio?.play().catch(() => setPlaying(!audio.paused));
+  };
+  const load = (index: number) => {
+    const audio = audioRef.current;
+    if (audio) audio.src = assetPath(farmersHousePlaylist[index].audio);
+    setTrack(index);
+    // A new src drops any pause event still queued, so stop the disc here; the
+    // next play event starts it again.
+    setPlaying(false);
+  };
+  const play = () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (!audio.getAttribute("src")) audio.src = assetPath(current.audio);
+    playOrSettle();
+  };
+  const pause = () => audioRef.current?.pause();
+  const stop = () => {
+    const audio = audioRef.current;
+    audio?.pause();
+    if (audio) audio.currentTime = 0;
+    if (track !== 0) load(0);
+  };
+  const select = (index: number) => {
+    if (index !== track) load(index);
+    play();
+  };
+  // The arrows change the track and keep playing if it was playing.
+  const step = (by: number) => {
+    const wasPlaying = playing;
+    load((track + by + count) % count);
+    if (wasPlaying) playOrSettle();
+  };
 
   return (
     <>
+      <audio
+        ref={audioRef}
+        preload="none"
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        onEnded={() => {
+          load((track + 1) % count);
+          playOrSettle();
+        }}
+      />
       <FarmersHouseMobile
         identityExpanded={identityExpanded}
         onToggleIdentity={() => setIdentityExpanded((prev) => !prev)}
         track={track}
         playing={playing}
-        onSelect={(i) => {
-          setTrack(i);
-          setPlaying(true);
-        }}
-        onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
-        onStop={() => {
-          setPlaying(false);
-          setTrack(0);
-        }}
+        onSelect={select}
+        onPlay={play}
+        onPause={pause}
+        onStop={stop}
         onStep={step}
       />
       <div className="bg-cream @container relative mx-auto hidden w-full max-w-[1920px] overflow-hidden [--u:calc(100cqw/1920)] md:block">
@@ -397,48 +445,15 @@ export function FarmersHouseCafePage() {
             {/* Legibility veil for the stacked layout only; Figma has none at 1920 */}
             <div aria-hidden className="absolute inset-0 bg-black/40 xl:hidden" />
 
-            {/* Record: the disc spins behind the album cover while playing */}
-            <div
-              className="relative mx-auto mt-10 aspect-[625/502] w-4/5 max-w-md xl:absolute xl:top-(--y) xl:left-(--x) xl:mx-0 xl:mt-0 xl:w-(--w) xl:max-w-none"
+            <PlaylistRecord
+              cover={current.cover}
+              title={current.title}
+              artist={current.artist}
+              playing={playing}
+              sizes="(min-width: 1920px) 501px, 60vw"
+              className="relative mx-auto mt-10 w-4/5 max-w-md xl:absolute xl:top-(--y) xl:left-(--x) xl:mx-0 xl:mt-0 xl:w-(--w) xl:max-w-none"
               style={at(291, 245, 625)}
-            >
-              <div
-                aria-hidden
-                className={cn(
-                  "absolute top-[10%] left-[32.2%] aspect-square w-[64%] animate-[spin_4s_linear_infinite] rounded-full bg-[repeating-radial-gradient(circle,#0b0b0b_0,#0b0b0b_2%,#262626_2.6%,#0b0b0b_3.2%)] motion-reduce:animate-none",
-                  !playing && "[animation-play-state:paused]",
-                )}
-              />
-              <div
-                aria-hidden
-                className="pointer-events-none absolute top-[10%] left-[32.2%] aspect-square w-[64%] rounded-full bg-[linear-gradient(200deg,transparent_45%,rgba(255,255,255,0.35)_62%,transparent_78%)]"
-              />
-              {current.cover ? (
-                <OptimizedImage
-                  key={current.cover}
-                  src={assetPath(current.cover)}
-                  alt={`Album cover: ${current.title} by ${current.artist}`}
-                  width={501}
-                  height={502}
-                  sizes="(min-width: 1920px) 501px, 60vw"
-                  className="absolute top-0 left-0 h-full w-[80.2%] object-cover"
-                />
-              ) : (
-                // No cover art supplied for this track yet: a typeset sleeve.
-                <div
-                  role="img"
-                  aria-label={`Album cover: ${current.title} by ${current.artist}`}
-                  className="font-helvetica absolute top-0 left-0 flex h-full w-[80.2%] flex-col justify-between bg-white p-[8%] font-bold tracking-[0.2em] uppercase"
-                >
-                  <span className="text-xs text-black xl:text-[length:calc(22*var(--u))]">
-                    {current.title}
-                  </span>
-                  <span className="text-xs text-[#c8961e] xl:text-[length:calc(24*var(--u))]">
-                    {current.artist}
-                  </span>
-                </div>
-              )}
-            </div>
+            />
 
             <div className="relative mt-8 flex items-center justify-center gap-6 xl:contents">
               <button
@@ -452,7 +467,7 @@ export function FarmersHouseCafePage() {
               </button>
               <button
                 type="button"
-                onClick={() => setPlaying(false)}
+                onClick={pause}
                 aria-label="Pause"
                 className="cursor-pointer transition-opacity hover:opacity-70 xl:absolute xl:top-(--y) xl:left-(--x) xl:w-(--w)"
                 style={at(420, 817, 34)}
@@ -469,7 +484,7 @@ export function FarmersHouseCafePage() {
               </button>
               <button
                 type="button"
-                onClick={() => setPlaying(true)}
+                onClick={play}
                 aria-label="Play"
                 aria-pressed={playing}
                 className="cursor-pointer transition-opacity hover:opacity-70 xl:absolute xl:top-(--y) xl:left-(--x) xl:w-(--w)"
@@ -486,10 +501,7 @@ export function FarmersHouseCafePage() {
               </button>
               <button
                 type="button"
-                onClick={() => {
-                  setPlaying(false);
-                  setTrack(0);
-                }}
+                onClick={stop}
                 aria-label="Stop"
                 className="cursor-pointer transition-opacity hover:opacity-70 xl:absolute xl:top-(--y) xl:left-(--x) xl:w-(--w)"
                 style={at(636, 817, 38)}
@@ -537,10 +549,7 @@ export function FarmersHouseCafePage() {
                 <li key={item.title}>
                   <button
                     type="button"
-                    onClick={() => {
-                      setTrack(i);
-                      setPlaying(true);
-                    }}
+                    onClick={() => select(i)}
                     aria-current={i === track ? "true" : undefined}
                     className="block w-full cursor-pointer py-2 text-left uppercase transition-opacity hover:opacity-70 xl:h-[calc(77*var(--u))] xl:py-0"
                   >
@@ -1028,43 +1037,14 @@ function FarmersHouseMobile({
             Music Curation
           </h2>
 
-          {/* Record: the disc spins behind the album cover while playing */}
-          <div className="absolute top-[calc(172*var(--u))] left-[calc(110*var(--u))] aspect-[625/502] w-[calc(202*var(--u))]">
-            <div
-              aria-hidden
-              className={cn(
-                "absolute top-[10%] left-[32.2%] aspect-square w-[64%] animate-[spin_4s_linear_infinite] rounded-full bg-[repeating-radial-gradient(circle,#0b0b0b_0,#0b0b0b_2%,#262626_2.6%,#0b0b0b_3.2%)] motion-reduce:animate-none",
-                !playing && "[animation-play-state:paused]",
-              )}
-            />
-            <div
-              aria-hidden
-              className="pointer-events-none absolute top-[10%] left-[32.2%] aspect-square w-[64%] rounded-full bg-[linear-gradient(200deg,transparent_45%,rgba(255,255,255,0.35)_62%,transparent_78%)]"
-            />
-            {current.cover ? (
-              <OptimizedImage
-                key={current.cover}
-                src={assetPath(current.cover)}
-                alt={`Album cover: ${current.title} by ${current.artist}`}
-                width={501}
-                height={502}
-                sizes="55vw"
-                className="absolute top-0 left-0 h-full w-[80.2%] object-cover"
-              />
-            ) : (
-              // No cover art supplied for this track yet: a typeset sleeve.
-              <div
-                role="img"
-                aria-label={`Album cover: ${current.title} by ${current.artist}`}
-                className="font-helvetica absolute top-0 left-0 flex h-full w-[80.2%] flex-col justify-between bg-white p-[8%] font-bold tracking-[0.2em] uppercase"
-              >
-                <span className="text-[length:calc(9*var(--u))] text-black">{current.title}</span>
-                <span className="text-[length:calc(9*var(--u))] text-[#c8961e]">
-                  {current.artist}
-                </span>
-              </div>
-            )}
-          </div>
+          <PlaylistRecord
+            cover={current.cover}
+            title={current.title}
+            artist={current.artist}
+            playing={playing}
+            sizes="55vw"
+            className="absolute top-[calc(172*var(--u))] left-[calc(110*var(--u))] w-[calc(202*var(--u))]"
+          />
 
           <button
             type="button"
