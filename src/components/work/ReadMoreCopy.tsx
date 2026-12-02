@@ -117,6 +117,11 @@ type Props = {
   lead: string[];
   /** Truncated last paragraph shown only while collapsed. */
   collapsedTail?: string;
+  /**
+   * Classes for `collapsedTail` in the collapsed preview, e.g. a mobile line
+   * clamp when the mobile frame shows less of it than desktop.
+   */
+  collapsedTailClassName?: string;
   /** Paragraphs shown only while expanded. */
   expandedTail: string[];
   expanded: boolean;
@@ -136,6 +141,7 @@ export const ReadMoreCopy = forwardRef<HTMLDivElement, Props>(function ReadMoreC
     sizeClassName = "text-[length:calc(20*var(--u))]",
     lead,
     collapsedTail,
+    collapsedTailClassName,
     expandedTail,
     expanded,
     onToggle,
@@ -163,7 +169,13 @@ export const ReadMoreCopy = forwardRef<HTMLDivElement, Props>(function ReadMoreC
         id={bodyId}
         expanded={expanded}
         collapsed={preview.map((text, i) => (
-          <p key={i} className={paragraphClass(i)}>
+          <p
+            key={i}
+            className={cn(
+              paragraphClass(i),
+              collapsedTail !== undefined && i === preview.length - 1 && collapsedTailClassName,
+            )}
+          >
             {text}
           </p>
         ))}
