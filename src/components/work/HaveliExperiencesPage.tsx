@@ -1,6 +1,10 @@
-import type { CSSProperties, ReactNode } from "react";
+"use client";
+
+import { useState, type CSSProperties, type ReactNode } from "react";
 import OptimizedImage from "@/components/ui/OptimizedImage";
 import Link from "next/link";
+import { ReadMoreCopy, useExpandReflow } from "@/components/work/ReadMoreCopy";
+import { VirsaSlideCarousel } from "@/components/work/VirsaSlideCarousel";
 import { assetPath, cn, place, u, type FrameBox } from "@/lib/utils";
 
 /*
@@ -22,26 +26,18 @@ import { assetPath, cn, place, u, type FrameBox } from "@/lib/utils";
 */
 
 const IMG = assetPath("/images/projects/haveli-experiences");
+/** Films shared with the Haveli Dharampura page. */
+const VIDEO = assetPath("/images/projects/haveli-experiences/videos");
+/** Films added for this page (large originals; posters live under IMG/film). */
+const FILM = assetPath("/videos/haveli-experiences");
+/** The client's "6 - Cocktail Tiles" set (646 x 966 each). */
+const TILES = assetPath("/images/projects/haveli-experiences/cocktail-tiles");
 
 /** `sizes` for an image `d` px wide in the 1920 frame and `m` px wide in the 390 one. */
 const sizesFor = (d: number, m: number) =>
   `(min-width: 1920px) ${Math.ceil(d)}px, (min-width: 80rem) ${+((d / 1920) * 100).toFixed(2)}vw, ${Math.ceil((m / 390) * 640)}px`;
 
 type Box = Required<FrameBox>;
-
-/** White play triangle (Figma Polygon), rotated to point right. */
-function PlayTriangle({ d, m }: { d: FrameBox; m: FrameBox }) {
-  return (
-    <div
-      className="absolute top-(--my) left-(--mx) flex size-(--mw) items-center justify-center xl:top-(--y) xl:left-(--x) xl:size-(--w)"
-      style={place(d, m)}
-    >
-      <svg viewBox="0 0 56.2917 48.75" className="h-full w-full rotate-90" fill="white" aria-hidden>
-        <path d="M28.1458 0L56.2917 48.75H0L28.1458 0Z" />
-      </svg>
-    </div>
-  );
-}
 
 /** A cover photo at its box in both frames; `href` makes it an external link. */
 function Pic({
@@ -159,33 +155,6 @@ function Body({
   );
 }
 
-/** Prev / next arrow beside a slider. Mobile: white, over the photo. */
-function Arrow({
-  children,
-  d,
-  m,
-  onImage = false,
-}: {
-  children: ReactNode;
-  d: FrameBox;
-  m: FrameBox;
-  /** White arrow on the photo (mobile Cocktails) rather than beside it. */
-  onImage?: boolean;
-}) {
-  return (
-    <div
-      aria-hidden
-      className={cn(
-        "font-helvetica absolute top-(--my) left-(--mx) text-[length:calc(12*var(--u))] leading-none font-bold xl:top-(--y) xl:left-(--x) xl:text-[length:calc(46*var(--u))] xl:text-[#9b9484]",
-        onImage ? "text-white" : "text-[#9b9484]",
-      )}
-      style={place(d, m)}
-    >
-      {children}
-    </div>
-  );
-}
-
 /** Team role (bold) or name (regular). Mobile 12px, desktop 20px. */
 function TeamText({
   children,
@@ -213,24 +182,6 @@ function TeamText({
   );
 }
 
-/** Desktop-only "Read more" plate + label under a copy block (no action here). */
-function ReadMoreLabel({ plateY, labelY }: { plateY: number; labelY: number }) {
-  return (
-    <>
-      <div
-        className="absolute bg-[rgba(253,251,244,0.66)] max-xl:hidden"
-        style={{ left: u(265), top: u(plateY), width: u(747), height: u(80) }}
-      />
-      <p
-        className="font-helvetica absolute text-[length:calc(20*var(--u))] leading-[normal] font-bold tracking-[calc(0.4*var(--u))] text-[#9b9484] max-xl:hidden"
-        style={{ left: u(300), top: u(labelY), width: u(677) }}
-      >
-        Read more
-      </p>
-    </>
-  );
-}
-
 /** Mobile canvas height: last element (Next Project label) plus breathing room. */
 const DESKTOP_HEIGHT = 18320;
 const MOBILE_HEIGHT = 6830;
@@ -240,14 +191,24 @@ const MOBILE_HEIGHT = 6830;
  * mobile case-study layouts (AJC-22).
  */
 export function HaveliExperiencesPage() {
+  // Slide showing in the cocktail slider; drives the title and copy beside it.
+  const [cocktail, setCocktail] = useState(0);
+  // Each Read more expands in place; the content below moves down by the overflow.
+  // Next-item tops (desktop / mobile frame): cocktails tray photo 7202 / 3022, Food films 10187 / 3936.
+  const [cocktailsExpanded, setCocktailsExpanded] = useState(false);
+  const [foodExpanded, setFoodExpanded] = useState(false);
+  const [cocktailsRef, cocktailsShift] = useExpandReflow(cocktailsExpanded, 7202, 64, 3022);
+  const [foodRef, foodShift] = useExpandReflow(foodExpanded, 10187, 64, 3936);
+  const shift = cocktailsShift + foodShift;
+
   return (
     <div className="@container relative mx-auto w-full max-w-[40rem] overflow-hidden bg-[#fdfbf4] [--u:calc(100cqw/390)] xl:max-w-[1920px] xl:[--u:calc(100cqw/1920)]">
       <div
         className="relative h-(--canvas-mh) w-full xl:h-(--canvas-h)"
         style={
           {
-            "--canvas-h": u(DESKTOP_HEIGHT),
-            "--canvas-mh": u(MOBILE_HEIGHT),
+            "--canvas-h": u(DESKTOP_HEIGHT + shift),
+            "--canvas-mh": u(MOBILE_HEIGHT + shift),
           } as CSSProperties
         }
       >
@@ -293,13 +254,30 @@ export function HaveliExperiencesPage() {
         </Body>
 
         {/* Centered portrait + play triangle */}
-        <Pic
-          src="imgScreenshot20260618At61204Pm1.png"
-          alt="Haveli interior portrait"
-          d={{ x: 719, y: 1937, w: 481, h: 859 }}
-          m={{ x: 103, y: 1296, w: 184, h: 329 }}
+        {/* Two portrait films (9:16) from the client's Haveli Experiences set,
+            played in place; the arrows step between them. */}
+        <VirsaSlideCarousel
+          label="Haveli Experiences films"
+          box={{ x: 719, y: 1937, w: 481, h: 859 }}
+          arrows={{ y: 2335, left: 254, right: 1591 }}
+          mobile={{
+            box: { x: 103, y: 1296, w: 184, h: 329 },
+            arrows: { y: 1447, left: 67, right: 311 },
+            play: 20,
+          }}
+          slides={[
+            {
+              src: `${IMG}/film/poster-9-1.jpg`,
+              alt: "Welcome at the Haveli Dharampura entrance film",
+              video: `${FILM}/9-1-Video.mp4`,
+            },
+            {
+              src: `${IMG}/film/poster-9-2.jpg`,
+              alt: "Kite flying at the Old Delhi Sundowner film",
+              video: `${FILM}/9-2-Video.mp4`,
+            },
+          ]}
         />
-        <PlayTriangle d={{ x: 945, y: 2351, w: 31 }} m={{ x: 189, y: 1454, w: 12 }} />
 
         {/* ============ FULL-BLEED PATTERN ============ */}
         <Pic
@@ -342,275 +320,353 @@ export function HaveliExperiencesPage() {
         <Heading d={{ x: 302, y: 6451, w: 827 }} m={{ x: 48, y: 2613, w: 358 }}>
           Cocktails
         </Heading>
-        <Body d={{ x: 300, y: 6895, w: 652 }} m={{ x: 59, y: 2700, w: 112 }}>
-          <p>
-            Cocktails in a Haveli is a visual narrative where our lens turns toward the quiet
-            corners of a 200-year-old haveli, where the pour of cocktails echoes softly against
-            centuries-old arches. Through shifting light and stillness, our photographer sought to
-            distill the mood of a haveli afternoon, where the past meets the modern.
-          </p>
-          <p className="mt-[1em]">
-            &ldquo;In capturing each frame, we lingered on the silhouettes of cut glass, the shadows
-            cast by filigree balconies, and the alchemy of spirits stirred amidst sandstone
-            walls.&rdquo;
-          </p>
-        </Body>
-        <ReadMoreLabel plateY={7057} labelY={7150} />
-        <Pic
-          src="imgDsc0847440.png"
-          alt="Cocktail glassware"
-          d={{ x: 1184, y: 6451, w: 458, h: 722 }}
-          m={{ x: 187, y: 2696, w: 166, h: 277 }}
+        <ReadMoreCopy
+          compactBelowXl
+          ref={cocktailsRef}
+          className="top-[calc(2700*var(--u))] left-[calc(59*var(--u))] w-[calc(112*var(--u))] xl:top-[calc(6895*var(--u))] xl:left-[calc(300*var(--u))] xl:w-[calc(652*var(--u))]"
+          sizeClassName="text-[length:calc(10*var(--u))] xl:text-[length:calc(20*var(--u))]"
+          lead={[
+            "Cocktails in a Haveli is a visual narrative where our lens turns toward the quiet corners of a 200-year-old haveli, where the pour of cocktails echoes softly against centuries-old arches. Through shifting light and stillness, our photographer sought to distill the mood of a haveli afternoon, where the past meets the modern.",
+          ]}
+          collapsedTail="“In capturing each frame, we lingered on the silhouettes of cut glass, the shadows cast by filigree balconies, and the alchemy of spirits stirred amidst sandstone walls.”"
+          expandedTail={[
+            "“In capturing each frame, we lingered on the silhouettes of cut glass, the shadows cast by filigree balconies, and the alchemy of spirits stirred amidst sandstone walls.”",
+            "The result is a visual reverie that doesn’t just document, but invites you into a moment, effortlessly poised between grandeur and a quiet unwind.",
+          ]}
+          expanded={cocktailsExpanded}
+          onToggle={() => setCocktailsExpanded((prev) => !prev)}
         />
-        <Pic
-          src="imgCocktails2.png"
-          alt="Cocktails on a tray"
-          d={{ x: 302, y: 7202, w: 858, h: 686 }}
-          m={{ x: 30, y: 3022, w: 221, h: 177 }}
-        />
-        <Pic
-          src="imgDsc0847416.png"
-          alt="Cocktail detail"
-          d={{ x: 1184, y: 7202, w: 458, h: 686 }}
-          m={{ x: 257, y: 3022, w: 118, h: 177 }}
-        />
-        <Pic
-          src="imgMockup13V41.png"
-          alt="Printed menu mockup"
-          d={{ x: 302, y: 7937, w: 646, h: 966 }}
-          m={{ x: 30, y: 3230, w: 164, h: 245 }}
-        />
-
-        {/* Prev / next arrows for the cocktails set */}
-        <Arrow onImage d={{ x: 215, y: 8388 }} m={{ x: 36, y: 3338 }}>
-          &lt;
-        </Arrow>
-        <Arrow onImage d={{ x: 1017, y: 8388 }} m={{ x: 163, y: 3338 }}>
-          &gt;
-        </Arrow>
-        <PlayTriangle d={{ x: 670, y: 8355, w: 65 }} m={{ x: 102, y: 3343, w: 20 }} />
-
-        {/* Shaam & Champagne: right-aligned beside the photo on mobile */}
-        <h3
-          className="font-cormorant absolute top-(--my) left-(--mx) w-(--mw) text-right text-[length:calc(25*var(--u))] leading-[calc(24*var(--u))] tracking-[calc(-1.5*var(--u))] text-[#7d7062] xl:top-(--y) xl:left-(--x) xl:w-(--w) xl:text-left xl:text-[length:calc(50*var(--u))] xl:leading-[calc(76*var(--u))] xl:tracking-[calc(-3*var(--u))]"
-          style={place({ x: 1000, y: 8690, w: 642 }, { x: 194, y: 3228, w: 159 })}
-        >
-          Shaam &amp; Champagne
-        </h3>
-        <Body right d={{ x: 1000, y: 8788, w: 668 }} m={{ x: 216, y: 3318, w: 137 }}>
-          A bottle rests in its bucket, flanked by fluted glasses catching the last light of day. On
-          the balcony of a 200-year-old haveli, champagne meets the stillness of Old Delhi&rsquo;s
-          grey alleys, where it is now often poured. A solemn staff member stands by — upright,
-          composed, embodying the quiet tension between heritage and hedonism, service and
-          celebration.
-        </Body>
-        {/* Tinted plate behind the portrait (desktop frame only) */}
+        {/* Everything below the Cocktails copy moves down when it is expanded. */}
         <div
-          className="absolute bg-[#d3cebf] max-xl:hidden"
-          style={{ left: u(1171), top: u(9032), width: u(483), height: u(711) }}
-        />
-        {/* Desktop: beside Shaam & Champagne. Mobile: beside the Food copy. */}
-        <Pic
-          src="imgDsc0847415.png"
-          alt="Champagne on the balcony"
-          d={{ x: 1172, y: 9026, w: 481, h: 722 }}
-          m={{ x: 187, y: 3613, w: 165, h: 277 }}
-        />
+          className="absolute top-0 left-0 h-0 w-full transition-transform duration-500 ease-out"
+          style={{ transform: `translateY(${u(cocktailsShift)})` }}
+        >
+          <Pic
+            src="imgDsc0847440.png"
+            alt="Cocktail glassware"
+            d={{ x: 1184, y: 6451, w: 458, h: 722 }}
+            m={{ x: 187, y: 2696, w: 166, h: 277 }}
+          />
+          <Pic
+            src="imgCocktails2.png"
+            alt="Cocktails on a tray"
+            d={{ x: 302, y: 7202, w: 858, h: 686 }}
+            m={{ x: 30, y: 3022, w: 221, h: 177 }}
+          />
+          <Pic
+            src="imgDsc0847416.png"
+            alt="Cocktail detail"
+            d={{ x: 1184, y: 7202, w: 458, h: 686 }}
+            m={{ x: 257, y: 3022, w: 118, h: 177 }}
+          />
+          {/* Cocktail tiles slider (client's "6 - Cocktail Tiles" set): the three
+            cover tiles play their films in place. On mobile the arrows sit over
+            the photo. */}
+          <VirsaSlideCarousel
+            label="Cocktails of the haveli"
+            onChange={setCocktail}
+            box={{ x: 302, y: 7937, w: 646, h: 966 }}
+            arrows={{ y: 8388, left: 215, right: 1017 }}
+            mobile={{
+              box: { x: 30, y: 3230, w: 164, h: 245 },
+              arrows: { y: 3338, left: 36, right: 163 },
+              play: 20,
+              arrowsOnImage: true,
+            }}
+            slides={[
+              {
+                src: `${TILES}/6-1.jpg`,
+                alt: "Shaam & Champagne on the haveli balcony",
+                video: `${VIDEO}/${encodeURIComponent("Shaam & Champagne.mp4")}`,
+              },
+              { src: `${TILES}/6-2.png`, alt: "Lal Quila cocktail framed in a mirror" },
+              { src: `${TILES}/6-3.png`, alt: "Whisky outside an Old Delhi breakfast shop" },
+              {
+                src: `${TILES}/6-4.png`,
+                alt: "A City in Motion: whisky held up as a rickshaw passes",
+                video: `${VIDEO}/6-4-Video.mp4`,
+              },
+              { src: `${TILES}/6-5.png`, alt: "Kesari cocktail raised in the courtyard" },
+              {
+                src: `${TILES}/6-6.png`,
+                alt: "Stir of the Gin beneath the haveli arches",
+                video: `${VIDEO}/${encodeURIComponent("Gin & Tonic.mp4")}`,
+              },
+              { src: `${TILES}/6-7.png`, alt: "The Haveli Wine under a jharokha" },
+              { src: `${TILES}/6-8.png`, alt: "Indian Summer cocktail with a chilli-salt rim" },
+            ]}
+          />
+          {/* Title and copy beside the slider follow the slide showing. */}
+          <h3
+            className="font-cormorant absolute top-(--my) left-(--mx) w-(--mw) text-right text-[length:calc(25*var(--u))] leading-[calc(24*var(--u))] tracking-[calc(-1.5*var(--u))] text-[#7d7062] xl:top-(--y) xl:left-(--x) xl:w-(--w) xl:text-left xl:text-[length:calc(50*var(--u))] xl:leading-[calc(76*var(--u))] xl:tracking-[calc(-3*var(--u))]"
+            style={place({ x: 1000, y: 8690, w: 642 }, { x: 194, y: 3228, w: 159 })}
+          >
+            {cocktail === 0 && <>Shaam &amp; Champagne</>}
+            {cocktail === 1 && <>Lal Quila</>}
+            {cocktail === 2 && <>Journey Of A Drink In Old Delhi</>}
+            {cocktail === 3 && <>A City In Motion</>}
+            {cocktail === 4 && <>Kesari In The Courtyard</>}
+            {cocktail === 5 && <>Stir of the Gin</>}
+            {cocktail === 6 && <>The Haveli Wine</>}
+            {cocktail === 7 && <>Indian Summer</>}
+          </h3>
+          <Body right d={{ x: 1000, y: 8788, w: 668 }} m={{ x: 216, y: 3318, w: 137 }}>
+            {cocktail === 0 && (
+              <>
+                A bottle rests in its bucket, flanked by fluted glasses catching the last light of
+                day. On the balcony of a 200-year-old haveli, champagne meets the stillness of Old
+                Delhi&rsquo;s grey alleys, where it is now often poured. A solemn staff member
+                stands by — upright, composed, embodying the quiet tension between heritage and
+                hedonism, service and celebration.
+              </>
+            )}
+            {cocktail === 1 &&
+              "Captured under the warm Delhi sun, this image uses a mirror reflection to frame Lal Quila, a cocktail that channels the spirit of the Red Fort itself. The photography plays with light and symmetry, echoing the fort’s intricate architecture while highlighting the drink’s vibrant presence."}
+            {cocktail === 2 &&
+              "A glass of whisky stands quietly outside a breakfast shop that feels older than memory, its faded walls holding stories of countless mornings. In the background, a vintage-style menu board lingers in soft blur, hinting at decades of servings. This is a drink far from its expected setting, yet right at home, tracing the Old Delhi’s streets."}
+            {cocktail === 3 &&
+              "A smooth whisky rests firmly in hand, poised amid the vibrant pulse of the street. Behind, a rickshaw blurs past, capturing the relentless rhythm of Old Delhi’s ever-moving mosaic. This frame freezes a moment where calm indulgence meets the city’s ceaseless flow. It reflects a city that keeps moving and a haveli that feels paused in time."}
+            {cocktail === 4 &&
+              "A pour of saffron and sparkling wine, Kesari is served in a vintage glass, with a crisp cheese cracker resting on its side. Saffron, once prized in Mughal courts, returns not in a feast, but in a flute, reframed as an afternoon indulgence. Shot in the haveli’s inner courtyard, the drink becomes a quiet nod to the gatherings that once filled this space."}
+            {cocktail === 5 &&
+              "Styled with timeworn brass antiques and an elegant glass decanter, this gin and tonic comes to life in the quiet theatre of the haveli. Caught mid-stir, the drink captures a moment in motion, the liquid glinting as it swirls. Behind it, the haveli’s iconic green balcony and 3 arches stand in symmetry — framing the scene in history, and turning a simple pour into a portrait."}
+            {cocktail === 6 &&
+              "Framed by the haveli’s intricate jharokhas, the light danced softly across the glass, casting shadows. The top floor of the haveli stood proudly in the background, whispering stories of the past, while the sky above, though teasingly meant to catch pigeons — held only quiet stillness. The haveli wine, that smelled divine, was poured into a vintage Nick & Nora glass, repurposed elegantly as a flute."}
+            {cocktail === 7 &&
+              "Rimmed with Khari Baoli’s red chili and pink salt, Indian Summer is served in a sleek coupe glass, a bold reflection of the season’s heat. Nearby, small mango slices sprinkled with spice rest on a plate — a nostalgic nod to the simple pleasures of an Indian summer."}
+          </Body>
+          {/* Tinted plate behind the portrait (desktop frame only) */}
+          <div
+            className="absolute bg-[#d3cebf] max-xl:hidden"
+            style={{ left: u(1171), top: u(9032), width: u(483), height: u(711) }}
+          />
+          {/* Desktop: beside Shaam & Champagne. Mobile: beside the Food copy. */}
+          <Pic
+            src="imgDsc0847415.png"
+            alt="Champagne on the balcony"
+            d={{ x: 1172, y: 9026, w: 481, h: 722 }}
+            m={{ x: 187, y: 3613, w: 165, h: 277 }}
+          />
 
-        {/* ============ FOOD ============ */}
-        <Heading d={{ x: 302, y: 9026, w: 827 }} m={{ x: 48, y: 3530, w: 358 }}>
-          Food
-        </Heading>
-        <Body d={{ x: 300, y: 9547, w: 677 }} m={{ x: 59, y: 3617, w: 112 }}>
-          <p>
-            Dine under the Arches is a continuation of the visual narrative where our lens turned
-            toward the culinary legacy of Dharampura, where the food draws inspiration from the two
-            sides of Old Delhi; one where Jains resided and the chaat gali thrived, and another
-            where, closer to Jama Masjid, Mughlai aromas filled the air.
-          </p>
-          <p className="mt-[1em]">
-            Through shifting light and stillness, we sought to echo the origins of this food within
-            the frame of the photograph.
-          </p>
-        </Body>
-        <ReadMoreLabel plateY={9680} labelY={9773} />
-        {/* Centered portrait with arrows + play triangle */}
-        <Pic
-          src="imgScreenshot20260618At63357Pm1.png"
-          alt="Dish under the arches"
-          d={{ x: 701, y: 10187, w: 517, h: 924 }}
-          m={{ x: 113, y: 3936, w: 165, h: 294 }}
-        />
-        <Arrow d={{ x: 254, y: 10598 }} m={{ x: 67, y: 4073 }}>
-          &lt;
-        </Arrow>
-        <Arrow d={{ x: 1591, y: 10598 }} m={{ x: 311, y: 4073 }}>
-          &gt;
-        </Arrow>
-        <PlayTriangle d={{ x: 960, y: 10616, w: 65 }} m={{ x: 185, y: 4073, w: 20 }} />
+          {/* ============ FOOD ============ */}
+          <Heading d={{ x: 302, y: 9026, w: 827 }} m={{ x: 48, y: 3530, w: 358 }}>
+            Food
+          </Heading>
+          <ReadMoreCopy
+            compactBelowXl
+            ref={foodRef}
+            className="top-[calc(3617*var(--u))] left-[calc(59*var(--u))] w-[calc(112*var(--u))] xl:top-[calc(9547*var(--u))] xl:left-[calc(300*var(--u))] xl:w-[calc(677*var(--u))]"
+            sizeClassName="text-[length:calc(10*var(--u))] xl:text-[length:calc(20*var(--u))]"
+            lead={[
+              "Dine under the Arches is a continuation of the visual narrative where our lens turned toward the culinary legacy of Dharampura, where the food draws inspiration from the two sides of Old Delhi; one where Jains resided and the chaat gali thrived, and another where, closer to Jama Masjid, Mughlai aromas filled the air.",
+            ]}
+            collapsedTail="Through shifting light and stillness, we sought to echo the origins of this food within the frame of the photograph."
+            expandedTail={[
+              "Through shifting light and stillness, we sought to echo the origins of this food within the frame of the photograph.",
+              "“In capturing each dish, we lingered on patterned floors, balconies opening to Old Delhi’s streets, and courtyards that have carried 200 years of history. The result is a visual trail that doesn’t just invite, but beckons you to dine, slowly, unhurried, as the haveli always intended.”",
+            ]}
+            expanded={foodExpanded}
+            onToggle={() => setFoodExpanded((prev) => !prev)}
+          />
+          {/* Everything below the Food copy moves down when it is expanded. */}
+          <div
+            className="absolute top-0 left-0 h-0 w-full transition-transform duration-500 ease-out"
+            style={{ transform: `translateY(${u(foodShift)})` }}
+          >
+            {/* Food films slider: three films playing in place. Posters for the last
+            two are their opening frames (food/). */}
+            <VirsaSlideCarousel
+              label="Food of the haveli"
+              box={{ x: 701, y: 10187, w: 517, h: 924 }}
+              arrows={{ y: 10598, left: 254, right: 1591 }}
+              mobile={{
+                box: { x: 113, y: 3936, w: 165, h: 294 },
+                arrows: { y: 4073, left: 67, right: 311 },
+                play: 20,
+              }}
+              slides={[
+                {
+                  src: `${IMG}/imgScreenshot20260618At63357Pm1.png`,
+                  alt: "Dine under the Arches film",
+                  video: `${VIDEO}/7-1-Video.mp4`,
+                },
+                {
+                  src: `${IMG}/food/desserts-of-old-delhi.jpg`,
+                  alt: "Desserts of Old Delhi film",
+                  video: `${VIDEO}/${encodeURIComponent("Desserts of Old Delhi.mp4")}`,
+                },
+                {
+                  src: `${IMG}/food/palak-patta-chaat.jpg`,
+                  alt: "Palak Patta Chaat film",
+                  video: `${VIDEO}/${encodeURIComponent("Palak Patta Chaat.mp4")}`,
+                },
+              ]}
+            />
 
-        {/* ============ ARTISTS OF HAVELI ============ */}
-        <Heading d={{ x: 302, y: 11320, w: 827 }} m={{ x: 48, y: 4293, w: 358 }}>
-          Artists of Haveli
-        </Heading>
-        <Pic
-          src="imgDsc007151.png"
-          alt="Artist at work"
-          d={{ x: 302, y: 11446, w: 858, h: 686 }}
-          m={{ x: 0, y: 4392, w: 249, h: 199 }}
-        />
-        <Pic
-          src="imgDsc084742.png"
-          alt="Artist portrait"
-          d={{ x: 1184, y: 11446, w: 458, h: 686 }}
-          m={{ x: 252, y: 4392, w: 137, h: 199 }}
-        />
-        <Pic
-          src="imgDsc0847411.png"
-          alt="Artist detail"
-          d={{ x: 302, y: 12150, w: 661, h: 931 }}
-          m={{ x: 0, y: 4594, w: 195, h: 270 }}
-        />
-        <Pic
-          src="imgDsc0847412.png"
-          alt="Artist detail"
-          d={{ x: 985, y: 12150, w: 661, h: 931 }}
-          m={{ x: 198, y: 4594, w: 192, h: 270 }}
-        />
-        <Pic
-          src="img0D3A82611.png"
-          alt="Artisans of the haveli"
-          d={{ x: 302, y: 13099, w: 1344, h: 884 }}
-          m={{ x: 0, y: 4868, w: 390, h: 257 }}
-        />
-        <Pic
-          src="imgDsc0847413.png"
-          alt="Artist detail"
-          d={{ x: 302, y: 14001, w: 661, h: 931 }}
-          m={{ x: 0, y: 5128, w: 192, h: 270 }}
-        />
-        <Pic
-          src="imgDsc0847414.png"
-          alt="Artist detail"
-          d={{ x: 985, y: 14001, w: 661, h: 931 }}
-          m={{ x: 195, y: 5128, w: 195, h: 270 }}
-        />
+            {/* ============ ARTISTS OF HAVELI ============ */}
+            <Heading d={{ x: 302, y: 11320, w: 827 }} m={{ x: 48, y: 4293, w: 358 }}>
+              Artists of Haveli
+            </Heading>
+            <Pic
+              src="imgDsc007151.png"
+              alt="Artist at work"
+              d={{ x: 302, y: 11446, w: 858, h: 686 }}
+              m={{ x: 0, y: 4392, w: 249, h: 199 }}
+            />
+            <Pic
+              src="imgDsc084742.png"
+              alt="Artist portrait"
+              d={{ x: 1184, y: 11446, w: 458, h: 686 }}
+              m={{ x: 252, y: 4392, w: 137, h: 199 }}
+            />
+            <Pic
+              src="imgDsc0847411.png"
+              alt="Artist detail"
+              d={{ x: 302, y: 12150, w: 661, h: 931 }}
+              m={{ x: 0, y: 4594, w: 195, h: 270 }}
+            />
+            <Pic
+              src="imgDsc0847412.png"
+              alt="Artist detail"
+              d={{ x: 985, y: 12150, w: 661, h: 931 }}
+              m={{ x: 198, y: 4594, w: 192, h: 270 }}
+            />
+            <Pic
+              src="img0D3A82611.png"
+              alt="Artisans of the haveli"
+              d={{ x: 302, y: 13099, w: 1344, h: 884 }}
+              m={{ x: 0, y: 4868, w: 390, h: 257 }}
+            />
+            <Pic
+              src="imgDsc0847413.png"
+              alt="Artist detail"
+              d={{ x: 302, y: 14001, w: 661, h: 931 }}
+              m={{ x: 0, y: 5128, w: 192, h: 270 }}
+            />
+            <Pic
+              src="imgDsc0847414.png"
+              alt="Artist detail"
+              d={{ x: 985, y: 14001, w: 661, h: 931 }}
+              m={{ x: 195, y: 5128, w: 195, h: 270 }}
+            />
 
-        {/* ============ FROM THE ROYAL COURTS ============ */}
-        <Heading d={{ x: 302, y: 15084, w: 827 }} m={{ x: 48, y: 5464, w: 358 }}>
-          From the <br className="xl:hidden" />
-          Royal Courts
-        </Heading>
-        <Pic
-          src="img0D3A82612.png"
-          alt="From the royal courts"
-          d={{ x: 302, y: 15213, w: 1344, h: 884 }}
-          m={{ x: -8, y: 5600, w: 398, h: 262 }}
-        />
-        <Pic
-          src="imgDsc0847442.png"
-          alt="Royal court detail"
-          d={{ x: 302, y: 16115, w: 661, h: 931 }}
-          m={{ x: -8, y: 5865, w: 196, h: 276 }}
-        />
-        <Pic
-          src="imgDsc0847443.png"
-          alt="Royal court detail"
-          d={{ x: 985, y: 16115, w: 661, h: 931 }}
-          m={{ x: 191, y: 5865, w: 199, h: 276 }}
-        />
+            {/* ============ FROM THE ROYAL COURTS ============ */}
+            <Heading d={{ x: 302, y: 15084, w: 827 }} m={{ x: 48, y: 5464, w: 358 }}>
+              From the <br className="xl:hidden" />
+              Royal Courts
+            </Heading>
+            <Pic
+              src="img0D3A82612.png"
+              alt="From the royal courts"
+              d={{ x: 302, y: 15213, w: 1344, h: 884 }}
+              m={{ x: -8, y: 5600, w: 398, h: 262 }}
+            />
+            <Pic
+              src="imgDsc0847442.png"
+              alt="Royal court detail"
+              d={{ x: 302, y: 16115, w: 661, h: 931 }}
+              m={{ x: -8, y: 5865, w: 196, h: 276 }}
+            />
+            <Pic
+              src="imgDsc0847443.png"
+              alt="Royal court detail"
+              d={{ x: 985, y: 16115, w: 661, h: 931 }}
+              m={{ x: 191, y: 5865, w: 199, h: 276 }}
+            />
 
-        {/* ============ FEATURES ============ */}
-        <Heading lg d={{ x: 133, y: 17189, w: 612 }} m={{ x: 48, y: 6197, w: 358 }}>
-          Features
-        </Heading>
-        <Pic
-          src="imgImage16.png"
-          alt="Read the Haveli Dharampura feature in Architectural Digest"
-          href="https://www.architecturaldigest.in/story/11-restaurants-in-india-that-are-housed-in-iconic-heritage-structures/"
-          d={{ x: 133, y: 17382, w: 145, h: 94 }}
-          m={{ x: 49, y: 6296, w: 40, h: 26 }}
-        />
-        <Pic
-          src="imgImage4.png"
-          alt="Read the Haveli Dharampura feature in Condé Nast Traveller"
-          href="https://www.cntraveller.in/story/a-restored-haveli-in-chandni-chowk-is-a-peek-into-the-neighbourhoods-past-and-future/"
-          d={{ x: 532, y: 17396, w: 227, h: 80 }}
-          m={{ x: 114, y: 6296, w: 68, h: 24 }}
-        />
-        <Pic
-          src="imgImage15.png"
-          alt="Read the Haveli Dharampura feature in Travel + Leisure Asia"
-          href="https://www.travelandleisureasia.com/in/hotels/india-hotels/check-in-haveli-dharampura-chandni-chowk-old-delhi/"
-          d={{ x: 1013, y: 17408, w: 308, h: 72 }}
-          m={{ x: 207, y: 6298, w: 85, h: 20 }}
-        />
-        <Pic
-          src="imgImage21.png"
-          alt="Read the Haveli Dharampura feature in South China Morning Post"
-          href="https://www.scmp.com/magazines/style/travel-food/article/3010133/welcome-havelie-dharampura-rare-oasis-amid-chaos-old"
-          d={{ x: 1575, y: 17340, w: 143, h: 136 }}
-          m={{ x: 317, y: 6293, w: 31, h: 29 }}
-        />
+            {/* ============ FEATURES ============ */}
+            <Heading lg d={{ x: 133, y: 17189, w: 612 }} m={{ x: 48, y: 6197, w: 358 }}>
+              Features
+            </Heading>
+            <Pic
+              src="imgImage16.png"
+              alt="Read the Haveli Dharampura feature in Architectural Digest"
+              href="https://www.architecturaldigest.in/story/11-restaurants-in-india-that-are-housed-in-iconic-heritage-structures/"
+              d={{ x: 133, y: 17382, w: 145, h: 94 }}
+              m={{ x: 49, y: 6296, w: 40, h: 26 }}
+            />
+            <Pic
+              src="imgImage4.png"
+              alt="Read the Haveli Dharampura feature in Condé Nast Traveller"
+              href="https://www.cntraveller.in/story/a-restored-haveli-in-chandni-chowk-is-a-peek-into-the-neighbourhoods-past-and-future/"
+              d={{ x: 532, y: 17396, w: 227, h: 80 }}
+              m={{ x: 114, y: 6296, w: 68, h: 24 }}
+            />
+            <Pic
+              src="imgImage15.png"
+              alt="Read the Haveli Dharampura feature in Travel + Leisure Asia"
+              href="https://www.travelandleisureasia.com/in/hotels/india-hotels/check-in-haveli-dharampura-chandni-chowk-old-delhi/"
+              d={{ x: 1013, y: 17408, w: 308, h: 72 }}
+              m={{ x: 207, y: 6298, w: 85, h: 20 }}
+            />
+            <Pic
+              src="imgImage21.png"
+              alt="Read the Haveli Dharampura feature in South China Morning Post"
+              href="https://www.scmp.com/magazines/style/travel-food/article/3010133/welcome-havelie-dharampura-rare-oasis-amid-chaos-old"
+              d={{ x: 1575, y: 17340, w: 143, h: 136 }}
+              m={{ x: 317, y: 6293, w: 31, h: 29 }}
+            />
 
-        {/* ============ TEAM ============ */}
-        {/* Desktop: two rows of role + name. Mobile: one row per role, names
+            {/* ============ TEAM ============ */}
+            {/* Desktop: two rows of role + name. Mobile: one row per role, names
             stacked (Figma 4036:2018–2023). */}
-        <Heading lg d={{ x: 133, y: 17642, w: 612 }} m={{ x: 49, y: 6393, w: 358 }}>
-          Team
-        </Heading>
-        <TeamText bold d={{ x: 407, y: 17658, w: 228 }} m={{ x: 62, y: 6470, w: 98 }}>
-          videography
-        </TeamText>
-        <TeamText bold d={{ x: 937, y: 17658, w: 192 }} m={{ x: 62, y: 6522, w: 106 }}>
-          Photography
-        </TeamText>
-        <TeamText bold d={{ x: 1389, y: 17658, w: 192 }} m={{ x: 62, y: 6566, w: 129 }}>
-          direction
-        </TeamText>
-        <TeamText bold d={{ x: 407, y: 17694, w: 184 }}>
-          videography
-        </TeamText>
-        <TeamText bold d={{ x: 937, y: 17694, w: 184 }}>
-          Photography
-        </TeamText>
-        <TeamText d={{ x: 635, y: 17658, w: 248 }} m={{ x: 201, y: 6470, w: 135 }}>
-          Pulkit Khandelwal
-        </TeamText>
-        <TeamText d={{ x: 635, y: 17694, w: 233 }} m={{ x: 201, y: 6484, w: 135 }}>
-          Sarthak Panwar
-        </TeamText>
-        <TeamText d={{ x: 1165, y: 17658, w: 203 }} m={{ x: 201, y: 6522, w: 124 }}>
-          Nishant
-        </TeamText>
-        <TeamText d={{ x: 1165, y: 17694, w: 233 }} m={{ x: 201, y: 6536, w: 124 }}>
-          IDRIS M
-        </TeamText>
-        <TeamText d={{ x: 1545, y: 17658, w: 203 }} m={{ x: 201, y: 6566, w: 124 }}>
-          saksham KHANNA
-        </TeamText>
+            <Heading lg d={{ x: 133, y: 17642, w: 612 }} m={{ x: 49, y: 6393, w: 358 }}>
+              Team
+            </Heading>
+            <TeamText bold d={{ x: 407, y: 17658, w: 228 }} m={{ x: 62, y: 6470, w: 98 }}>
+              videography
+            </TeamText>
+            <TeamText bold d={{ x: 937, y: 17658, w: 192 }} m={{ x: 62, y: 6522, w: 106 }}>
+              Photography
+            </TeamText>
+            <TeamText bold d={{ x: 1389, y: 17658, w: 192 }} m={{ x: 62, y: 6566, w: 129 }}>
+              direction
+            </TeamText>
+            <TeamText bold d={{ x: 407, y: 17694, w: 184 }}>
+              videography
+            </TeamText>
+            <TeamText bold d={{ x: 937, y: 17694, w: 184 }}>
+              Photography
+            </TeamText>
+            <TeamText d={{ x: 635, y: 17658, w: 248 }} m={{ x: 201, y: 6470, w: 135 }}>
+              Pulkit Khandelwal
+            </TeamText>
+            <TeamText d={{ x: 635, y: 17694, w: 233 }} m={{ x: 201, y: 6484, w: 135 }}>
+              Sarthak Panwar
+            </TeamText>
+            <TeamText d={{ x: 1165, y: 17658, w: 203 }} m={{ x: 201, y: 6522, w: 124 }}>
+              Nishant
+            </TeamText>
+            <TeamText d={{ x: 1165, y: 17694, w: 233 }} m={{ x: 201, y: 6536, w: 124 }}>
+              IDRIS M
+            </TeamText>
+            <TeamText d={{ x: 1545, y: 17658, w: 203 }} m={{ x: 201, y: 6566, w: 124 }}>
+              saksham KHANNA
+            </TeamText>
 
-        {/* ============ NEXT PROJECT ============ */}
-        <Link
-          href="/work/neemrana-hotels"
-          className="font-cormorant absolute top-(--my) left-(--mx) block w-(--mw) text-center text-[length:calc(40*var(--u))] leading-[calc(76*var(--u))] tracking-[calc(-2.4*var(--u))] text-[#7d7062] xl:top-(--y) xl:left-(--x) xl:w-(--w) xl:text-[length:calc(80*var(--u))] xl:tracking-[calc(-4.8*var(--u))]"
-          style={place({ x: 654, y: 17944, w: 612 }, { x: -111, y: 6677, w: 612 })}
-        >
-          Next Project
-        </Link>
-        <div
-          aria-hidden
-          className="font-cormorant absolute top-(--my) left-(--mx) w-(--mw) text-center text-[length:calc(40*var(--u))] leading-[calc(76*var(--u))] font-bold text-[#7d7062] xl:top-(--y) xl:left-(--x) xl:w-(--w) xl:text-[length:calc(80*var(--u))] xl:leading-none"
-          style={place({ x: 905, y: 17856, w: 110 }, { x: 135, y: 6629, w: 110 })}
-        >
-          &gt;
+            {/* ============ NEXT PROJECT ============ */}
+            <Link
+              href="/work/neemrana-hotels"
+              className="font-cormorant absolute top-(--my) left-(--mx) block w-(--mw) text-center text-[length:calc(40*var(--u))] leading-[calc(76*var(--u))] tracking-[calc(-2.4*var(--u))] text-[#7d7062] xl:top-(--y) xl:left-(--x) xl:w-(--w) xl:text-[length:calc(80*var(--u))] xl:tracking-[calc(-4.8*var(--u))]"
+              style={place({ x: 654, y: 17944, w: 612 }, { x: -111, y: 6677, w: 612 })}
+            >
+              Next Project
+            </Link>
+            <div
+              aria-hidden
+              className="font-cormorant absolute top-(--my) left-(--mx) w-(--mw) text-center text-[length:calc(40*var(--u))] leading-[calc(76*var(--u))] font-bold text-[#7d7062] xl:top-(--y) xl:left-(--x) xl:w-(--w) xl:text-[length:calc(80*var(--u))] xl:leading-none"
+              style={place({ x: 905, y: 17856, w: 110 }, { x: 135, y: 6629, w: 110 })}
+            >
+              &gt;
+            </div>
+            <p
+              className="font-helvetica-regular absolute top-(--my) left-(--mx) w-(--mw) text-center text-[length:calc(11*var(--u))] leading-[normal] tracking-[calc(0.22*var(--u))] text-[#9b9484] uppercase xl:top-(--y) xl:left-(--x) xl:w-(--w) xl:text-[length:calc(20*var(--u))] xl:leading-[1.25] xl:tracking-[calc(0.4*var(--u))]"
+              style={place({ x: 848, y: 18051, w: 225 }, { x: 131, y: 6753, w: 127 })}
+            >
+              Neemrana Hotels
+            </p>
+          </div>
         </div>
-        <p
-          className="font-helvetica-regular absolute top-(--my) left-(--mx) w-(--mw) text-center text-[length:calc(11*var(--u))] leading-[normal] tracking-[calc(0.22*var(--u))] text-[#9b9484] uppercase xl:top-(--y) xl:left-(--x) xl:w-(--w) xl:text-[length:calc(20*var(--u))] xl:leading-[1.25] xl:tracking-[calc(0.4*var(--u))]"
-          style={place({ x: 848, y: 18051, w: 225 }, { x: 131, y: 6753, w: 127 })}
-        >
-          Neemrana Hotels
-        </p>
       </div>
     </div>
   );
