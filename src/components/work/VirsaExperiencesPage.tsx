@@ -1,9 +1,18 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import OptimizedImage from "@/components/ui/OptimizedImage";
+import {
+  Copy,
+  ExperienceSection,
+  Heading,
+  Pic,
+  PressLogo,
+  Row,
+  TeamRow,
+} from "@/components/work/ExperienceCanvas";
 import { VirsaExpandableIntro } from "@/components/work/VirsaExpandableIntro";
 import { VirsaFilmPlayer } from "@/components/work/VirsaFilmPlayer";
-import { assetPath, at, cn, u } from "@/lib/utils";
+import { assetPath, at, u } from "@/lib/utils";
 
 /*
   Virsa Experiences — project page at /work/virsa-experiences (AJC-21), from the
@@ -35,236 +44,6 @@ const D_TOP = 3579;
 const END = 29240;
 const d = (y: number) => y - D_TOP;
 
-/** Section title (Cormorant 97 / 76, tracking -6%) at a Figma coordinate. */
-function Heading({
-  children,
-  x,
-  y,
-  level = 2,
-  id,
-  w = 868,
-  mobile = "text-5xl leading-none",
-  className,
-}: {
-  children: ReactNode;
-  x: number;
-  y: number;
-  level?: 1 | 2;
-  id?: string;
-  w?: number;
-  /** Size below xl (the mobile frame sets section titles smaller, beside the copy). */
-  mobile?: string;
-  className?: string;
-}) {
-  const Tag = level === 1 ? "h1" : "h2";
-  return (
-    <Tag
-      id={id}
-      className={cn(
-        "font-cormorant scroll-mt-6 tracking-[-0.06em] text-[#7d7062] xl:absolute xl:top-(--y) xl:left-(--x) xl:w-(--w) xl:text-[length:calc(97*var(--u))] xl:leading-[calc(76*var(--u))] xl:tracking-[calc(-5.82*var(--u))]",
-        mobile,
-        "max-md:col-span-5 max-md:mb-[16px] max-md:max-w-[289px] max-md:pl-[49px] max-md:text-[45px] max-md:leading-[50px]",
-        className,
-      )}
-      style={at(x, y, w)}
-    >
-      {children}
-    </Tag>
-  );
-}
-
-/** Body copy (Helvetica 20, tracking +2%, #9b9484) at a Figma coordinate. */
-function Copy({ children, x, y, w }: { children: ReactNode; x: number; y: number; w: number }) {
-  return (
-    <p
-      className="font-helvetica-regular pt-4 pb-6 text-xs leading-[1.6] tracking-[0.02em] text-[#9b9484] max-md:col-start-2 max-md:col-end-3 max-md:self-end max-md:p-0 max-md:text-[10px] max-md:leading-[11px] xl:absolute xl:top-(--y) xl:left-(--x) xl:w-(--w) xl:p-0 xl:text-[length:calc(20*var(--u))] xl:leading-[1.25] xl:tracking-[calc(0.4*var(--u))]"
-      style={at(x, y, w)}
-    >
-      {children}
-    </p>
-  );
-}
-
-/**
- * A photo at Figma (x, y) with its Figma size; `top` is already rebased.
- * Below xl it fills its container at its own aspect ratio.
- */
-function Pic({
-  file,
-  alt,
-  x,
-  top,
-  w,
-  h,
-  priority,
-  className,
-  lead,
-  mobileAspect,
-  m,
-}: {
-  file: string;
-  alt: string;
-  x: number;
-  top: number;
-  w: number;
-  h: number;
-  priority?: boolean;
-  className?: string;
-  /** First photo of a section: sits beside the title and copy below xl (two columns). */
-  lead?: boolean;
-  /** Crop below xl (the mobile frame shows the full-width photos as portraits). */
-  mobileAspect?: string;
-  /** Aspect ratio (w / h) of the 390px mobile frame's crop, below md only. */
-  m?: string;
-}) {
-  return (
-    <div
-      className={cn(
-        lead
-          ? "col-start-2 row-span-2 row-start-1 self-start max-md:col-start-4 max-md:col-end-5 max-md:row-span-1 max-md:row-start-2"
-          : "col-span-2 max-md:col-span-5",
-        m && "max-md:aspect-(--arm)",
-        "relative aspect-(--ar) w-full overflow-hidden xl:absolute xl:top-(--y) xl:left-(--x) xl:aspect-auto xl:h-(--h) xl:w-(--w) [&_img]:absolute [&_img]:inset-0 [&_img]:h-full [&_img]:w-full [&_img]:object-cover",
-        className,
-      )}
-      style={
-        {
-          ...at(x, top, w),
-          "--h": u(h),
-          "--ar": mobileAspect ?? `${w} / ${h}`,
-          "--arm": m,
-        } as CSSProperties
-      }
-    >
-      <OptimizedImage
-        src={`${IMG}/${file}`}
-        alt={alt}
-        width={w}
-        height={h}
-        priority={priority}
-        sizes={`(min-width: 1920px) ${w}px, (min-width: 1280px) ${+((w / 1920) * 100).toFixed(2)}vw, 100vw`}
-      />
-    </div>
-  );
-}
-
-/**
- * Photos side by side below xl, widths in the Figma ratio (e.g. 896 : 458), with
- * the thin gutter the mobile frame uses. Dissolves at xl, where each sits on the canvas.
- */
-function Row({
-  cols,
-  children,
-  className,
-}: {
-  cols: number[];
-  children: ReactNode;
-  className?: string;
-}) {
-  return (
-    <div
-      className={cn(
-        "col-span-2 grid gap-0.5 max-md:col-span-5 max-md:gap-[3px] xl:contents [&>div]:col-span-1",
-        className,
-      )}
-      style={{ gridTemplateColumns: cols.map((c) => `${c}fr`).join(" ") }}
-    >
-      {children}
-    </div>
-  );
-}
-
-/** A press-logo link at Figma (x, y, w, h); below xl the logos wrap in a row. */
-function PressLogo({
-  src,
-  alt,
-  href,
-  x,
-  y,
-  w,
-  h,
-  cover,
-  className,
-}: {
-  src: string;
-  alt: string;
-  href: string;
-  x: number;
-  y: number;
-  w: number;
-  h: number;
-  /** For a file with transparent padding around the logo: crop to the box instead of fitting. */
-  cover?: boolean;
-  /** Mobile frame position inside the logo group. */
-  className?: string;
-}) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={cn(
-        "block h-10 w-24 transition-opacity duration-300 hover:opacity-70 xl:absolute xl:top-(--y) xl:left-(--x) xl:h-(--h) xl:w-(--w)",
-        className,
-      )}
-      style={{ ...at(x, d(y), w), "--h": u(h) } as CSSProperties}
-    >
-      <OptimizedImage
-        src={src}
-        alt={alt}
-        width={w}
-        height={h}
-        sizes={`(min-width: 1920px) ${w}px, 96px`}
-        className={cn("h-full w-full", cover ? "object-cover" : "object-contain")}
-      />
-    </a>
-  );
-}
-
-/** One team row: bold role, then the name beside it at its Figma x. */
-function TeamRow({
-  role,
-  name,
-  x,
-  nameX,
-  y,
-}: {
-  role: string;
-  name: string;
-  x: number;
-  nameX: number;
-  y: number;
-}) {
-  return (
-    <p
-      className="text-sm tracking-[0.02em] text-[#9b9484] uppercase xl:absolute xl:top-(--y) xl:left-(--x) xl:text-[length:calc(20*var(--u))] xl:leading-[calc(23*var(--u))] xl:tracking-[calc(0.4*var(--u))] xl:whitespace-nowrap"
-      style={at(x, d(y), nameX - x)}
-    >
-      <span className="font-helvetica mr-3 font-bold xl:mr-0 xl:inline-block xl:w-(--w)">
-        {role}
-      </span>
-      <span className="font-helvetica-regular">{name}</span>
-    </p>
-  );
-}
-
-/**
- * One experience: title across the top, copy left and the lead photo right
- * (mobile frame columns x59 / x192), then the rest of the photos full width.
- */
-function ExperienceSection({ children, className }: { children: ReactNode; className?: string }) {
-  return (
-    <section
-      className={cn(
-        "grid grid-cols-2 gap-x-4 gap-y-0.5 max-md:grid-cols-[59px_105px_28px_163px_35px] max-md:gap-x-0 max-md:gap-y-[3px] xl:contents",
-        className,
-      )}
-    >
-      {children}
-    </section>
-  );
-}
-
 export function VirsaExperiencesPage() {
   return (
     <div className="@container relative mx-auto w-full max-w-[1920px] overflow-hidden bg-[#fdfbf4] [--u:calc(100cqw/1920)]">
@@ -273,7 +52,7 @@ export function VirsaExperiencesPage() {
         {/* Wrapper holds the photo and its labels; at xl it dissolves so both sit on the canvas. */}
         <div className="relative xl:contents">
           <Pic
-            file="hero.png"
+            src={`${IMG}/hero.png`}
             alt="Hands passing a wooden shuttle wound with wool across a hand-woven rug"
             x={0}
             top={0}
@@ -360,7 +139,7 @@ export function VirsaExperiencesPage() {
       {/* ============ B. SECOND PHOTO (Figma y 1920–3189) ============ */}
       <div className="relative mt-8 max-md:mt-[70px] xl:mt-0 xl:h-[calc(1269*var(--u))]">
         <Pic
-          file="intro.png"
+          src={`${IMG}/intro.png`}
           alt="A hand painting in an open travel journal beside a glass of brushes"
           x={0}
           top={0}
@@ -462,7 +241,7 @@ export function VirsaExperiencesPage() {
           </Copy>
           <Pic
             lead
-            file="royal-welcome-1.png"
+            src={`${IMG}/royal-welcome-1.png`}
             m="163 / 275"
             alt="A Balti man on horseback in traditional dress, among poplar trees"
             x={1193}
@@ -472,7 +251,7 @@ export function VirsaExperiencesPage() {
           />
           <Row cols={[896, 458]} className="max-md:mt-[73px]">
             <Pic
-              file="royal-welcome-2.png"
+              src={`${IMG}/royal-welcome-2.png`}
               m="256 / 205"
               alt="The Royal Welcome at Virsa Baltistan, guests greeted at the hotel"
               x={273}
@@ -481,7 +260,7 @@ export function VirsaExperiencesPage() {
               h={716}
             />
             <Pic
-              file="royal-welcome-3.png"
+              src={`${IMG}/royal-welcome-3.png`}
               m="131 / 205"
               alt="The Royal Welcome at Virsa Baltistan, a detail from the ceremony"
               x={1193}
@@ -492,7 +271,7 @@ export function VirsaExperiencesPage() {
           </Row>
           <Row cols={[1, 1]}>
             <Pic
-              file="royal-welcome-4.png"
+              src={`${IMG}/royal-welcome-4.png`}
               m="194 / 274"
               alt="The Royal Welcome at Virsa Baltistan, drummers and the Virsa flag"
               x={272}
@@ -501,7 +280,7 @@ export function VirsaExperiencesPage() {
               h={955}
             />
             <Pic
-              file="royal-welcome-5.png"
+              src={`${IMG}/royal-welcome-5.png`}
               m="193 / 274"
               alt="The Royal Welcome at Virsa Baltistan, the horse mascot"
               x={973}
@@ -511,7 +290,7 @@ export function VirsaExperiencesPage() {
             />
           </Row>
           <Pic
-            file="royal-welcome-6.png"
+            src={`${IMG}/royal-welcome-6.png`}
             m="390 / 362"
             alt="The Royal Welcome at Virsa Baltistan, the welcome within the fortress"
             x={273}
@@ -543,7 +322,7 @@ export function VirsaExperiencesPage() {
           </Copy>
           <Pic
             lead
-            file="beach-picnic-1.png"
+            src={`${IMG}/beach-picnic-1.png`}
             m="164 / 251"
             alt="The Mountain-Beach Picnic on the banks of the Shyok"
             x={1177}
@@ -552,7 +331,7 @@ export function VirsaExperiencesPage() {
             h={722}
           />
           <Pic
-            file="beach-picnic-2.png"
+            src={`${IMG}/beach-picnic-2.png`}
             className="max-md:mt-[60px]"
             m="390 / 199"
             alt="A picnic table laid on the hidden beach by the river"
@@ -563,7 +342,7 @@ export function VirsaExperiencesPage() {
           />
           <Row cols={[681, 679]}>
             <Pic
-              file="beach-picnic-3.png"
+              src={`${IMG}/beach-picnic-3.png`}
               m="193 / 269"
               alt="Food and drink served at the beach picnic"
               x={266}
@@ -572,7 +351,7 @@ export function VirsaExperiencesPage() {
               h={955}
             />
             <Pic
-              file="beach-picnic-4.png"
+              src={`${IMG}/beach-picnic-4.png`}
               m="194 / 269"
               alt="Kombucha poured by the river at the beach picnic"
               x={970}
@@ -582,7 +361,7 @@ export function VirsaExperiencesPage() {
             />
           </Row>
           <Pic
-            file="beach-picnic-5.png"
+            src={`${IMG}/beach-picnic-5.png`}
             m="390 / 199"
             alt="The Shyok riverbank at the Mountain-Beach Picnic"
             x={266}
@@ -604,7 +383,7 @@ export function VirsaExperiencesPage() {
           </Copy>
           <Pic
             lead
-            file="dine-with-dynasty-1.png"
+            src={`${IMG}/dine-with-dynasty-1.png`}
             m="164 / 251"
             alt="Dine with Dynasty, the royal descendant at the summer palace"
             x={1184}
@@ -614,7 +393,7 @@ export function VirsaExperiencesPage() {
           />
           <Row cols={[896, 458]} className="max-md:mt-[51px]">
             <Pic
-              file="dine-with-dynasty-2.png"
+              src={`${IMG}/dine-with-dynasty-2.png`}
               m="256 / 210"
               alt="Dine with Dynasty, the courtyard of the summer palace"
               x={264}
@@ -623,7 +402,7 @@ export function VirsaExperiencesPage() {
               h={716}
             />
             <Pic
-              file="dine-with-dynasty-3.png"
+              src={`${IMG}/dine-with-dynasty-3.png`}
               m="131 / 210"
               alt="Dine with Dynasty, a detail of the table"
               x={1184}
@@ -634,7 +413,7 @@ export function VirsaExperiencesPage() {
           </Row>
           <Row cols={[458, 896]}>
             <Pic
-              file="dine-with-dynasty-4.png"
+              src={`${IMG}/dine-with-dynasty-4.png`}
               m="131 / 210"
               alt="Dine with Dynasty, a multi-course local menu"
               x={264}
@@ -643,7 +422,7 @@ export function VirsaExperiencesPage() {
               h={716}
             />
             <Pic
-              file="dine-with-dynasty-5.png"
+              src={`${IMG}/dine-with-dynasty-5.png`}
               m="256 / 210"
               alt="Dine with Dynasty, conversations across the table"
               x={746}
@@ -676,7 +455,7 @@ export function VirsaExperiencesPage() {
           </Copy>
           <Pic
             lead
-            file="dune-dinner-1.png"
+            src={`${IMG}/dune-dinner-1.png`}
             m="162 / 249"
             alt="Dinner on the Dunes, torches burning on the sand"
             x={1179}
@@ -685,7 +464,7 @@ export function VirsaExperiencesPage() {
             h={712}
           />
           <Pic
-            file="dune-dinner-2.png"
+            src={`${IMG}/dune-dinner-2.png`}
             className="max-md:mt-[31px]"
             m="390 / 201"
             alt="Dinner on the Dunes, a long table under the stars"
@@ -696,7 +475,7 @@ export function VirsaExperiencesPage() {
           />
           <Row cols={[1, 1]}>
             <Pic
-              file="dune-dinner-3.png"
+              src={`${IMG}/dune-dinner-3.png`}
               m="194 / 274"
               alt="Dinner on the Dunes, a plated course"
               x={267}
@@ -705,7 +484,7 @@ export function VirsaExperiencesPage() {
               h={955}
             />
             <Pic
-              file="dune-dinner-4.png"
+              src={`${IMG}/dune-dinner-4.png`}
               m="193 / 274"
               alt="Dinner on the Dunes, an intimate meal on the sand"
               x={968}
@@ -734,7 +513,7 @@ export function VirsaExperiencesPage() {
           </Copy>
           <Pic
             lead
-            file="recreation-1.png"
+            src={`${IMG}/recreation-1.png`}
             m="158 / 250"
             alt="Recreation in Baltistan, an artisan’s workshop in Turtuk"
             x={1191}
@@ -744,7 +523,7 @@ export function VirsaExperiencesPage() {
           />
           <Row cols={[896, 458]} className="max-md:mt-[33px]">
             <Pic
-              file="recreation-2.png"
+              src={`${IMG}/recreation-2.png`}
               m="256 / 205"
               alt="Recreation in Baltistan, learning beside a master artisan"
               x={271}
@@ -753,7 +532,7 @@ export function VirsaExperiencesPage() {
               h={716}
             />
             <Pic
-              file="recreation-3.png"
+              src={`${IMG}/recreation-3.png`}
               m="131 / 205"
               alt="Recreation in Baltistan, hands at work with ancestral tools"
               x={1191}
@@ -774,7 +553,7 @@ export function VirsaExperiencesPage() {
               />
             </div>
             <Pic
-              file="recreation-5.png"
+              src={`${IMG}/recreation-5.png`}
               m="196 / 274"
               alt="Recreation in Baltistan, wood-carving in the workshop"
               x={971}
@@ -784,7 +563,7 @@ export function VirsaExperiencesPage() {
             />
           </Row>
           <Pic
-            file="recreation-6.png"
+            src={`${IMG}/recreation-6.png`}
             m="390 / 225"
             alt="Recreation in Baltistan, stone-masonry and loom-weaving"
             x={271}
@@ -812,7 +591,7 @@ export function VirsaExperiencesPage() {
           </Copy>
           <Pic
             lead
-            file="local-family-1.png"
+            src={`${IMG}/local-family-1.png`}
             m="157 / 242"
             alt="Lunch with a Local Family, a couple at breakfast"
             x={1189}
@@ -821,7 +600,7 @@ export function VirsaExperiencesPage() {
             h={711}
           />
           <Pic
-            file="local-family-2.png"
+            src={`${IMG}/local-family-2.png`}
             className="max-md:mt-[38px]"
             m="390 / 207"
             alt="Lunch with a Local Family, a meal around the Bukhari"
@@ -832,7 +611,7 @@ export function VirsaExperiencesPage() {
           />
           <Row cols={[669, 679]}>
             <Pic
-              file="local-family-3.png"
+              src={`${IMG}/local-family-3.png`}
               m="192 / 281"
               alt="Lunch with a Local Family, bread shared on traditional carpets"
               x={278}
@@ -841,7 +620,7 @@ export function VirsaExperiencesPage() {
               h={958}
             />
             <Pic
-              file="local-family-4.png"
+              src={`${IMG}/local-family-4.png`}
               m="195 / 281"
               alt="Lunch with a Local Family, the family at home in Turtuk"
               x={976}
@@ -851,7 +630,7 @@ export function VirsaExperiencesPage() {
             />
           </Row>
           <Pic
-            file="local-family-5.png"
+            src={`${IMG}/local-family-5.png`}
             m="390 / 207"
             alt="Lunch with a Local Family, the table in a Turtuk home"
             x={278}
@@ -873,7 +652,7 @@ export function VirsaExperiencesPage() {
           </Copy>
           <Pic
             lead
-            file="glacier-trek-1.png"
+            src={`${IMG}/glacier-trek-1.png`}
             m="158 / 249"
             alt="Ramdan Glacier Trek, the start of the trail"
             x={1194}
@@ -883,7 +662,7 @@ export function VirsaExperiencesPage() {
           />
           <Row cols={[896, 458]} className="max-md:mt-[56px]">
             <Pic
-              file="glacier-trek-2.png"
+              src={`${IMG}/glacier-trek-2.png`}
               m="256 / 203"
               alt="Ramdan Glacier Trek, a path along the glacial stream"
               x={274}
@@ -892,7 +671,7 @@ export function VirsaExperiencesPage() {
               h={716}
             />
             <Pic
-              file="glacier-trek-3.png"
+              src={`${IMG}/glacier-trek-3.png`}
               m="131 / 203"
               alt="Ramdan Glacier Trek, wildflowers along the water channels"
               x={1194}
@@ -902,7 +681,7 @@ export function VirsaExperiencesPage() {
             />
           </Row>
           <Pic
-            file="glacier-trek-4.png"
+            src={`${IMG}/glacier-trek-4.png`}
             m="390 / 202"
             alt="Ramdan Glacier Trek, under a clear blue sky"
             x={270}
@@ -912,7 +691,7 @@ export function VirsaExperiencesPage() {
           />
           <Row cols={[669, 679]}>
             <Pic
-              file="glacier-trek-5.png"
+              src={`${IMG}/glacier-trek-5.png`}
               m="194 / 271"
               alt="Ramdan Glacier Trek, the canyon leading to the glacier"
               x={278}
@@ -921,7 +700,7 @@ export function VirsaExperiencesPage() {
               h={958}
             />
             <Pic
-              file="glacier-trek-6.png"
+              src={`${IMG}/glacier-trek-6.png`}
               m="193 / 271"
               alt="Ramdan Glacier Trek, the glacial stream"
               x={976}
@@ -949,7 +728,7 @@ export function VirsaExperiencesPage() {
             className="-mx-6 block transition-opacity duration-300 hover:opacity-90 max-md:mx-0 max-md:mt-[60px] xl:contents"
           >
             <Pic
-              file="award.png"
+              src={`${IMG}/award.png`}
               alt="Travel + Leisure India’s Best Awards 2025: Best Boutique Stay"
               x={0}
               top={d(27322)}
@@ -969,7 +748,7 @@ export function VirsaExperiencesPage() {
               alt="Read about Virsa Baltistan in Architectural Digest"
               href="https://www.architecturaldigest.in/story/a-well-curated-regional-meal-awaits-you-in-ladakhs-prettiest-village-turtuk-best-restaurants-leh-where-to-eat/"
               x={110}
-              y={28526}
+              y={d(28526)}
               w={116}
               h={75}
               className="max-md:absolute max-md:top-[5px] max-md:left-[2px] max-md:h-[19px] max-md:w-[30px]"
@@ -980,7 +759,7 @@ export function VirsaExperiencesPage() {
               cover
               href="https://www.robbreportindia.com/travel/india/best-of-the-best-hotels-india-raffles-ran-baas-fairmont-lotus-palace"
               x={366}
-              y={28543}
+              y={d(28543)}
               w={278}
               h={59}
               className="max-md:absolute max-md:top-[1px] max-md:left-[72px] max-md:h-[29px] max-md:w-[137px]"
@@ -990,7 +769,7 @@ export function VirsaExperiencesPage() {
               alt="Read about Virsa Baltistan in Condé Nast Traveller"
               href="https://www.cntraveller.in/story/the-best-hotels-in-ladakh/"
               x={784}
-              y={28538}
+              y={d(28538)}
               w={193}
               h={69}
               className="max-md:absolute max-md:top-[5px] max-md:left-[236px] max-md:h-[19px] max-md:w-[54px]"
@@ -1000,7 +779,7 @@ export function VirsaExperiencesPage() {
               alt="Read the Travel + Leisure feature on Turtuk and Virsa"
               href="https://www.virsaladakh.com/_files/ugd/6168af_d99bffa269a54f488bb2da2d01a9aa50.pdf"
               x={1135}
-              y={28543}
+              y={d(28543)}
               w={246}
               h={57}
               className="max-md:absolute max-md:top-[47px] max-md:left-[30px] max-md:h-[19px] max-md:w-[82px]"
@@ -1047,18 +826,24 @@ export function VirsaExperiencesPage() {
             <dd>Shivanshu Negi</dd>
           </dl>
           <div className="hidden xl:contents">
-            <TeamRow role="Cinematography" name="Shivanshu Negi" x={384} nameX={631} y={28730} />
-            <TeamRow role="Photography" name="Ansen Antony" x={384} nameX={631} y={28766} />
-            <TeamRow role="Photography" name="Alex Buzolic" x={900} nameX={1111} y={28730} />
-            <TeamRow role="Photography" name="Marie-Eve" x={900} nameX={1111} y={28766} />
+            <TeamRow role="Cinematography" name="Shivanshu Negi" x={384} nameX={631} y={d(28730)} />
+            <TeamRow role="Photography" name="Ansen Antony" x={384} nameX={631} y={d(28766)} />
+            <TeamRow role="Photography" name="Alex Buzolic" x={900} nameX={1111} y={d(28730)} />
+            <TeamRow role="Photography" name="Marie-Eve" x={900} nameX={1111} y={d(28766)} />
             <TeamRow
               role="Creative Partner"
               name="Rashidullah Khan"
               x={1366}
               nameX={1627}
-              y={28730}
+              y={d(28730)}
             />
-            <TeamRow role="Support Team" name="Virsa Baltistan" x={1366} nameX={1627} y={28766} />
+            <TeamRow
+              role="Support Team"
+              name="Virsa Baltistan"
+              x={1366}
+              nameX={1627}
+              y={d(28766)}
+            />
           </div>
         </section>
 
