@@ -668,8 +668,8 @@ export function HaveliExperiencesPage() {
             />
             <PressLogo
               src={`${IMG}/image-38.png`}
-              alt="Book The Old Delhi Sundowner at Haveli Dharampura on Airbnb"
-              href="https://www.airbnb.com/experiences/6417223"
+              alt="Haveli Dharampura on Airbnb"
+              href="https://www.airbnb.co.in/users/profile/1473020612257271223?previous_page_name=PdpHomeMarketplace"
               x={507}
               y={d(20228)}
               w={288}
