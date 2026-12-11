@@ -199,9 +199,9 @@ const ABOUT_SECTIONS: { heading?: string; paragraphs: string[] }[] = [
 ];
 
 /** Paragraphs with a blank line between them, and bold sub-headings. */
-const aboutFull = (
+const renderAbout = (sections: typeof ABOUT_SECTIONS) => (
   <div className="flex flex-col gap-4 xl:gap-[calc(20*var(--u))]">
-    {ABOUT_SECTIONS.map(({ heading, paragraphs }) => (
+    {sections.map(({ heading, paragraphs }) => (
       <section key={heading ?? "story"} className="flex flex-col gap-4 xl:gap-[calc(20*var(--u))]">
         {heading ? (
           <h3 className="font-helvetica font-bold tracking-[calc(0.4*var(--u))] text-[#7d7062] uppercase">
@@ -215,7 +215,9 @@ const aboutFull = (
     ))}
   </div>
 );
-
+/** Always visible: the story. "Read more" opens the rest (Identity, Iconography, The Menu). */
+const aboutPreview = renderAbout(ABOUT_SECTIONS.slice(0, 1));
+const aboutFull = renderAbout(ABOUT_SECTIONS);
 const MENU_PARAGRAPHS = [
   "The Menu for Alchi Kitchen draws inspiration from a modern storybook, each page telling the story of Ladakhi cuisine through hand-painted illustrations, evocative descriptions, and dishes that carry the legacy of the mountains.",
   "The design journey began with a single, black-and-white photograph of an archival Ladakhi kitchen, setting a historic visual baseline to mirror the heirloom recipes.",
@@ -468,6 +470,7 @@ function AlchiKitchenMobile() {
               y={1350}
               width={677}
               full={aboutFull}
+              preview={aboutPreview}
               toggle={{ x: 0, y: 310 }}
               gapBelow={279}
             />
@@ -893,6 +896,7 @@ export function AlchiKitchenPage() {
             y={1350}
             width={677}
             full={aboutFull}
+            preview={aboutPreview}
             toggle={{ x: 0, y: 310 }}
             gapBelow={279}
           />
