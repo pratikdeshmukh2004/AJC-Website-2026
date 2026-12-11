@@ -28,6 +28,7 @@ export function VirsaExpandableIntro({
   responsive = false,
   compact = false,
   clamp = "max-h-[17em]",
+  preview,
 }: {
   /** Figma position and width of the intro copy within its section. */
   x: number;
@@ -52,6 +53,12 @@ export function VirsaExpandableIntro({
   compact?: boolean;
   /** With `responsive`: the collapsed height below xl, as a max-h class. */
   clamp?: string;
+  /**
+   * With `responsive`: the collapsed copy, shown whole (no clamp, no fade) in
+   * place of the clipped `full`. For copy whose first part must always be
+   * readable and whose rest opens with "Read more" (Alchi Kitchen).
+   */
+  preview?: ReactNode;
 }) {
   const [expanded, setExpanded] = useState(false);
   const copyId = useId();
@@ -78,6 +85,7 @@ export function VirsaExpandableIntro({
         <Expandable
           id={copyId}
           expanded={expanded}
+          fade={preview === undefined}
           className={cn(
             compact ? "text-[11px] leading-[1.18]" : "text-base leading-[1.45]",
             "font-helvetica-regular tracking-[0.02em] text-[#9b9484] xl:text-[length:calc(20*var(--u))] xl:leading-[1.25] xl:tracking-[calc(0.4*var(--u))]",
@@ -85,13 +93,14 @@ export function VirsaExpandableIntro({
           innerClassName="xl:pb-[calc(32*var(--u))]"
         >
           {/* The preview is the same copy clipped: the clamp below xl, the design's box from xl up. */}
-          {(isPreview) =>
-            isPreview ? (
+          {(isPreview) => {
+            if (!isPreview) return full;
+            if (preview !== undefined)
+              return <div className="xl:pb-[calc(32*var(--u))]">{preview}</div>;
+            return (
               <div className={cn(clamp, "overflow-hidden xl:h-(--ty) xl:max-h-none")}>{full}</div>
-            ) : (
-              full
-            )
-          }
+            );
+          }}
         </Expandable>
         <button
           type="button"
