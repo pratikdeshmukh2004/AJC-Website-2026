@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import type { CSSProperties, ReactNode } from "react";
-import Link from "next/link";
 import OptimizedImage from "@/components/ui/OptimizedImage";
 import { AjcLogo, ApekshaJainWordmark, ScriptCycle } from "@/components/brand";
 import { EnquiryForm } from "@/components/hospitality/EnquiryForm";
 import { ProcessStage } from "@/components/hospitality/ProcessStage";
+import { ComingSoonTile } from "@/components/hospitality/ComingSoonTile";
 import { WhatWeDo } from "@/components/hospitality/WhatWeDo";
+import { WorkCarousel, WorkTile } from "@/components/hospitality/WorkCarousel";
 import { assetPath, at, cn, u } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -45,8 +46,9 @@ function Line({ children }: { children: ReactNode }) {
  * A 327 x 34 box (the design's ink spans x 798 to 1125, y 683 to 717 at
  * 1920px); size it with a width and its contents scale with it. "AJC" is the
  * real logo. "HOSPITALITY" is a STAND-IN: in the design it is a custom monoline
- * vector in the Apeksha Jain wordmark's letterforms (the S is drawn as a slash),
- * and that vector is not in the repo yet. It is set as live text, with
+ * vector in the Apeksha Jain wordmark's letterforms, and that vector is not in
+ * the repo yet. The design draws the S as a slash; the final review rejected
+ * that ("S is not okay here"), so it is a plain S. It is set as live text, with
  * `textLength` pinning it to the design's span whichever fallback font renders.
  *
  * To use the real mark: export Figma node 3468:244 ("Group 190") as SVG, add it
@@ -74,7 +76,7 @@ function HospitalityLockup({ className, style }: { className?: string; style?: C
           fontWeight="400"
           fontFamily="'Josefin Sans', 'Avenir Next', 'Century Gothic', Futura, 'Trebuchet MS', sans-serif"
         >
-          HO/PITALITY
+          HOSPITALITY
         </text>
       </svg>
     </h1>
@@ -97,7 +99,7 @@ export default function HospitalityPage() {
 function HospitalityDesktop() {
   return (
     <main className="@container mx-auto w-full max-w-[1920px] bg-[#f8f7f2] [--u:calc(100cqw/1920)]">
-      <div className="relative w-full xl:h-[calc(9134*var(--u))]">
+      <div className="relative w-full xl:h-[calc(8650*var(--u))]">
         {/* ---- Hero: 1920 x 1005 ---- */}
         <section className="relative flex min-h-[85svh] flex-col items-center justify-end overflow-hidden bg-[#1c1c1c] px-6 pt-32 pb-14 xl:absolute xl:top-0 xl:left-0 xl:block xl:h-[calc(1005*var(--u))] xl:min-h-0 xl:w-full xl:p-0">
           {/* Single photo filling the hero box. The export is 1920x905 while
@@ -244,6 +246,20 @@ function HospitalityDesktop() {
           <div className="lg:grid lg:grid-cols-2 lg:gap-12 xl:block">
             <WhatWeDo />
           </div>
+          {/* Same centred 310 x 322 picture as About's What We Do (Figma y4688 there,
+              177px under the title); the canvas has room for it between the list and
+              the description. */}
+          <div
+            className="hidden overflow-hidden xl:absolute xl:top-(--y) xl:left-(--x) xl:m-0 xl:block xl:h-[calc(322*var(--u))] xl:w-(--w) [&>img]:h-full [&>img]:w-full [&>img]:object-cover"
+            style={at(805, 2229, 310)}
+          >
+            <OptimizedImage
+              src={assetPath("/images/about/4.png")}
+              alt="Boat crossing still water at dusk"
+              width={310}
+              height={322}
+            />
+          </div>
           <p
             className="font-cormorant text-taupe mt-16 text-center text-[1.625rem] leading-[1.2] font-normal tracking-[-0.06em] md:text-[2rem] xl:absolute xl:top-(--y) xl:left-(--x) xl:m-0 xl:mt-0 xl:w-(--w) xl:text-[length:calc(50*var(--u))] xl:leading-[calc(66*var(--u))]"
             style={at(391, 2832, 1050)}
@@ -381,69 +397,61 @@ function HospitalityDesktop() {
           >
             These are all living archives of our life, in our brands.
           </p>
-          {/* Each tile opens its project page (Figma comments). The outer tiles
-              overhang the frame in Figma; the exports are the visible parts. */}
-          <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-[494fr_843fr_493fr] sm:items-center sm:gap-4 xl:mt-0 xl:block">
-            <Link
-              href="/work/haveli-dharampura"
-              aria-label="Haveli Dharampura"
-              className="@container relative block aspect-[494/741] overflow-hidden xl:absolute xl:top-(--y) xl:left-(--x) xl:m-0 xl:w-(--w) [&>img]:h-full [&>img]:w-full [&>img]:object-cover [&>img]:transition-transform [&>img]:duration-700 [&>img]:ease-[cubic-bezier(0.22,1,0.36,1)] hover:[&>img]:scale-[1.02]"
-              style={at(0, 6009, 494)}
-            >
-              <OptimizedImage
-                src={`${IMG}/3.png`}
-                alt="Multi-storey courtyard with carved wooden arches and stained-glass doors"
-                width={494}
-                height={741}
-                sizes="(min-width: 640px) 44vw, 100vw"
-              />
-              {/* Figma (110, 6504) w219 on the tile; 50px type on a 494px tile = 10.12cqw. */}
-              <span
-                aria-hidden
-                className="font-cormorant absolute top-[66.8%] left-[22.27%] w-[44.33%] text-center text-[10.12cqw] leading-[8.3cqw] font-normal tracking-[-0.06em] text-[#f8f7f2]"
-              >
-                <span className="block">Haveli</span>
-                <span className="block">Dharampura</span>
-              </span>
-            </Link>
-
-            {/* Virsa's label is baked into its export. */}
-            <Link
-              href="/work/virsa-baltistan"
-              aria-label="Virsa Baltistan"
-              className="@container relative block aspect-[843/1061] overflow-hidden xl:absolute xl:top-(--y) xl:left-(--x) xl:m-0 xl:w-(--w) [&>img]:h-full [&>img]:w-full [&>img]:object-cover [&>img]:transition-transform [&>img]:duration-700 [&>img]:ease-[cubic-bezier(0.22,1,0.36,1)] hover:[&>img]:scale-[1.02]"
-              style={at(539, 5832, 843)}
-            >
-              <OptimizedImage
-                src={`${IMG}/4.png`}
-                alt="A stone-paved veranda between two open wooden doors, with mountains beyond"
-                width={843}
-                height={1061}
-                sizes="(min-width: 640px) 44vw, 100vw"
-              />
-            </Link>
-
-            <Link
-              href="/work/lahe-life"
-              aria-label="Lahé Life"
-              className="@container relative block aspect-[493/741] overflow-hidden xl:absolute xl:top-(--y) xl:left-(--x) xl:m-0 xl:w-(--w) [&>img]:h-full [&>img]:w-full [&>img]:object-cover [&>img]:transition-transform [&>img]:duration-700 [&>img]:ease-[cubic-bezier(0.22,1,0.36,1)] hover:[&>img]:scale-[1.02]"
-              style={at(1427, 6009, 493)}
-            >
-              <OptimizedImage
-                src={`${IMG}/5.png`}
-                alt="A cargo ship on grey water, seen through a dark window frame"
-                width={493}
-                height={741}
-                sizes="(min-width: 640px) 44vw, 100vw"
-              />
-              <span
-                aria-hidden
-                className="font-cormorant absolute top-[64.64%] left-[46.25%] w-[17.04%] text-center text-[10.14cqw] leading-[8.32cqw] font-normal tracking-[-0.06em] text-[#f8f7f2]"
-              >
-                <span className="block">Lahé</span>
-                <span className="block">Life</span>
-              </span>
-            </Link>
+          {/* Each tile opens its project page from the middle spot; the smaller tiles
+              come to the middle when clicked. The outer tiles overhang the frame in
+              Figma; the exports are the visible parts. */}
+          <div
+            className="mt-12 xl:absolute xl:top-(--y) xl:left-(--x) xl:m-0 xl:w-(--w)"
+            style={at(0, 5832, 1920)}
+          >
+            <WorkCarousel initial={1}>
+              <WorkTile href="/work/haveli-dharampura" label="Haveli Dharampura">
+                <OptimizedImage
+                  src={`${IMG}/3.png`}
+                  alt="Multi-storey courtyard with carved wooden arches and stained-glass doors"
+                  width={494}
+                  height={741}
+                  sizes="(min-width: 640px) 44vw, 100vw"
+                />
+                {/* Figma (110, 6504) w219 on the tile; 50px type on a 494px tile = 10.12cqw. */}
+                <span
+                  aria-hidden
+                  className="font-cormorant absolute top-[66.8%] left-[22.27%] w-[44.33%] text-center text-[10.12cqw] leading-[8.3cqw] font-normal tracking-[-0.06em] text-[#f8f7f2]"
+                >
+                  <span className="block">Haveli</span>
+                  <span className="block">Dharampura</span>
+                </span>
+              </WorkTile>
+              {/* Virsa's label is baked into its export. */}
+              <WorkTile href="/work/virsa-baltistan" label="Virsa Baltistan">
+                <OptimizedImage
+                  src={`${IMG}/4.png`}
+                  alt="A stone-paved veranda between two open wooden doors, with mountains beyond"
+                  width={843}
+                  height={1061}
+                  sizes="(min-width: 640px) 44vw, 100vw"
+                />
+              </WorkTile>
+              <WorkTile href="/work/lahe-life" label="Lahé Life">
+                <OptimizedImage
+                  src={`${IMG}/5.png`}
+                  alt="A cargo ship on grey water, seen through a dark window frame"
+                  width={493}
+                  height={741}
+                  sizes="(min-width: 640px) 44vw, 100vw"
+                />
+                <span
+                  aria-hidden
+                  className="font-cormorant absolute top-[64.64%] left-[46.25%] w-[17.04%] text-center text-[10.14cqw] leading-[8.32cqw] font-normal tracking-[-0.06em] text-[#f8f7f2]"
+                >
+                  <span className="block">Lahé</span>
+                  <span className="block">Life</span>
+                </span>
+              </WorkTile>
+              <WorkTile label="Zhiwaling Hotels, coming soon">
+                <ComingSoonTile />
+              </WorkTile>
+            </WorkCarousel>
           </div>
           <p
             className="font-helvetica-ui text-sage mx-auto mt-16 max-w-2xl text-center text-[0.9375rem] leading-[1.6] tracking-[0.02em] opacity-[0.79] xl:absolute xl:top-(--y) xl:left-(--x) xl:m-0 xl:mt-0 xl:w-(--w) xl:max-w-none xl:text-[length:calc(22*var(--u))] xl:leading-[calc(25*var(--u))]"
@@ -468,7 +476,7 @@ function HospitalityDesktop() {
         <section className="px-6 py-16 md:px-12 md:py-24 xl:p-0">
           <h2
             className="font-cormorant text-center text-[2.75rem] leading-[1.05] font-normal tracking-[-0.06em] text-[#7d7062] md:text-[3.5rem] xl:absolute xl:top-(--y) xl:left-(--x) xl:m-0 xl:w-(--w) xl:text-[length:calc(90.7*var(--u))] xl:leading-[calc(95*var(--u))]"
-            style={at(413, 7360, 1088)}
+            style={at(416, 7360, 1088)}
           >
             Write to Us
           </h2>
@@ -477,7 +485,7 @@ function HospitalityDesktop() {
             {/* Photo (Figma x 961, overhanging the frame; the export is the visible
                 959px) with the cycling script and the brand marks laid over it. */}
             <div
-              className="relative aspect-[959/1378] w-full overflow-hidden xl:absolute xl:top-(--y) xl:left-(--x) xl:m-0 xl:w-(--w) [&>img]:h-full [&>img]:w-full [&>img]:object-cover"
+              className="relative aspect-[959/903] w-full overflow-hidden xl:absolute xl:top-(--y) xl:left-(--x) xl:m-0 xl:w-(--w) [&>img]:h-full [&>img]:w-full [&>img]:object-cover"
               style={at(961, 7615, 959)}
             >
               <OptimizedImage
@@ -492,10 +500,10 @@ function HospitalityDesktop() {
                   Positioned by a wrapper: ScriptCycle's root is `relative`, and
                   cn() joins classes without merging, so an `absolute` passed to
                   it can lose. */}
-              <div className="absolute top-[49.93%] left-[50.83%] w-[32.37%] -translate-x-1/2 -translate-y-1/2">
+              <div className="absolute top-[42%] left-[50.83%] w-[32.37%] -translate-x-1/2 -translate-y-1/2">
                 <ScriptCycle />
               </div>
-              <div aria-hidden className="absolute inset-x-0 top-[80.12%] h-[1.27%] text-[#f8f7f2]">
+              <div aria-hidden className="absolute inset-x-0 top-[88%] h-[2.3%] text-[#f8f7f2]">
                 <ApekshaJainWordmark className="absolute left-[34.83%] h-full" />
                 <AjcLogo className="absolute left-[61.73%] h-full" />
               </div>
@@ -800,52 +808,39 @@ function HospitalityMobile() {
         These are all living archives of our life, in our brands.
       </p>
       {/* The outer tiles overhang the frame, as in the design. */}
-      <div className="relative w-full overflow-hidden" style={{ marginTop: u(47), height: u(226) }}>
-        <Link
-          href="/work/haveli-dharampura"
-          aria-label="Haveli Dharampura"
-          className="absolute block overflow-hidden"
-          style={{ left: u(-19), top: u(28), width: u(117), height: u(175) }}
-        >
-          <OptimizedImage
-            src={`${IMG}/3.png`}
-            alt="Multi-storey courtyard with carved wooden arches and stained-glass doors"
-            width={494}
-            height={741}
-            sizes="30vw"
-            className="h-full w-full object-cover"
-          />
-        </Link>
-        <Link
-          href="/work/virsa-baltistan"
-          aria-label="Virsa Baltistan"
-          className="absolute block overflow-hidden"
-          style={{ left: u(105), top: 0, width: u(180), height: u(226) }}
-        >
-          <OptimizedImage
-            src={`${IMG}/4.png`}
-            alt="A stone-paved veranda between two open wooden doors, with mountains beyond"
-            width={843}
-            height={1061}
-            sizes="50vw"
-            className="h-full w-full object-cover"
-          />
-        </Link>
-        <Link
-          href="/work/lahe-life"
-          aria-label="Lahé Life"
-          className="absolute block overflow-hidden"
-          style={{ left: u(291), top: u(28), width: u(117), height: u(175) }}
-        >
-          <OptimizedImage
-            src={`${IMG}/5.png`}
-            alt="A cargo ship on grey water, seen through a dark window frame"
-            width={493}
-            height={741}
-            sizes="30vw"
-            className="h-full w-full object-cover"
-          />
-        </Link>
+      <div style={{ marginTop: u(47) }}>
+        <WorkCarousel mobile initial={1}>
+          <WorkTile href="/work/haveli-dharampura" label="Haveli Dharampura">
+            <OptimizedImage
+              src={`${IMG}/3.png`}
+              alt="Multi-storey courtyard with carved wooden arches and stained-glass doors"
+              width={494}
+              height={741}
+              sizes="30vw"
+            />
+          </WorkTile>
+          <WorkTile href="/work/virsa-baltistan" label="Virsa Baltistan">
+            <OptimizedImage
+              src={`${IMG}/4.png`}
+              alt="A stone-paved veranda between two open wooden doors, with mountains beyond"
+              width={843}
+              height={1061}
+              sizes="50vw"
+            />
+          </WorkTile>
+          <WorkTile href="/work/lahe-life" label="Lahé Life">
+            <OptimizedImage
+              src={`${IMG}/5.png`}
+              alt="A cargo ship on grey water, seen through a dark window frame"
+              width={493}
+              height={741}
+              sizes="30vw"
+            />
+          </WorkTile>
+          <WorkTile label="Zhiwaling Hotels, coming soon">
+            <ComingSoonTile />
+          </WorkTile>
+        </WorkCarousel>
       </div>
       <p
         className="font-helvetica-ui text-sage mx-auto text-center tracking-[0.02em] opacity-[0.79]"

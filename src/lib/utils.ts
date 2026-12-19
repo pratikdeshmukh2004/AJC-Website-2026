@@ -1,7 +1,7 @@
 /**
  * Shared helpers.
  */
-import type { CSSProperties } from "react";
+import type { CSSProperties, TouchEvent } from "react";
 
 /**
  * Join conditional class names. Lightweight alternative to clsx —
@@ -146,4 +146,33 @@ export function tabKeyTarget(key: string, index: number, count: number): number 
   if (key === "Home") return 0;
   if (key === "End") return count - 1;
   return null;
+}
+
+/** Horizontal travel (px) a touch must cover before it counts as a swipe. */
+const SWIPE_MIN_PX = 40;
+// Only one finger swipes at a time, so the start point can live at module level.
+let swipeStart: { x: number; y: number } | null = null;
+
+/**
+ * Touch handlers that turn a left / right hand glide into next / previous, for
+ * every slider that also has arrows or dots (final review: "swipeable windows").
+ * Spread onto the slider's wrapper: `<div {...swipe(prev, next)}>`. Mostly
+ * vertical drags are ignored so the page still scrolls.
+ */
+export function swipe(onPrevious: () => void, onNext: () => void) {
+  return {
+    onTouchStart: (e: TouchEvent) => {
+      swipeStart =
+        e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+    },
+    onTouchEnd: (e: TouchEvent) => {
+      if (!swipeStart) return;
+      const dx = e.changedTouches[0].clientX - swipeStart.x;
+      const dy = e.changedTouches[0].clientY - swipeStart.y;
+      swipeStart = null;
+      if (Math.abs(dx) < SWIPE_MIN_PX || Math.abs(dx) < Math.abs(dy)) return;
+      if (dx < 0) onNext();
+      else onPrevious();
+    },
+  };
 }

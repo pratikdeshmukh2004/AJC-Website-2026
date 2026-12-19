@@ -42,6 +42,11 @@ const EXPERIENCES_HREF = "/work/virsa-experiences";
 
 const SPLIT = 1991;
 // Last element: the "Haveli Dharampura" label at y22821, plus breathing room.
+// Client review: the gap between the intro and Rooms & Suites looked empty, so the
+// rest of the canvas starts GAP_CUT Figma px higher.
+const GAP_CUT = 200;
+// END stays the Figma value: the cut is taken out of the top section only, and
+// r() below is not shifted, so shortening END would clip the page's last rows.
 const END = 23061;
 const r = (y: number) => y - SPLIT;
 
@@ -454,13 +459,15 @@ function VirsaArchiveMobile() {
       <h2 className="font-cormorant mt-[100px] pl-[51px] text-[45px] leading-[50px] tracking-[-0.06em] text-[#7d7062]">
         Team
       </h2>
-      <dl className="font-helvetica-regular mt-[29px] ml-[62px] grid grid-cols-[139px_1fr] grid-rows-[36px_36px_64px_auto] text-[12px] leading-[14px] tracking-[0.02em] text-[#9b9484] uppercase">
+      <dl className="font-helvetica-regular mt-[29px] ml-[62px] grid grid-cols-[139px_1fr] grid-rows-[36px_36px_78px_auto] text-[12px] leading-[14px] tracking-[0.02em] text-[#9b9484] uppercase">
         <dt className="font-helvetica max-w-[100px] font-bold">Creative Partner</dt>
         <dd>Rashidullah Khan</dd>
         <dt className="font-helvetica font-bold">Support Team</dt>
         <dd>Virsa Baltistan</dd>
         <dt className="font-helvetica font-bold">Photography</dt>
         <dd>
+          Avani Rai
+          <br />
           Alex Buzolic
           <br />
           Marie-Eve
@@ -496,7 +503,7 @@ export function VirsaArchivePage() {
       <VirsaArchiveMobile />
       <div className="@container relative mx-auto hidden w-full max-w-[1920px] overflow-hidden bg-[#fdfbf4] [--u:calc(100cqw/1920)] md:block">
         {/* ============ HERO + INTRO (Figma y 0–1991) ============ */}
-        <section className="relative" style={{ minHeight: u(SPLIT) }}>
+        <section className="relative" style={{ minHeight: u(SPLIT - GAP_CUT) }}>
           <div
             className="absolute overflow-hidden [&_img]:absolute [&_img]:inset-0 [&_img]:h-full [&_img]:w-full [&_img]:object-cover"
             style={{ left: 0, top: 0, width: u(1920), height: u(1077) }}
@@ -547,10 +554,12 @@ export function VirsaArchivePage() {
             width={677}
             // The frame shows the first 10 lines (clipped by `toggle.y`), under the veil.
             full={INTRO.map((paragraph) => (
-              <p key={paragraph.slice(0, 24)}>{paragraph}</p>
+              <p key={paragraph.slice(0, 24)} className="mb-[calc(20*var(--u))]">
+                {paragraph}
+              </p>
             ))}
             toggle={{ x: 0, y: 280 }}
-            gapBelow={299}
+            gapBelow={299 - GAP_CUT}
           />
         </section>
 
@@ -722,6 +731,7 @@ export function VirsaArchivePage() {
             [
               [398, 645, "Cinematography", "Shivanshu Negi"],
               [398, 645, "Photography", "Ansen Antony"],
+              [914, 1125, "Photography", "Avani Rai"],
               [914, 1125, "Photography", "Alex Buzolic"],
               [914, 1125, "Photography", "Marie-Eve"],
               [1380, 1641, "Creative Partner", "Rashidullah Khan"],
@@ -729,7 +739,7 @@ export function VirsaArchivePage() {
             ] as [number, number, string, string][]
           ).map(([roleX, nameX, role, name], i) => {
             // Three columns of two rows; rows step 36px down within a column.
-            const rowY = r(22506) + (i % 2) * 36;
+            const rowY = r(22506) + [0, 1, 0, 1, 2, 0, 1][i] * 36;
             return (
               <div key={`${roleX}-${role}-${name}`} className="contents">
                 <p

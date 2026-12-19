@@ -1,47 +1,53 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
-import Image from "next/image";
+import { useEffect, useState, type CSSProperties } from "react";
+import Image, { type StaticImageData } from "next/image";
 import { cn, fig, u } from "@/lib/utils";
 // Static imports: Next fingerprints the files and applies the basePath itself.
-import mountain from "../../../public/images/philosophy/carousel-mountain.jpg";
+import mountain from "../../../public/images/philosophy/carousel-mountain.png";
 import firstLetter from "../../../public/images/philosophy/carousel-first-letter.jpg";
-import leh from "../../../public/images/philosophy/carousel-leh.jpg";
-import typewriter from "../../../public/images/philosophy/carousel-typewriter.jpg";
+import leh from "../../../public/images/philosophy/carousel-leh.png";
+import typewriter from "../../../public/images/philosophy/carousel-typewriter.png";
+import birthday from "../../../public/images/philosophy/carousel-birthday.png";
+import child from "../../../public/images/philosophy/carousel-child.png";
+import forest from "../../../public/images/philosophy/carousel-forest.png";
 
 /*
   Photo carousel — Figma: PHILOSOPHY, y3777 (1920 frame).
-  Three slides, 138px apart and centred: a portrait mountain (297 x 383), a
+  Six slides in a loop, three on screen at a time (one on phones), 138px apart and centred. The first three are: a portrait mountain (297 x 383), a
   stacked pair (375 wide: 107 card, 34 gap, 251 photo) and a typewriter
   (389 x 383). The arrows (x149 / x1743) rotate the slides in a loop.
-  On phones one slide shows at a time.
+  On phones one slide shows at a time. Clicking a photo opens it enlarged.
 */
+type Photo = { src: StaticImageData; alt: string };
+type Zoom = (photo: Photo) => void;
+
 const SLIDES = [
   {
     key: "mountain",
     width: 297,
-    body: (
-      <Image
+    body: (zoom: Zoom) => (
+      <ZoomablePhoto
         src={mountain}
         alt="Snow on a mountain ridge under heavy clouds, in black and white."
-        className="h-auto w-full"
+        zoom={zoom}
       />
     ),
   },
   {
     key: "letter",
     width: 375,
-    body: (
+    body: (zoom: Zoom) => (
       <div className="flex flex-col gap-(--stack-gap)">
-        <Image
+        <ZoomablePhoto
           src={firstLetter}
           alt="A typed card that reads “Apeksha Jain’s first letter”."
-          className="h-auto w-full"
+          zoom={zoom}
         />
-        <Image
+        <ZoomablePhoto
           src={leh}
           alt="An old street in Leh with the palace on the hill behind, in black and white."
-          className="h-auto w-full"
+          zoom={zoom}
         />
       </div>
     ),
@@ -49,11 +55,44 @@ const SLIDES = [
   {
     key: "typewriter",
     width: 389,
-    body: (
-      <Image
+    body: (zoom: Zoom) => (
+      <ZoomablePhoto
         src={typewriter}
         alt="A vintage typewriter with a sheet of paper in it."
-        className="h-auto w-full"
+        zoom={zoom}
+      />
+    ),
+  },
+  {
+    key: "birthday",
+    width: 420,
+    body: (zoom: Zoom) => (
+      <ZoomablePhoto
+        src={birthday}
+        alt="A family at a birthday under a Happy Birthday banner: a woman, a man and three children on a bed, in black and white."
+        zoom={zoom}
+      />
+    ),
+  },
+  {
+    key: "child",
+    width: 420,
+    body: (zoom: Zoom) => (
+      <ZoomablePhoto
+        src={child}
+        alt="A small child in a white dress on a clear inflatable chair, in black and white."
+        zoom={zoom}
+      />
+    ),
+  },
+  {
+    key: "forest",
+    width: 420,
+    body: (zoom: Zoom) => (
+      <ZoomablePhoto
+        src={forest}
+        alt="A woman seen from behind among pine trees, with misty mountains beyond, in black and white."
+        zoom={zoom}
       />
     ),
   },
@@ -69,6 +108,7 @@ export function PhotoCarousel({ mobile = false }: { mobile?: boolean }) {
   const slideW = (w: number) => (mobile ? u((w * 218) / 375) : fig(w, "14rem"));
   // Which way the last step went (0 until the first click), so photos slide in from that side.
   const [direction, setDirection] = useState(0);
+  const [zoomed, setZoomed] = useState<Photo | null>(null);
   const n = SLIDES.length;
   const order = SLIDES.map((_, i) => SLIDES[(i + offset) % n]);
   const step = (d: number) => {
@@ -91,7 +131,8 @@ export function PhotoCarousel({ mobile = false }: { mobile?: boolean }) {
             className={cn(
               "shrink-0",
               direction !== 0 && "ajc-slide-in",
-              i > 0 && "hidden md:block",
+              i > 0 && i < 3 && "hidden md:block",
+              i >= 3 && "hidden",
             )}
             style={
               {
@@ -102,14 +143,71 @@ export function PhotoCarousel({ mobile = false }: { mobile?: boolean }) {
               } as CSSProperties
             }
           >
-            {s.body}
+            {s.body(setZoomed)}
           </figure>
         ))}
       </div>
 
       <ArrowButton side="left" label="Previous photos" mobile={mobile} onClick={() => step(-1)} />
       <ArrowButton side="right" label="Next photos" mobile={mobile} onClick={() => step(1)} />
+
+      {zoomed ? <Lightbox photo={zoomed} onClose={() => setZoomed(null)} /> : null}
     </section>
+  );
+}
+
+/** A carousel photo that opens in the lightbox when clicked. */
+function ZoomablePhoto({ src, alt, zoom }: Photo & { zoom: Zoom }) {
+  return (
+    <button
+      type="button"
+      onClick={() => zoom({ src, alt })}
+      aria-label={`Enlarge photo: ${alt}`}
+      className="block w-full cursor-zoom-in"
+    >
+      <Image src={src} alt={alt} className="h-auto w-full" />
+    </button>
+  );
+}
+
+/** Full-screen view of one photo. Closes on click, Escape or the close button. */
+function Lightbox({ photo, onClose }: { photo: Photo; onClose: () => void }) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    const { overflow } = document.body.style;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = overflow;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [onClose]);
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={photo.alt}
+      onClick={onClose}
+      className="fixed inset-0 z-[60] grid cursor-zoom-out place-items-center bg-black/85 p-4 md:p-10"
+    >
+      <Image
+        src={photo.src}
+        alt={photo.alt}
+        sizes="92vw"
+        className="h-auto max-h-full w-auto max-w-full object-contain"
+      />
+      <button
+        type="button"
+        onClick={onClose}
+        aria-label="Close"
+        className="absolute top-4 right-4 cursor-pointer p-2 text-3xl leading-none text-white md:top-8 md:right-8"
+      >
+        &times;
+      </button>
+    </div>
   );
 }
 

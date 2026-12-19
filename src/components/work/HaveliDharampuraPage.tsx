@@ -207,7 +207,8 @@ export function HaveliDharampuraPage() {
         </p>
         <p
           className="font-helvetica absolute top-(--my) left-(--mx) w-(--mw) text-center text-[length:calc(15*var(--u))] font-bold tracking-[calc(0.3*var(--u))] text-white uppercase opacity-80 xl:top-(--y) xl:left-(--x) xl:w-(--w) xl:text-right xl:text-[length:calc(28*var(--u))] xl:tracking-[calc(0.56*var(--u))]"
-          style={place({ x: 1374, y: 504, w: 443 }, { x: 33, y: 90, w: 348 })}
+          // Phone: 348 wide, centred in the 390 frame (final review).
+          style={place({ x: 1374, y: 504, w: 443 }, { x: 21, y: 90, w: 348 })}
         >
           AJC in Old Delhi / दिल्ली
         </p>
