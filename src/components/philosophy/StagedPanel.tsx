@@ -46,7 +46,16 @@ function useScrollStage(n: number) {
     };
   }, [n]);
 
-  return { trackRef, stage };
+  // Scroll to the middle of a stage's share of the track, so the dots can jump to it.
+  const goTo = (target: number) => {
+    const el = trackRef.current;
+    if (!el) return;
+    const distance = el.offsetHeight - window.innerHeight;
+    const top = el.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({ top: top + ((target + 0.5) / n) * distance });
+  };
+
+  return { trackRef, stage, goTo };
 }
 
 /**
@@ -63,7 +72,7 @@ function useScrollStage(n: number) {
  */
 export function StagedPanel({ stages }: { stages: Stage[] }) {
   const n = stages.length;
-  const { trackRef, stage } = useScrollStage(n);
+  const { trackRef, stage, goTo } = useScrollStage(n);
 
   return (
     <section
@@ -80,13 +89,14 @@ export function StagedPanel({ stages }: { stages: Stage[] }) {
         ))}
       </div>
 
+      {/* Box and copy are decorative (aria-hidden); the dots are real buttons. */}
       <div
-        aria-hidden
         data-stage={stage + 1}
         className="sticky top-0 flex h-svh flex-col items-center justify-center gap-10 px-6 md:grid md:grid-cols-[1090fr_830fr] md:items-center md:gap-0 md:px-0"
       >
         {/* Box: centred at x458 of the 1920 frame */}
         <div
+          aria-hidden
           className="grid w-full place-items-center md:h-full"
           style={{ paddingRight: fig(174, "0px") }}
         >
@@ -108,6 +118,7 @@ export function StagedPanel({ stages }: { stages: Stage[] }) {
         {/* Copy + progress dots */}
         <div className="w-full max-w-md md:max-w-none">
           <div
+            aria-hidden
             className="grid"
             style={{ maxWidth: `min(100%, ${fig(540, "20rem")})`, minHeight: fig(250, "12rem") }}
           >
@@ -132,12 +143,16 @@ export function StagedPanel({ stages }: { stages: Stage[] }) {
             }}
           >
             {stages.map((_, i) => (
-              <span
+              <button
                 key={i}
+                type="button"
+                onClick={() => goTo(i)}
+                aria-label={`Show step ${i + 1} of ${n}`}
+                aria-current={i === stage ? "step" : undefined}
                 data-dot={i < stage + 1 ? "filled" : "empty"}
                 className={cn(
-                  "rounded-full border-[1.5px] border-[#7d7062] transition-colors duration-500",
-                  i < stage + 1 ? "bg-[#7d7062]" : "bg-transparent",
+                  "cursor-pointer rounded-full border-[1.5px] border-[#7d7062] transition-colors duration-500",
+                  i < stage + 1 ? "bg-[#7d7062]" : "bg-transparent hover:bg-[#7d7062]/40",
                 )}
                 style={{ width: fig(20, "0.75rem"), height: fig(20, "0.75rem") }}
               />
@@ -158,7 +173,7 @@ export function StagedPanel({ stages }: { stages: Stage[] }) {
  */
 export function StagedPanelMobile({ stages }: { stages: Stage[] }) {
   const n = stages.length;
-  const { trackRef, stage } = useScrollStage(n);
+  const { trackRef, stage, goTo } = useScrollStage(n);
 
   return (
     <section
@@ -174,12 +189,11 @@ export function StagedPanelMobile({ stages }: { stages: Stage[] }) {
       </div>
 
       <div
-        aria-hidden
         data-stage={stage + 1}
         className="sticky top-0 flex h-svh flex-col justify-center pl-[calc(61*var(--u))]"
       >
         {/* Boxes share a baseline so the lid opens upward between stages. */}
-        <div className="grid items-end">
+        <div aria-hidden className="grid items-end">
           {stages.map((s, i) => (
             <Image
               key={s.image.src}
@@ -195,6 +209,7 @@ export function StagedPanelMobile({ stages }: { stages: Stage[] }) {
           ))}
         </div>
         <div
+          aria-hidden
           className="grid [&_h2]:text-[length:calc(35.3*var(--u))]! [&_h2]:leading-[calc(37*var(--u))]! [&_h2]:whitespace-nowrap [&_h2+p]:mt-[calc(18*var(--u))]! [&_h2+p]:text-[length:calc(13.4*var(--u))]! [&_h2+p]:leading-[calc(17*var(--u))]! [&_p+p]:mt-[calc(14*var(--u))]! [&>div>div]:text-[length:calc(12*var(--u))]! [&>div>div]:leading-[calc(14*var(--u))]! [&>div>div]:tracking-[0.02em]!"
           style={{ marginTop: u(40), width: u(270) }}
         >
@@ -212,11 +227,15 @@ export function StagedPanelMobile({ stages }: { stages: Stage[] }) {
         </div>
         <div className="flex" style={{ marginTop: u(30), gap: u(24) }}>
           {stages.map((_, d) => (
-            <span
+            <button
               key={d}
+              type="button"
+              onClick={() => goTo(d)}
+              aria-label={`Show step ${d + 1} of ${n}`}
+              aria-current={d === stage ? "step" : undefined}
               data-dot={d <= stage ? "filled" : "empty"}
               className={cn(
-                "rounded-full border border-[#7d7062] transition-colors duration-500",
+                "cursor-pointer rounded-full border border-[#7d7062] transition-colors duration-500",
                 d <= stage ? "bg-[#7d7062]" : "bg-transparent",
               )}
               style={{ width: u(12), height: u(12) }}

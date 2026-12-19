@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import OptimizedImage from "@/components/ui/OptimizedImage";
 import { BandDots } from "@/components/home/BandDots";
 import { AboutWhatWeDo } from "@/components/about/AboutWhatWeDo";
+import { ProjectLink } from "@/components/about/ProjectLink";
 import { ScrollLine } from "@/components/about/ScrollLine";
 import { assetPath, u } from "@/lib/utils";
 
@@ -58,6 +59,9 @@ const IMG = assetPath("/images/about");
 
 // The band spans Figma y 2397..3477; everything below is rebased by this.
 const BAND_BOTTOM_FY = 3477;
+// Figma leaves 610px between the What We Do image base (y5010) and the Our Work
+// title (y5620); the final review asked for less, so that block is lifted by this.
+const OUR_WORK_LIFT = 300;
 
 // Dot markers on the Our Work divider line (Figma y), rebased to the bottom
 // canvas (−BAND_BOTTOM_FY).
@@ -186,12 +190,15 @@ function AboutDesktop() {
       {/* ---- Bottom slice: Figma y 3477..14619 (every top rebased by -3477).
           Height trims the empty frame remainder; 160u keeps the last region
           off the bottom edge. ---- */}
-      <div className="relative h-[calc((13372+160-3477)*var(--u))] w-full">
+      <div
+        className="relative w-full"
+        style={{ height: u(13372 + 160 - BAND_BOTTOM_FY - OUR_WORK_LIFT) }}
+      >
         {/* Statement — Cormorant 47, centred (3918 − 3477 = 441) */}
         <div className="font-cormorant absolute top-[calc((3918-3477)*var(--u))] left-1/2 w-[calc(946*var(--u))] -translate-x-1/2 text-center text-[length:calc(47*var(--u))] leading-[calc(48*var(--u))] font-normal tracking-[-0.01em] text-[#8b7f73]">
           <p>Our work is the crossover of the past</p>
-          <p>into the present. When done right, it</p>
-          <p>belongs back to the place where we started.</p>
+          <p>into the present. When done right, it belongs</p>
+          <p>back to the place where we started.</p>
         </div>
         {/* "ajc" wordmark — Helvetica 20 uppercase, centred, #887a6c */}
         <p className="font-helvetica-regular absolute top-[calc((4091-3477)*var(--u))] left-1/2 -translate-x-1/2 text-center text-[length:calc(20*var(--u))] tracking-[calc(0.4*var(--u))] text-[#887a6c] uppercase">
@@ -212,297 +219,334 @@ function AboutDesktop() {
         {/* Services list (Figma y4766) as tabs; the selected one's note and link
             show at y4804 on the right. */}
         <AboutWhatWeDo />
-        {/* Our Work — section title */}
-        <p className="font-cormorant absolute top-[calc((5620-3477)*var(--u))] left-[calc(209*var(--u))] w-[calc(610*var(--u))] text-[length:calc(104*var(--u))] leading-[calc(152*var(--u))] font-normal tracking-[-0.06em] text-[#8b7f73]">
-          Our Work
-        </p>
-        {/* Our Work divider + dots (#978c7f); 5892 − 3477 = 2415. The line fills in
+        {/* Final review: "a lot of space before OUR WORK". Everything from the
+            Our Work title down sits OUR_WORK_LIFT higher than its Figma y; the
+            children keep their frame coordinates. */}
+        <div
+          className="absolute left-0 h-0 w-full"
+          style={{ top: `calc(${u(OUR_WORK_LIFT)} * -1)` }}
+        >
+          {/* Our Work — section title */}
+          <p className="font-cormorant absolute top-[calc((5620-3477)*var(--u))] left-[calc(209*var(--u))] w-[calc(610*var(--u))] text-[length:calc(104*var(--u))] leading-[calc(152*var(--u))] font-normal tracking-[-0.06em] text-[#8b7f73]">
+            Our Work
+          </p>
+          {/* Our Work divider + dots (#978c7f); 5892 − 3477 = 2415. The line fills in
             as you scroll down it. */}
-        <ScrollLine className="top-[calc((5892-3477)*var(--u))] left-[calc(50%_-_74.5*var(--u))] h-[calc(7464*var(--u))] w-[calc(1*var(--u))]" />
-        {DOT_TOPS.map((top) => (
+          <ScrollLine className="top-[calc((5892-3477)*var(--u))] left-[calc(50%_-_74.5*var(--u))] h-[calc(7464*var(--u))] w-[calc(1*var(--u))]" />
+          {DOT_TOPS.map((top) => (
+            <div
+              key={top}
+              data-rail-dot
+              className="absolute left-[calc(50%_-_82.5*var(--u))] h-[calc(16*var(--u))] w-[calc(16*var(--u))] rounded-full bg-[#978c7f] transition-colors duration-300 data-[reached]:bg-[#7d7062]"
+              style={{ top: u(top) }}
+            />
+          ))}
+          {/* Region: In Bhutan */}
           <div
-            key={top}
-            data-rail-dot
-            className="absolute left-[calc(50%_-_82.5*var(--u))] h-[calc(16*var(--u))] w-[calc(16*var(--u))] rounded-full bg-[#978c7f] transition-colors duration-300 data-[reached]:bg-[#7d7062]"
-            style={{ top: u(top) }}
-          />
-        ))}
-        {/* Region: In Bhutan */}
-        <div
-          className={`absolute left-[calc(957*var(--u))] h-[calc(975*var(--u))] w-[calc(900*var(--u))] overflow-hidden [&_img]:h-full [&_img]:w-full [&_img]:object-cover`}
-          style={{ top: u(5883 - 3477) }}
-        >
-          <OptimizedImage
-            src={`${IMG}/5.png`}
-            alt="Bhutan — prayer flags over the valley"
-            width={900}
-            height={975}
-            sizes="(min-width:768px) 50vw, 100vw"
-          />
-        </div>
-        <p
-          className={`font-cormorant absolute left-[calc(147*var(--u))] w-[calc(610*var(--u))] text-[length:calc(85*var(--u))] leading-[calc(111*var(--u))] font-normal tracking-[calc(-3.4*var(--u))] text-[#8b7f73]`}
-          style={{ top: u(6381 - 3477) }}
-        >
-          In Bhutan
-        </p>
-        <div
-          className={`font-helvetica-regular absolute left-[calc(147*var(--u))] w-[calc(576*var(--u))] text-[length:calc(22*var(--u))] leading-[calc(24*var(--u))] tracking-[0.02em] text-[#8b7f73] opacity-[0.79]`}
-          style={{ top: u(6539 - 3477) }}
-        >
-          <p>
-            There are journeys that transform human perspective; As you descend into the land of the
-            Thunder Dragon, whose belly has the slow-moving towns of Bhutan, you enter the world’s
-            last Shangri-La—protected by Himalayan mountains and dense forests. Here, the 21st
-            century comes to a hold and Buddhist prophecies still live in the air. Here, a life of
-            balance is their spirituality.
+            className={`absolute left-[calc(957*var(--u))] h-[calc(975*var(--u))] w-[calc(900*var(--u))] overflow-hidden [&_img]:h-full [&_img]:w-full [&_img]:object-cover`}
+            style={{ top: u(5883 - 3477) }}
+          >
+            <OptimizedImage
+              src={`${IMG}/5.png`}
+              alt="Bhutan — prayer flags over the valley"
+              width={900}
+              height={975}
+              sizes="(min-width:768px) 50vw, 100vw"
+            />
+          </div>
+          <p
+            className={`font-cormorant absolute left-[calc(147*var(--u))] w-[calc(610*var(--u))] text-[length:calc(85*var(--u))] leading-[calc(111*var(--u))] font-normal tracking-[calc(-3.4*var(--u))] text-[#8b7f73]`}
+            style={{ top: u(6381 - 3477) }}
+          >
+            In Bhutan
           </p>
-        </div>
-        <div
-          className={`font-helvetica-regular absolute text-[length:calc(22.85*var(--u))] leading-[1.15] tracking-[calc(0.457*var(--u))] whitespace-nowrap text-[#7d7062] uppercase opacity-[0.99]`}
-          style={{ left: u(147), top: u(6806 - 3477) }}
-        >
-          <p>raé by zhiwaling</p>
-          <p>Ascent by ZHIWALING</p>
-        </div>
-        {/* Region: In Ladakh */}
-        <div
-          className={`absolute left-[calc(957*var(--u))] h-[calc(975*var(--u))] w-[calc(900*var(--u))] overflow-hidden [&_img]:h-full [&_img]:w-full [&_img]:object-cover`}
-          style={{ top: u(6966 - 3477) }}
-        >
-          <OptimizedImage
-            src={`${IMG}/6.png`}
-            alt="Ladakh — K2 under cloud"
-            width={900}
-            height={975}
-            sizes="(min-width:768px) 50vw, 100vw"
-          />
-        </div>
-        <p
-          className={`font-cormorant absolute left-[calc(147*var(--u))] w-[calc(610*var(--u))] text-[length:calc(85*var(--u))] leading-[calc(111*var(--u))] font-normal tracking-[calc(-3.4*var(--u))] text-[#8b7f73]`}
-          style={{ top: u(7406 - 3477) }}
-        >
-          In Ladakh
-        </p>
-        <div
-          className={`font-helvetica-regular absolute left-[calc(147*var(--u))] w-[calc(576*var(--u))] text-[length:calc(22*var(--u))] leading-[calc(24*var(--u))] tracking-[0.02em] text-[#8b7f73] opacity-[0.79]`}
-          style={{ top: u(7564 - 3477) }}
-        >
-          <p>
-            Our home for all of two years, Ladakh is an ancient land in the shadows of the Himalayas
-            and the Karakoram. It is where one feels small in front of the mountains, and giant in
-            the realm of possibilities. Some say, it is the last wilderness left wild, each relic
-            still breathing, from the generations that traversed these mountains long before us. As
-            keepers of history, and tellers of story, we entered Ladakh to never leave.
+          <div
+            className={`font-helvetica-regular absolute left-[calc(147*var(--u))] w-[calc(576*var(--u))] text-[length:calc(22*var(--u))] leading-[calc(24*var(--u))] tracking-[0.02em] text-[#8b7f73] opacity-[0.79]`}
+            style={{ top: u(6539 - 3477) }}
+          >
+            <p>
+              There are journeys that transform human perspective; As you descend into the land of
+              the Thunder Dragon, whose belly has the slow-moving towns of Bhutan, you enter the
+              world’s last Shangri-La—protected by Himalayan mountains and dense forests. Here, the
+              21st century comes to a hold and Buddhist prophecies still live in the air. Here, a
+              life of balance is their spirituality.
+            </p>
+          </div>
+          <div
+            className={`font-helvetica-regular absolute text-[length:calc(22.85*var(--u))] leading-[1.15] tracking-[calc(0.457*var(--u))] whitespace-nowrap text-[#7d7062] uppercase opacity-[0.99]`}
+            style={{ left: u(147), top: u(6806 - 3477) }}
+          >
+            <p>
+              <ProjectLink>raé by zhiwaling</ProjectLink>
+            </p>
+            <p>
+              <ProjectLink>Ascent by ZHIWALING</ProjectLink>
+            </p>
+          </div>
+          {/* Region: In Ladakh */}
+          <div
+            className={`absolute left-[calc(957*var(--u))] h-[calc(975*var(--u))] w-[calc(900*var(--u))] overflow-hidden [&_img]:h-full [&_img]:w-full [&_img]:object-cover`}
+            style={{ top: u(6966 - 3477) }}
+          >
+            <OptimizedImage
+              src={`${IMG}/6.png`}
+              alt="Ladakh — K2 under cloud"
+              width={900}
+              height={975}
+              sizes="(min-width:768px) 50vw, 100vw"
+            />
+          </div>
+          <p
+            className={`font-cormorant absolute left-[calc(147*var(--u))] w-[calc(610*var(--u))] text-[length:calc(85*var(--u))] leading-[calc(111*var(--u))] font-normal tracking-[calc(-3.4*var(--u))] text-[#8b7f73]`}
+            style={{ top: u(7406 - 3477) }}
+          >
+            In Ladakh
           </p>
-        </div>
-        <div
-          className={`font-helvetica-regular absolute text-[length:calc(22.85*var(--u))] leading-[1.15] tracking-[calc(0.457*var(--u))] whitespace-nowrap text-[#7d7062] uppercase opacity-[0.99]`}
-          style={{ left: u(147), top: u(7856 - 3477) }}
-        >
-          <p>VIRSA BALTISTAN</p>
-          <p>farmers’ house</p>
-        </div>
-        <div
-          className={`font-helvetica-regular absolute text-[length:calc(22.85*var(--u))] leading-[1.15] tracking-[calc(0.457*var(--u))] whitespace-nowrap text-[#7d7062] uppercase opacity-[0.99]`}
-          style={{ left: u(394.96), top: u(7856 - 3477) }}
-        >
-          <p>HILL TRIBE</p>
-          <p>silk route</p>
-        </div>
-        <div
-          className={`font-helvetica-regular absolute text-[length:calc(22.85*var(--u))] leading-[1.15] tracking-[calc(0.457*var(--u))] whitespace-nowrap text-[#7d7062] uppercase opacity-[0.99]`}
-          style={{ left: u(577.63), top: u(7856 - 3477) }}
-        >
-          <p>balti kitchen</p>
-          <p>ALCHI KITCHEN</p>
-        </div>
-        {/* Region: In Punjab */}
-        <div
-          className={`absolute left-[calc(957*var(--u))] h-[calc(975*var(--u))] w-[calc(900*var(--u))] overflow-hidden [&_img]:h-full [&_img]:w-full [&_img]:object-cover`}
-          style={{ top: u(8049 - 3477) }}
-        >
-          <OptimizedImage
-            src={`${IMG}/7.png`}
-            alt="Punjab — the Golden Temple"
-            width={900}
-            height={975}
-            sizes="(min-width:768px) 50vw, 100vw"
-          />
-        </div>
-        <p
-          className={`font-cormorant absolute left-[calc(147*var(--u))] w-[calc(610*var(--u))] text-[length:calc(85*var(--u))] leading-[calc(111*var(--u))] font-normal tracking-[calc(-3.4*var(--u))] text-[#8b7f73]`}
-          style={{ top: u(8550 - 3477) }}
-        >
-          In Punjab
-        </p>
-        <div
-          className={`font-helvetica-regular absolute left-[calc(147*var(--u))] w-[calc(576*var(--u))] text-[length:calc(22*var(--u))] leading-[calc(24*var(--u))] tracking-[0.02em] text-[#8b7f73] opacity-[0.79]`}
-          style={{ top: u(8708 - 3477) }}
-        >
-          <p>
-            Punjab is soul—it is Khatirdari, a spirit that loosely translates to absolute
-            hospitality and warmth for guests. As you walk through, you find what we call
-            &apos;alive archives&apos;— in local people, some old stories, folk music, and purani
-            Havelis where history is as present as shared laughter and a lot of food. That feeling
-            of coming home is native to here, and it is one place where we truly felt ‘taken care
-            of’.
+          <div
+            className={`font-helvetica-regular absolute left-[calc(147*var(--u))] w-[calc(576*var(--u))] text-[length:calc(22*var(--u))] leading-[calc(24*var(--u))] tracking-[0.02em] text-[#8b7f73] opacity-[0.79]`}
+            style={{ top: u(7564 - 3477) }}
+          >
+            <p>
+              Our home for all of two years, Ladakh is an ancient land in the shadows of the
+              Himalayas and the Karakoram. It is where one feels small in front of the mountains,
+              and giant in the realm of possibilities. Some say, it is the last wilderness left
+              wild, each relic still breathing, from the generations that traversed these mountains
+              long before us. As keepers of history, and tellers of story, we entered Ladakh to
+              never leave.
+            </p>
+          </div>
+          <div
+            className={`font-helvetica-regular absolute text-[length:calc(22.85*var(--u))] leading-[1.15] tracking-[calc(0.457*var(--u))] whitespace-nowrap text-[#7d7062] uppercase opacity-[0.99]`}
+            style={{ left: u(147), top: u(7856 - 3477) }}
+          >
+            <p>
+              <ProjectLink slug="virsa-baltistan">VIRSA BALTISTAN</ProjectLink>
+            </p>
+            <p>
+              <ProjectLink slug="farmers-house-cafe">farmers’ house</ProjectLink>
+            </p>
+          </div>
+          <div
+            className={`font-helvetica-regular absolute text-[length:calc(22.85*var(--u))] leading-[1.15] tracking-[calc(0.457*var(--u))] whitespace-nowrap text-[#7d7062] uppercase opacity-[0.99]`}
+            style={{ left: u(394.96), top: u(7856 - 3477) }}
+          >
+            <p>
+              <ProjectLink slug="hill-tribe">HILL TRIBE</ProjectLink>
+            </p>
+            <p>
+              <ProjectLink slug="silk-route-atelier">silk route</ProjectLink>
+            </p>
+          </div>
+          <div
+            className={`font-helvetica-regular absolute text-[length:calc(22.85*var(--u))] leading-[1.15] tracking-[calc(0.457*var(--u))] whitespace-nowrap text-[#7d7062] uppercase opacity-[0.99]`}
+            style={{ left: u(577.63), top: u(7856 - 3477) }}
+          >
+            <p>
+              <ProjectLink slug="balti-kitchen">balti kitchen</ProjectLink>
+            </p>
+            <p>
+              <ProjectLink slug="alchi-kitchen">ALCHI KITCHEN</ProjectLink>
+            </p>
+          </div>
+          {/* Region: In Punjab */}
+          <div
+            className={`absolute left-[calc(957*var(--u))] h-[calc(975*var(--u))] w-[calc(900*var(--u))] overflow-hidden [&_img]:h-full [&_img]:w-full [&_img]:object-cover`}
+            style={{ top: u(8049 - 3477) }}
+          >
+            <OptimizedImage
+              src={`${IMG}/7.png`}
+              alt="Punjab — the Golden Temple"
+              width={900}
+              height={975}
+              sizes="(min-width:768px) 50vw, 100vw"
+            />
+          </div>
+          <p
+            className={`font-cormorant absolute left-[calc(147*var(--u))] w-[calc(610*var(--u))] text-[length:calc(85*var(--u))] leading-[calc(111*var(--u))] font-normal tracking-[calc(-3.4*var(--u))] text-[#8b7f73]`}
+            style={{ top: u(8550 - 3477) }}
+          >
+            In Punjab
           </p>
-        </div>
-        <div
-          className={`font-helvetica-regular absolute text-[length:calc(22.85*var(--u))] leading-[1.15] tracking-[calc(0.457*var(--u))] whitespace-nowrap text-[#7d7062] uppercase opacity-[0.99]`}
-          style={{ left: u(147), top: u(8998 - 3477) }}
-        >
-          <p>ranjit’s svaasa</p>
-        </div>
-        {/* Region: In Assam */}
-        <div
-          className={`absolute left-[calc(957*var(--u))] h-[calc(975*var(--u))] w-[calc(900*var(--u))] overflow-hidden [&_img]:h-full [&_img]:w-full [&_img]:object-cover`}
-          style={{ top: u(9132 - 3477) }}
-        >
-          <OptimizedImage
-            src={`${IMG}/8.png`}
-            alt="Assam — river temple on the Brahmaputra"
-            width={900}
-            height={975}
-            sizes="(min-width:768px) 50vw, 100vw"
-          />
-        </div>
-        <p
-          className={`font-cormorant absolute left-[calc(147*var(--u))] w-[calc(610*var(--u))] text-[length:calc(85*var(--u))] leading-[calc(111*var(--u))] font-normal tracking-[calc(-3.4*var(--u))] text-[#8b7f73]`}
-          style={{ top: u(9630 - 3477) }}
-        >
-          In Assam
-        </p>
-        <div
-          className={`font-helvetica-regular absolute left-[calc(147*var(--u))] w-[calc(576*var(--u))] text-[length:calc(22*var(--u))] leading-[calc(24*var(--u))] tracking-[0.02em] text-[#8b7f73] opacity-[0.79]`}
-          style={{ top: u(9788 - 3477) }}
-        >
-          <p>
-            Assam is the wild heart of eastern India, that can be entered through land, through
-            water, through loom and through the wild. Under its dense green canopy and along the
-            Brahmaputra&apos;s sweeping banks, time softens. Tea is sipped slowly, always out of a
-            kettle. Life is lived patiently, often in coexistence, where birds and a gentle breeze
-            carry the forests across the land.
+          <div
+            className={`font-helvetica-regular absolute left-[calc(147*var(--u))] w-[calc(576*var(--u))] text-[length:calc(22*var(--u))] leading-[calc(24*var(--u))] tracking-[0.02em] text-[#8b7f73] opacity-[0.79]`}
+            style={{ top: u(8708 - 3477) }}
+          >
+            <p>
+              Punjab is soul—it is Khatirdari, a spirit that loosely translates to absolute
+              hospitality and warmth for guests. As you walk through, you find what we call
+              &apos;alive archives&apos;— in local people, some old stories, folk music, and purani
+              Havelis where history is as present as shared laughter and a lot of food. That feeling
+              of coming home is native to here, and it is one place where we truly felt ‘taken care
+              of’.
+            </p>
+          </div>
+          <div
+            className={`font-helvetica-regular absolute text-[length:calc(22.85*var(--u))] leading-[1.15] tracking-[calc(0.457*var(--u))] whitespace-nowrap text-[#7d7062] uppercase opacity-[0.99]`}
+            style={{ left: u(147), top: u(8998 - 3477) }}
+          >
+            <p>
+              <ProjectLink slug="ranjits-svaasa">ranjit’s svaasa</ProjectLink>
+            </p>
+          </div>
+          {/* Region: In Assam */}
+          <div
+            className={`absolute left-[calc(957*var(--u))] h-[calc(975*var(--u))] w-[calc(900*var(--u))] overflow-hidden [&_img]:h-full [&_img]:w-full [&_img]:object-cover`}
+            style={{ top: u(9132 - 3477) }}
+          >
+            <OptimizedImage
+              src={`${IMG}/8.png`}
+              alt="Assam — river temple on the Brahmaputra"
+              width={900}
+              height={975}
+              sizes="(min-width:768px) 50vw, 100vw"
+            />
+          </div>
+          <p
+            className={`font-cormorant absolute left-[calc(147*var(--u))] w-[calc(610*var(--u))] text-[length:calc(85*var(--u))] leading-[calc(111*var(--u))] font-normal tracking-[calc(-3.4*var(--u))] text-[#8b7f73]`}
+            style={{ top: u(9630 - 3477) }}
+          >
+            In Assam
           </p>
-        </div>
-        <div
-          className={`font-helvetica-regular absolute text-[length:calc(22.85*var(--u))] leading-[1.15] tracking-[calc(0.457*var(--u))] whitespace-nowrap text-[#7d7062] uppercase opacity-[0.99]`}
-          style={{ left: u(147), top: u(10055 - 3477) }}
-        >
-          <p>laheké cafe</p>
-          <p>lahé life</p>
-        </div>
-        {/* Region: In Bengal */}
-        <div
-          className={`absolute left-[calc(957*var(--u))] h-[calc(975*var(--u))] w-[calc(900*var(--u))] overflow-hidden [&_img]:h-full [&_img]:w-full [&_img]:object-cover`}
-          style={{ top: u(10215 - 3477) }}
-        >
-          <OptimizedImage
-            src={`${IMG}/9.png`}
-            alt="Bengal — the Howrah Bridge"
-            width={900}
-            height={975}
-            sizes="(min-width:768px) 50vw, 100vw"
-          />
-        </div>
-        <p
-          className={`font-cormorant absolute left-[calc(147*var(--u))] w-[calc(610*var(--u))] text-[length:calc(85*var(--u))] leading-[calc(111*var(--u))] font-normal tracking-[calc(-3.4*var(--u))] text-[#8b7f73]`}
-          style={{ top: u(10739 - 3477) }}
-        >
-          In Bengal
-        </p>
-        <div
-          className={`font-helvetica-regular absolute left-[calc(147*var(--u))] w-[calc(576*var(--u))] text-[length:calc(22*var(--u))] leading-[calc(24*var(--u))] tracking-[0.02em] text-[#8b7f73] opacity-[0.79]`}
-          style={{ top: u(10897 - 3477) }}
-        >
-          <p>
-            Most people look at Bengal and see soil; we looked at the Hooghly and saw a living,
-            breathing artery. On those river banks, life unfolds without a stage—raw, rooted, and
-            completely indifferent to modern speed. We had never seen how differently waterways move
-            before, carrying daily rituals, old trade routes, and silent dignity, that now reflects
-            in our visuals of them.
+          <div
+            className={`font-helvetica-regular absolute left-[calc(147*var(--u))] w-[calc(576*var(--u))] text-[length:calc(22*var(--u))] leading-[calc(24*var(--u))] tracking-[0.02em] text-[#8b7f73] opacity-[0.79]`}
+            style={{ top: u(9788 - 3477) }}
+          >
+            <p>
+              Assam is the wild heart of eastern India, that can be entered through land, through
+              water, through loom and through the wild. Under its dense green canopy and along the
+              Brahmaputra&apos;s sweeping banks, time softens. Tea is sipped slowly, always out of a
+              kettle. Life is lived patiently, often in coexistence, where birds and a gentle breeze
+              carry the forests across the land.
+            </p>
+          </div>
+          <div
+            className={`font-helvetica-regular absolute text-[length:calc(22.85*var(--u))] leading-[1.15] tracking-[calc(0.457*var(--u))] whitespace-nowrap text-[#7d7062] uppercase opacity-[0.99]`}
+            style={{ left: u(147), top: u(10055 - 3477) }}
+          >
+            <p>
+              <ProjectLink slug="laheke-cafe">laheké cafe</ProjectLink>
+            </p>
+            <p>
+              <ProjectLink slug="lahe-life">lahé life</ProjectLink>
+            </p>
+          </div>
+          {/* Region: In Bengal */}
+          <div
+            className={`absolute left-[calc(957*var(--u))] h-[calc(975*var(--u))] w-[calc(900*var(--u))] overflow-hidden [&_img]:h-full [&_img]:w-full [&_img]:object-cover`}
+            style={{ top: u(10215 - 3477) }}
+          >
+            <OptimizedImage
+              src={`${IMG}/9.png`}
+              alt="Bengal — the Howrah Bridge"
+              width={900}
+              height={975}
+              sizes="(min-width:768px) 50vw, 100vw"
+            />
+          </div>
+          <p
+            className={`font-cormorant absolute left-[calc(147*var(--u))] w-[calc(610*var(--u))] text-[length:calc(85*var(--u))] leading-[calc(111*var(--u))] font-normal tracking-[calc(-3.4*var(--u))] text-[#8b7f73]`}
+            style={{ top: u(10739 - 3477) }}
+          >
+            In Bengal
           </p>
-        </div>
-        <div
-          className={`font-helvetica-regular absolute text-[length:calc(22.85*var(--u))] leading-[1.15] tracking-[calc(0.457*var(--u))] whitespace-nowrap text-[#7d7062] uppercase opacity-[0.99]`}
-          style={{ left: u(147), top: u(11164 - 3477) }}
-        >
-          <p>assam bengal navigation</p>
-        </div>
-        {/* Region: In Delhi */}
-        <div
-          className={`absolute left-[calc(957*var(--u))] h-[calc(975*var(--u))] w-[calc(900*var(--u))] overflow-hidden [&_img]:h-full [&_img]:w-full [&_img]:object-cover`}
-          style={{ top: u(11298 - 3477) }}
-        >
-          <OptimizedImage
-            src={`${IMG}/10.png`}
-            alt="Delhi — the Red Fort"
-            width={900}
-            height={975}
-            sizes="(min-width:768px) 50vw, 100vw"
-          />
-        </div>
-        <p
-          className={`font-cormorant absolute left-[calc(147*var(--u))] w-[calc(610*var(--u))] text-[length:calc(85*var(--u))] leading-[calc(111*var(--u))] font-normal tracking-[calc(-3.4*var(--u))] text-[#8b7f73]`}
-          style={{ top: u(11799 - 3477) }}
-        >
-          In Delhi
-        </p>
-        <div
-          className={`font-helvetica-regular absolute left-[calc(147*var(--u))] w-[calc(576*var(--u))] text-[length:calc(22*var(--u))] leading-[calc(24*var(--u))] tracking-[0.02em] text-[#8b7f73] opacity-[0.79]`}
-          style={{ top: u(11957 - 3477) }}
-        >
-          <p>
-            Delhi is our cultural chaos, our curiosity. Home to many communities and India’s
-            greatest historic events, it is a city that reciprocates love in its own kind ways.
-            Walking the soul of Purani Dilli’s labyrinthine lanes, the said chaos led us to
-            Dharampura, where Mughal history resides in a 200-year-old Haveli. Century-old locals
-            still tell its story, opening a world of living history within their own.
+          <div
+            className={`font-helvetica-regular absolute left-[calc(147*var(--u))] w-[calc(576*var(--u))] text-[length:calc(22*var(--u))] leading-[calc(24*var(--u))] tracking-[0.02em] text-[#8b7f73] opacity-[0.79]`}
+            style={{ top: u(10897 - 3477) }}
+          >
+            <p>
+              Most people look at Bengal and see soil; we looked at the Hooghly and saw a living,
+              breathing artery. On those river banks, life unfolds without a stage—raw, rooted, and
+              completely indifferent to modern speed. We had never seen how differently waterways
+              move before, carrying daily rituals, old trade routes, and silent dignity, that now
+              reflects in our visuals of them.
+            </p>
+          </div>
+          <div
+            className={`font-helvetica-regular absolute text-[length:calc(22.85*var(--u))] leading-[1.15] tracking-[calc(0.457*var(--u))] whitespace-nowrap text-[#7d7062] uppercase opacity-[0.99]`}
+            style={{ left: u(147), top: u(11164 - 3477) }}
+          >
+            <p>
+              <ProjectLink slug="assam-bengal-navigation">assam bengal navigation</ProjectLink>
+            </p>
+          </div>
+          {/* Region: In Delhi */}
+          <div
+            className={`absolute left-[calc(957*var(--u))] h-[calc(975*var(--u))] w-[calc(900*var(--u))] overflow-hidden [&_img]:h-full [&_img]:w-full [&_img]:object-cover`}
+            style={{ top: u(11298 - 3477) }}
+          >
+            <OptimizedImage
+              src={`${IMG}/10.png`}
+              alt="Delhi — the Red Fort"
+              width={900}
+              height={975}
+              sizes="(min-width:768px) 50vw, 100vw"
+            />
+          </div>
+          <p
+            className={`font-cormorant absolute left-[calc(147*var(--u))] w-[calc(610*var(--u))] text-[length:calc(85*var(--u))] leading-[calc(111*var(--u))] font-normal tracking-[calc(-3.4*var(--u))] text-[#8b7f73]`}
+            style={{ top: u(11799 - 3477) }}
+          >
+            In Delhi
           </p>
-        </div>
-        <div
-          className={`font-helvetica-regular absolute text-[length:calc(22.85*var(--u))] leading-[1.15] tracking-[calc(0.457*var(--u))] whitespace-nowrap text-[#7d7062] uppercase opacity-[0.99]`}
-          style={{ left: u(147), top: u(12247 - 3477) }}
-        >
-          <p>haveli dharampura</p>
-        </div>
-        {/* Region: In Rajasthan */}
-        <div
-          className={`absolute left-[calc(957*var(--u))] h-[calc(975*var(--u))] w-[calc(900*var(--u))] overflow-hidden [&_img]:h-full [&_img]:w-full [&_img]:object-cover`}
-          style={{ top: u(12381 - 3477) }}
-        >
-          <OptimizedImage
-            src={`${IMG}/11.png`}
-            alt="Rajasthan — the Lake Palace"
-            width={900}
-            height={975}
-            sizes="(min-width:768px) 50vw, 100vw"
-          />
-        </div>
-        <p
-          className={`font-cormorant absolute left-[calc(147*var(--u))] w-[calc(610*var(--u))] text-[length:calc(85*var(--u))] leading-[calc(111*var(--u))] font-normal tracking-[calc(-3.4*var(--u))] text-[#8b7f73]`}
-          style={{ top: u(12899 - 3477) }}
-        >
-          In Rajasthan
-        </p>
-        <div
-          className={`font-helvetica-regular absolute left-[calc(147*var(--u))] w-[calc(576*var(--u))] text-[length:calc(22*var(--u))] leading-[calc(24*var(--u))] tracking-[0.02em] text-[#8b7f73] opacity-[0.79]`}
-          style={{ top: u(13057 - 3477) }}
-        >
-          <p>
-            In Rajasthan, royalty was once a rule of India, written into fort walls, golden sands,
-            and generations of lineage. Standing within architecture that has witnessed centuries
-            turn, we felt the monumental weight of living history that refuses to become a memory.
-            Here, heritage survives, as does the hospitality, now shaped regally, for the modern
-            traveler.
+          <div
+            className={`font-helvetica-regular absolute left-[calc(147*var(--u))] w-[calc(576*var(--u))] text-[length:calc(22*var(--u))] leading-[calc(24*var(--u))] tracking-[0.02em] text-[#8b7f73] opacity-[0.79]`}
+            style={{ top: u(11957 - 3477) }}
+          >
+            <p>
+              Delhi is our cultural chaos, our curiosity. Home to many communities and India’s
+              greatest historic events, it is a city that reciprocates love in its own kind ways.
+              Walking the soul of Purani Dilli’s labyrinthine lanes, the said chaos led us to
+              Dharampura, where Mughal history resides in a 200-year-old Haveli. Century-old locals
+              still tell its story, opening a world of living history within their own.
+            </p>
+          </div>
+          <div
+            className={`font-helvetica-regular absolute text-[length:calc(22.85*var(--u))] leading-[1.15] tracking-[calc(0.457*var(--u))] whitespace-nowrap text-[#7d7062] uppercase opacity-[0.99]`}
+            style={{ left: u(147), top: u(12247 - 3477) }}
+          >
+            <p>
+              <ProjectLink slug="haveli-dharampura">haveli dharampura</ProjectLink>
+            </p>
+          </div>
+          {/* Region: In Rajasthan */}
+          <div
+            className={`absolute left-[calc(957*var(--u))] h-[calc(975*var(--u))] w-[calc(900*var(--u))] overflow-hidden [&_img]:h-full [&_img]:w-full [&_img]:object-cover`}
+            style={{ top: u(12381 - 3477) }}
+          >
+            <OptimizedImage
+              src={`${IMG}/11.png`}
+              alt="Rajasthan — the Lake Palace"
+              width={900}
+              height={975}
+              sizes="(min-width:768px) 50vw, 100vw"
+            />
+          </div>
+          <p
+            className={`font-cormorant absolute left-[calc(147*var(--u))] w-[calc(610*var(--u))] text-[length:calc(85*var(--u))] leading-[calc(111*var(--u))] font-normal tracking-[calc(-3.4*var(--u))] text-[#8b7f73]`}
+            style={{ top: u(12899 - 3477) }}
+          >
+            In Rajasthan
           </p>
-        </div>
-        <div
-          className={`font-helvetica-regular absolute text-[length:calc(22.85*var(--u))] leading-[1.15] tracking-[calc(0.457*var(--u))] whitespace-nowrap text-[#7d7062] uppercase opacity-[0.99]`}
-          style={{ left: u(147), top: u(13324 - 3477) }}
-        >
-          <p>NEEMRANA HOTELs</p>
+          <div
+            className={`font-helvetica-regular absolute left-[calc(147*var(--u))] w-[calc(576*var(--u))] text-[length:calc(22*var(--u))] leading-[calc(24*var(--u))] tracking-[0.02em] text-[#8b7f73] opacity-[0.79]`}
+            style={{ top: u(13057 - 3477) }}
+          >
+            <p>
+              In Rajasthan, royalty was once a rule of India, written into fort walls, golden sands,
+              and generations of lineage. Standing within architecture that has witnessed centuries
+              turn, we felt the monumental weight of living history that refuses to become a memory.
+              Here, heritage survives, as does the hospitality, now shaped regally, for the modern
+              traveler.
+            </p>
+          </div>
+          <div
+            className={`font-helvetica-regular absolute text-[length:calc(22.85*var(--u))] leading-[1.15] tracking-[calc(0.457*var(--u))] whitespace-nowrap text-[#7d7062] uppercase opacity-[0.99]`}
+            style={{ left: u(147), top: u(13324 - 3477) }}
+          >
+            <p>
+              <ProjectLink slug="neemrana-hotels">NEEMRANA HOTELs</ProjectLink>
+            </p>
+          </div>
         </div>
       </div>
     </div>
@@ -667,9 +711,9 @@ function AboutMobile() {
           >
             Our work is the crossover of the past
             <br />
-            into the present. When done right, it
+            into the present. When done right, it belongs
             <br />
-            belongs back to the place where we started.
+            back to the place where we started.
           </p>
           <p
             className="font-helvetica-regular absolute inset-x-0 text-center text-[#887a6c] uppercase"
@@ -714,8 +758,12 @@ function AboutMobile() {
             linkTop={3494}
             links={
               <>
-                <p>raé by zhiwaling</p>
-                <p>Ascent by ZHIWALING</p>
+                <p>
+                  <ProjectLink>raé by zhiwaling</ProjectLink>
+                </p>
+                <p>
+                  <ProjectLink>Ascent by ZHIWALING</ProjectLink>
+                </p>
               </>
             }
           >
@@ -746,14 +794,26 @@ function AboutMobile() {
             links={
               <div className="flex" style={{ gap: u(37) }}>
                 <div>
-                  <p>VIRSA BALTISTAN</p>
-                  <p>farmers’ house</p>
-                  <p>HILL TRIBE</p>
+                  <p>
+                    <ProjectLink slug="virsa-baltistan">VIRSA BALTISTAN</ProjectLink>
+                  </p>
+                  <p>
+                    <ProjectLink slug="farmers-house-cafe">farmers’ house</ProjectLink>
+                  </p>
+                  <p>
+                    <ProjectLink slug="hill-tribe">HILL TRIBE</ProjectLink>
+                  </p>
                 </div>
                 <div>
-                  <p>silk route</p>
-                  <p>balti kitchen</p>
-                  <p>ALCHI KITCHEN</p>
+                  <p>
+                    <ProjectLink slug="silk-route-atelier">silk route</ProjectLink>
+                  </p>
+                  <p>
+                    <ProjectLink slug="balti-kitchen">balti kitchen</ProjectLink>
+                  </p>
+                  <p>
+                    <ProjectLink slug="alchi-kitchen">ALCHI KITCHEN</ProjectLink>
+                  </p>
                 </div>
               </div>
             }
@@ -786,7 +846,11 @@ function AboutMobile() {
             alt="Punjab — the Golden Temple"
             title="In Punjab"
             linkTop={4920}
-            links={<p>ranjit’s svaasa</p>}
+            links={
+              <p>
+                <ProjectLink slug="ranjits-svaasa">ranjit’s svaasa</ProjectLink>
+              </p>
+            }
           >
             Punjab is soul—it is Khatirdari, a spirit
             <br />
@@ -818,8 +882,12 @@ function AboutMobile() {
             linkTop={5621}
             links={
               <>
-                <p>laheké cafe</p>
-                <p>lahé life</p>
+                <p>
+                  <ProjectLink slug="laheke-cafe">laheké cafe</ProjectLink>
+                </p>
+                <p>
+                  <ProjectLink slug="lahe-life">lahé life</ProjectLink>
+                </p>
               </>
             }
           >
@@ -847,7 +915,11 @@ function AboutMobile() {
             alt="Bengal — the Howrah Bridge"
             title="In Bengal"
             linkTop={6317}
-            links={<p>assam bengal navigation</p>}
+            links={
+              <p>
+                <ProjectLink slug="assam-bengal-navigation">assam bengal navigation</ProjectLink>
+              </p>
+            }
           >
             Most people look at Bengal and see soil;
             <br />
@@ -873,7 +945,11 @@ function AboutMobile() {
             alt="Delhi — the Red Fort"
             title="In Delhi"
             linkTop={7031}
-            links={<p>haveli dharampura</p>}
+            links={
+              <p>
+                <ProjectLink slug="haveli-dharampura">haveli dharampura</ProjectLink>
+              </p>
+            }
           >
             Delhi is our cultural chaos, our curiosity.
             <br />
@@ -904,7 +980,11 @@ function AboutMobile() {
             alt="Rajasthan — the Lake Palace"
             title="In Rajasthan"
             linkTop={7713}
-            links={<p>NEEMRANA HOTELs</p>}
+            links={
+              <p>
+                <ProjectLink slug="neemrana-hotels">NEEMRANA HOTELs</ProjectLink>
+              </p>
+            }
           >
             In Rajasthan, royalty was once a rule of
             <br />

@@ -36,7 +36,7 @@ const IMG = assetPath("/images/projects/ranjits-svaasa");
 const FILM_TOP = 1960;
 const POSTS_TOP = 3940;
 const GAP = 64;
-const CANVAS_HEIGHT = 21500;
+const CANVAS_HEIGHT = 20811;
 
 export function RanjitsSvaasaPage() {
   const [introExpanded, setIntroExpanded] = useState(false);
@@ -94,6 +94,8 @@ export function RanjitsSvaasaPage() {
               key={track}
               src={assetPath(`/audio/ranjits-svaasa/${track}.mp3`)}
               autoPlay
+              // MediaGuard pauses the music when a film starts; clear the toggle too.
+              onPause={() => setTrack(null)}
               onEnded={() => setTrack(null)}
             />
           )}
@@ -606,7 +608,7 @@ export function RanjitsSvaasaPage() {
                   Social Media
                 </h2>
                 {/* Clipped frame: the old screen slides out as the new one slides in. */}
-                <div className="absolute top-[calc(14692*var(--u))] left-[calc(515*var(--u))] h-[calc(1756*var(--u))] w-[calc(889*var(--u))] overflow-hidden">
+                <div className="absolute top-[calc(14692*var(--u))] left-[calc(708*var(--u))] h-[calc(1069*var(--u))] w-[calc(541*var(--u))] overflow-hidden">
                   {leavingSlide !== null && leavingSlide !== slide ? (
                     <OptimizedImage
                       key={`leaving-${leavingSlide}`}
@@ -648,7 +650,7 @@ export function RanjitsSvaasaPage() {
                     setLeavingSlide(slide);
                     setSlide((i) => (i + 3) % 4);
                   }}
-                  className="font-helvetica text-sage absolute top-[calc(15503*var(--u))] left-[calc(254*var(--u))] w-[calc(73*var(--u))] cursor-pointer text-center text-[length:calc(46*var(--u))] leading-none font-bold tracking-[calc(0.92*var(--u))] transition-[opacity,transform] duration-300 hover:scale-125 hover:opacity-60 active:scale-90"
+                  className="font-helvetica text-sage absolute top-[calc(15139*var(--u))] left-[calc(254*var(--u))] w-[calc(73*var(--u))] cursor-pointer text-center text-[length:calc(46*var(--u))] leading-none font-bold tracking-[calc(0.92*var(--u))] transition-[opacity,transform] duration-300 hover:scale-125 hover:opacity-60 active:scale-90"
                 >
                   &lt;
                 </button>
@@ -660,12 +662,12 @@ export function RanjitsSvaasaPage() {
                     setLeavingSlide(slide);
                     setSlide((i) => (i + 1) % 4);
                   }}
-                  className="font-helvetica text-sage absolute top-[calc(15503*var(--u))] left-[calc(1591*var(--u))] w-[calc(73*var(--u))] cursor-pointer text-center text-[length:calc(46*var(--u))] leading-none font-bold tracking-[calc(0.92*var(--u))] transition-[opacity,transform] duration-300 hover:scale-125 hover:opacity-60 active:scale-90"
+                  className="font-helvetica text-sage absolute top-[calc(15139*var(--u))] left-[calc(1591*var(--u))] w-[calc(73*var(--u))] cursor-pointer text-center text-[length:calc(46*var(--u))] leading-none font-bold tracking-[calc(0.92*var(--u))] transition-[opacity,transform] duration-300 hover:scale-125 hover:opacity-60 active:scale-90"
                 >
                   &gt;
                 </button>
 
-                <p className="font-helvetica text-sage absolute top-[calc(16511*var(--u))] left-[calc(621*var(--u))] w-[calc(677*var(--u))] text-center text-[length:calc(20*var(--u))] leading-[normal] font-bold tracking-[calc(0.4*var(--u))]">
+                <p className="font-helvetica text-sage absolute top-[calc(15829*var(--u))] left-[calc(621*var(--u))] w-[calc(677*var(--u))] text-center text-[length:calc(20*var(--u))] leading-[normal] font-bold tracking-[calc(0.4*var(--u))]">
                   SVAASA GRID
                 </p>
                 {/* The 12 grid tiles as one composite; multiply drops its white backdrop onto the cream page. */}
@@ -675,13 +677,13 @@ export function RanjitsSvaasaPage() {
                   width={1920}
                   height={1080}
                   sizes="(min-width: 1920px) 1920px, 100vw"
-                  className="absolute top-[calc(16583*var(--u))] left-0 h-[calc(1080*var(--u))] w-full mix-blend-multiply"
+                  className="absolute top-[calc(16044*var(--u))] left-0 h-[calc(1080*var(--u))] w-full mix-blend-multiply"
                 />
 
-                <p className="font-helvetica text-sage absolute top-[calc(17625*var(--u))] left-[calc(621*var(--u))] w-[calc(677*var(--u))] text-center text-[length:calc(20*var(--u))] leading-[normal] font-bold tracking-[calc(0.4*var(--u))]">
+                <p className="font-helvetica text-sage absolute top-[calc(17085*var(--u))] left-[calc(621*var(--u))] w-[calc(677*var(--u))] text-center text-[length:calc(20*var(--u))] leading-[normal] font-bold tracking-[calc(0.4*var(--u))]">
                   SVAASA STORIES
                 </p>
-                <div className="absolute top-[calc(17833*var(--u))] left-[calc(707*var(--u))] h-[calc(900*var(--u))] w-[calc(506*var(--u))] overflow-hidden">
+                <div className="absolute top-[calc(17293*var(--u))] left-1/2 aspect-[506/900] h-[min(calc(900*var(--u)),85svh)] -translate-x-1/2 overflow-hidden">
                   <div
                     // Keyed so each step remounts the story and slides it in.
                     key={storyIndex}
@@ -707,7 +709,7 @@ export function RanjitsSvaasaPage() {
                         className="group absolute inset-0 h-full w-full cursor-pointer"
                       >
                         <OptimizedImage
-                          src={`${IMG}/stories-poster.png`}
+                          src={`${IMG}/stories-poster-${storyIndex + 1}.jpg`}
                           alt=""
                           fill
                           sizes="(min-width: 1920px) 506px, 40vw"
@@ -733,7 +735,7 @@ export function RanjitsSvaasaPage() {
                     setStoryIndex((i) => (i + 1) % 2);
                     setStoryPlaying(false);
                   }}
-                  className="font-helvetica text-sage absolute top-[calc(18233*var(--u))] left-[calc(255*var(--u))] w-[calc(73*var(--u))] cursor-pointer text-center text-[length:calc(46*var(--u))] leading-none font-bold tracking-[calc(0.92*var(--u))] transition-[opacity,transform] duration-300 hover:scale-125 hover:opacity-60 active:scale-90"
+                  className="font-helvetica text-sage absolute top-[calc(17693*var(--u))] left-[calc(255*var(--u))] w-[calc(73*var(--u))] cursor-pointer text-center text-[length:calc(46*var(--u))] leading-none font-bold tracking-[calc(0.92*var(--u))] transition-[opacity,transform] duration-300 hover:scale-125 hover:opacity-60 active:scale-90"
                 >
                   &lt;
                 </button>
@@ -745,12 +747,12 @@ export function RanjitsSvaasaPage() {
                     setStoryIndex((i) => (i + 1) % 2);
                     setStoryPlaying(false);
                   }}
-                  className="font-helvetica text-sage absolute top-[calc(18233*var(--u))] left-[calc(1592*var(--u))] w-[calc(73*var(--u))] cursor-pointer text-center text-[length:calc(46*var(--u))] leading-none font-bold tracking-[calc(0.92*var(--u))] transition-[opacity,transform] duration-300 hover:scale-125 hover:opacity-60 active:scale-90"
+                  className="font-helvetica text-sage absolute top-[calc(17693*var(--u))] left-[calc(1592*var(--u))] w-[calc(73*var(--u))] cursor-pointer text-center text-[length:calc(46*var(--u))] leading-none font-bold tracking-[calc(0.92*var(--u))] transition-[opacity,transform] duration-300 hover:scale-125 hover:opacity-60 active:scale-90"
                 >
                   &gt;
                 </button>
 
-                <p className="font-helvetica-regular text-sage absolute top-[calc(18870*var(--u))] left-[calc(530*var(--u))] w-[calc(860*var(--u))] text-center text-[length:calc(20*var(--u))] leading-[calc(28*var(--u))] tracking-[calc(0.4*var(--u))]">
+                <p className="font-helvetica-regular text-sage absolute top-[calc(18330*var(--u))] left-[calc(530*var(--u))] w-[calc(860*var(--u))] text-center text-[length:calc(20*var(--u))] leading-[calc(28*var(--u))] tracking-[calc(0.4*var(--u))]">
                   “To mirror the philosophy of svaasa, the social media roll-out was structured not
                   by chronological date, but by narrative density.. gradually moving the audience
                   from the macro-history of Amritsar into the intimate, generational lineage of the
@@ -761,11 +763,11 @@ export function RanjitsSvaasaPage() {
                 <img
                   src={`${IMG}/ajc-mark.svg`}
                   alt=""
-                  className="absolute top-[calc(18986*var(--u))] left-[calc(926*var(--u))] h-[calc(30*var(--u))] w-[calc(69*var(--u))]"
+                  className="absolute top-[calc(18447*var(--u))] left-[calc(926*var(--u))] h-[calc(30*var(--u))] w-[calc(69*var(--u))]"
                 />
 
                 {/* ============ FEATURES ============ */}
-                <h2 className="font-cormorant text-taupe absolute top-[calc(19088*var(--u))] left-[calc(102*var(--u))] w-[calc(612*var(--u))] text-[length:calc(97*var(--u))] leading-[calc(76*var(--u))] tracking-[calc(-5.82*var(--u))]">
+                <h2 className="font-cormorant text-taupe absolute top-[calc(18550*var(--u))] left-[calc(102*var(--u))] w-[calc(612*var(--u))] text-[length:calc(97*var(--u))] leading-[calc(76*var(--u))] tracking-[calc(-5.82*var(--u))]">
                   Features
                 </h2>
                 <a
@@ -773,7 +775,7 @@ export function RanjitsSvaasaPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Read the Ranjit’s Svaasa story in Condé Nast Traveller"
-                  className="absolute top-[calc(19236*var(--u))] left-[calc(51*var(--u))] h-[calc(1090*var(--u))] w-[calc(905*var(--u))] overflow-hidden transition-opacity duration-300 hover:opacity-85"
+                  className="absolute top-[calc(18696*var(--u))] left-[calc(51*var(--u))] h-[calc(1090*var(--u))] w-[calc(905*var(--u))] overflow-hidden transition-opacity duration-300 hover:opacity-85"
                 >
                   <OptimizedImage
                     src={`${IMG}/9-1.png`}
@@ -800,7 +802,7 @@ export function RanjitsSvaasaPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Read the Ranjit’s Svaasa story in Architectural Digest"
-                  className="absolute top-[calc(19236*var(--u))] left-[calc(969*var(--u))] h-[calc(1090*var(--u))] w-[calc(906*var(--u))] overflow-hidden transition-opacity duration-300 hover:opacity-85"
+                  className="absolute top-[calc(18696*var(--u))] left-[calc(969*var(--u))] h-[calc(1090*var(--u))] w-[calc(906*var(--u))] overflow-hidden transition-opacity duration-300 hover:opacity-85"
                 >
                   <OptimizedImage
                     src={`${IMG}/9-2.png`}
@@ -833,7 +835,7 @@ export function RanjitsSvaasaPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Condé Nast Traveller"
-                  className="absolute top-[calc(20654*var(--u))] left-[calc(110*var(--u))] h-[calc(69*var(--u))] w-[calc(193*var(--u))] transition-opacity hover:opacity-60"
+                  className="absolute top-[calc(19940.5*var(--u))] left-[calc(110*var(--u))] h-[calc(52*var(--u))] w-[calc(145*var(--u))] transition-opacity hover:opacity-60"
                 >
                   <OptimizedImage
                     src={`${IMG}/press-cnt.png`}
@@ -848,7 +850,7 @@ export function RanjitsSvaasaPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Forbes"
-                  className="absolute top-[calc(20645*var(--u))] left-[calc(384*var(--u))] h-[calc(88*var(--u))] w-[calc(260*var(--u))] overflow-hidden transition-opacity hover:opacity-60"
+                  className="absolute top-[calc(19935*var(--u))] left-[calc(336*var(--u))] h-[calc(66*var(--u))] w-[calc(195*var(--u))] overflow-hidden transition-opacity hover:opacity-60"
                 >
                   <OptimizedImage
                     src={`${IMG}/press-forbes.png`}
@@ -864,7 +866,7 @@ export function RanjitsSvaasaPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Architectural Digest"
-                  className="absolute top-[calc(20624*var(--u))] left-[calc(725*var(--u))] h-[calc(94*var(--u))] w-[calc(145*var(--u))] transition-opacity hover:opacity-60"
+                  className="absolute top-[calc(19917*var(--u))] left-[calc(612*var(--u))] h-[calc(70.5*var(--u))] w-[calc(109*var(--u))] transition-opacity hover:opacity-60"
                 >
                   <OptimizedImage
                     src={`${IMG}/press-ad.png`}
@@ -879,7 +881,7 @@ export function RanjitsSvaasaPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Robb Report India"
-                  className="absolute top-[calc(20654*var(--u))] left-[calc(951*var(--u))] h-[calc(95*var(--u))] w-[calc(460*var(--u))] overflow-hidden transition-opacity hover:opacity-60"
+                  className="absolute top-[calc(19944*var(--u))] left-[calc(802*var(--u))] h-[calc(71*var(--u))] w-[calc(345*var(--u))] overflow-hidden transition-opacity hover:opacity-60"
                 >
                   <OptimizedImage
                     src={`${IMG}/press-robb.png`}
@@ -892,60 +894,60 @@ export function RanjitsSvaasaPage() {
                 </a>
 
                 {/* ============ TEAM ============ */}
-                <h2 className="font-cormorant text-taupe absolute top-[calc(20822*var(--u))] left-[calc(102*var(--u))] w-[calc(612*var(--u))] text-[length:calc(97*var(--u))] leading-[calc(76*var(--u))] tracking-[calc(-5.82*var(--u))]">
+                <h2 className="font-cormorant text-taupe absolute top-[calc(20133*var(--u))] left-[calc(102*var(--u))] w-[calc(612*var(--u))] text-[length:calc(97*var(--u))] leading-[calc(76*var(--u))] tracking-[calc(-5.82*var(--u))]">
                   Team
                 </h2>
-                <p className="font-helvetica text-sage absolute top-[calc(20842*var(--u))] left-[calc(357*var(--u))] text-[length:calc(20*var(--u))] leading-[normal] font-bold tracking-[calc(0.4*var(--u))] whitespace-nowrap uppercase">
+                <p className="font-helvetica text-sage absolute top-[calc(20153*var(--u))] left-[calc(357*var(--u))] text-[length:calc(20*var(--u))] leading-[normal] font-bold tracking-[calc(0.4*var(--u))] whitespace-nowrap uppercase">
                   Social Media
                 </p>
-                <p className="font-helvetica-regular text-sage absolute top-[calc(20842*var(--u))] left-[calc(556*var(--u))] text-[length:calc(20*var(--u))] leading-[normal] tracking-[calc(0.4*var(--u))] whitespace-nowrap uppercase">
+                <p className="font-helvetica-regular text-sage absolute top-[calc(20153*var(--u))] left-[calc(556*var(--u))] text-[length:calc(20*var(--u))] leading-[normal] tracking-[calc(0.4*var(--u))] whitespace-nowrap uppercase">
                   Loma Garodia
                 </p>
-                <p className="font-helvetica text-sage absolute top-[calc(20878*var(--u))] left-[calc(357*var(--u))] text-[length:calc(20*var(--u))] leading-[normal] font-bold tracking-[calc(0.4*var(--u))] whitespace-nowrap uppercase">
+                <p className="font-helvetica text-sage absolute top-[calc(20189*var(--u))] left-[calc(357*var(--u))] text-[length:calc(20*var(--u))] leading-[normal] font-bold tracking-[calc(0.4*var(--u))] whitespace-nowrap uppercase">
                   Social Media
                 </p>
-                <p className="font-helvetica-regular text-sage absolute top-[calc(20878*var(--u))] left-[calc(556*var(--u))] text-[length:calc(20*var(--u))] leading-[normal] tracking-[calc(0.4*var(--u))] whitespace-nowrap uppercase">
+                <p className="font-helvetica-regular text-sage absolute top-[calc(20189*var(--u))] left-[calc(556*var(--u))] text-[length:calc(20*var(--u))] leading-[normal] tracking-[calc(0.4*var(--u))] whitespace-nowrap uppercase">
                   Vedanti Anvahne
                 </p>
-                <p className="font-helvetica text-sage absolute top-[calc(20842*var(--u))] left-[calc(821*var(--u))] text-[length:calc(20*var(--u))] leading-[normal] font-bold tracking-[calc(0.4*var(--u))] whitespace-nowrap uppercase">
+                <p className="font-helvetica text-sage absolute top-[calc(20153*var(--u))] left-[calc(821*var(--u))] text-[length:calc(20*var(--u))] leading-[normal] font-bold tracking-[calc(0.4*var(--u))] whitespace-nowrap uppercase">
                   Videography
                 </p>
-                <p className="font-helvetica-regular text-sage absolute top-[calc(20842*var(--u))] left-[calc(1013*var(--u))] text-[length:calc(20*var(--u))] leading-[normal] tracking-[calc(0.4*var(--u))] whitespace-nowrap uppercase">
+                <p className="font-helvetica-regular text-sage absolute top-[calc(20153*var(--u))] left-[calc(1013*var(--u))] text-[length:calc(20*var(--u))] leading-[normal] tracking-[calc(0.4*var(--u))] whitespace-nowrap uppercase">
                   Pulkit Khandelwal
                 </p>
-                <p className="font-helvetica text-sage absolute top-[calc(20878*var(--u))] left-[calc(821*var(--u))] text-[length:calc(20*var(--u))] leading-[normal] font-bold tracking-[calc(0.4*var(--u))] whitespace-nowrap uppercase">
+                <p className="font-helvetica text-sage absolute top-[calc(20189*var(--u))] left-[calc(821*var(--u))] text-[length:calc(20*var(--u))] leading-[normal] font-bold tracking-[calc(0.4*var(--u))] whitespace-nowrap uppercase">
                   Photographs
                 </p>
-                <p className="font-helvetica-regular text-sage absolute top-[calc(20878*var(--u))] left-[calc(1013*var(--u))] text-[length:calc(20*var(--u))] leading-[normal] tracking-[calc(0.4*var(--u))] whitespace-nowrap uppercase">
+                <p className="font-helvetica-regular text-sage absolute top-[calc(20189*var(--u))] left-[calc(1013*var(--u))] text-[length:calc(20*var(--u))] leading-[normal] tracking-[calc(0.4*var(--u))] whitespace-nowrap uppercase">
                   Ranjit’s Svaasa
                 </p>
-                <p className="font-helvetica text-sage absolute top-[calc(20842*var(--u))] left-[calc(1300*var(--u))] text-[length:calc(20*var(--u))] leading-[normal] font-bold tracking-[calc(0.4*var(--u))] whitespace-nowrap uppercase">
+                <p className="font-helvetica text-sage absolute top-[calc(20153*var(--u))] left-[calc(1300*var(--u))] text-[length:calc(20*var(--u))] leading-[normal] font-bold tracking-[calc(0.4*var(--u))] whitespace-nowrap uppercase">
                   Concept &amp; Ideation
                 </p>
-                <p className="font-helvetica-regular text-sage absolute top-[calc(20842*var(--u))] left-[calc(1551*var(--u))] text-[length:calc(20*var(--u))] leading-[normal] tracking-[calc(0.4*var(--u))] whitespace-nowrap uppercase">
+                <p className="font-helvetica-regular text-sage absolute top-[calc(20153*var(--u))] left-[calc(1551*var(--u))] text-[length:calc(20*var(--u))] leading-[normal] tracking-[calc(0.4*var(--u))] whitespace-nowrap uppercase">
                   Vishal Chand Mehra
                 </p>
-                <p className="font-helvetica text-sage absolute top-[calc(20878*var(--u))] left-[calc(1300*var(--u))] text-[length:calc(20*var(--u))] leading-[normal] font-bold tracking-[calc(0.4*var(--u))] whitespace-nowrap uppercase">
+                <p className="font-helvetica text-sage absolute top-[calc(20189*var(--u))] left-[calc(1300*var(--u))] text-[length:calc(20*var(--u))] leading-[normal] font-bold tracking-[calc(0.4*var(--u))] whitespace-nowrap uppercase">
                   Archival Curation
                 </p>
-                <p className="font-helvetica-regular text-sage absolute top-[calc(20878*var(--u))] left-[calc(1561*var(--u))] text-[length:calc(20*var(--u))] leading-[normal] tracking-[calc(0.4*var(--u))] whitespace-nowrap uppercase">
+                <p className="font-helvetica-regular text-sage absolute top-[calc(20189*var(--u))] left-[calc(1561*var(--u))] text-[length:calc(20*var(--u))] leading-[normal] tracking-[calc(0.4*var(--u))] whitespace-nowrap uppercase">
                   Abhimanyu Mehra
                 </p>
 
                 {/* ============ NEXT PROJECT ============ */}
                 <p
                   aria-hidden
-                  className="font-cormorant text-taupe absolute top-[calc(21075*var(--u))] left-[calc(905*var(--u))] w-[calc(110*var(--u))] text-center text-[length:calc(80*var(--u))] leading-[calc(76*var(--u))] font-bold tracking-[calc(-4.8*var(--u))]"
+                  className="font-cormorant text-taupe absolute top-[calc(20388*var(--u))] left-[calc(905*var(--u))] w-[calc(110*var(--u))] text-center text-[length:calc(80*var(--u))] leading-[calc(76*var(--u))] font-bold tracking-[calc(-4.8*var(--u))]"
                 >
                   &gt;
                 </p>
                 <Link
                   href="/work/lahe-life"
-                  className="font-cormorant text-taupe absolute top-[calc(21163*var(--u))] left-[calc(654*var(--u))] block w-[calc(612*var(--u))] text-center text-[length:calc(80*var(--u))] leading-[calc(76*var(--u))] tracking-[calc(-4.8*var(--u))]"
+                  className="font-cormorant text-taupe absolute top-[calc(20476*var(--u))] left-[calc(654*var(--u))] block w-[calc(612*var(--u))] text-center text-[length:calc(80*var(--u))] leading-[calc(76*var(--u))] tracking-[calc(-4.8*var(--u))]"
                 >
                   Next Project
                 </Link>
-                <p className="font-helvetica-regular text-sage absolute top-[calc(21262*var(--u))] left-[calc(810*var(--u))] w-[calc(300*var(--u))] text-center text-[length:calc(20*var(--u))] leading-[normal] tracking-[calc(0.4*var(--u))] whitespace-nowrap uppercase">
+                <p className="font-helvetica-regular text-sage absolute top-[calc(20573*var(--u))] left-[calc(810*var(--u))] w-[calc(300*var(--u))] text-center text-[length:calc(20*var(--u))] leading-[normal] tracking-[calc(0.4*var(--u))] whitespace-nowrap uppercase">
                   Lahé Life
                 </p>
               </div>
@@ -953,7 +955,7 @@ export function RanjitsSvaasaPage() {
               {/* ============ STRATEGY (sits above the posts, pushes them down) ============ */}
               <ReadMoreCopy
                 ref={strategyRef}
-                className="top-[calc(3405*var(--u))] left-[calc(1069*var(--u))] w-[calc(677*var(--u))]"
+                className="top-[calc(3320*var(--u))] left-[calc(1069*var(--u))] w-[calc(677*var(--u))]"
                 lead={[
                   "The strategy was to build a digital archive where a person could travel through centuries of time before returning to live in the present, which is precisely how Svaasa feels when you stay there.",
                   "Every creative choice was an intentional act of preservation. The reliance on sepia and black-and-white tones strips away modern noise, while the acoustic soundscape, sourcing the rare, nostalgic Punjabi folk tunes of Surinder Kaur and the classical depth of Bhai Bidi Chand.. restores the rhythm of the province. You may find yourself humming these tunes when you’re at Svaasa.",
@@ -1155,6 +1157,8 @@ function RanjitsSvaasaMobile() {
           key={track}
           src={assetPath(`/audio/ranjits-svaasa/${track}.mp3`)}
           autoPlay
+          // MediaGuard pauses the music when a film starts; clear the toggle too.
+          onPause={() => setTrack(null)}
           onEnded={() => setTrack(null)}
         />
       )}
@@ -1172,13 +1176,13 @@ function RanjitsSvaasaMobile() {
           className="absolute top-0 left-0 h-[calc(700*var(--u))] w-full object-cover object-[6%_50%]"
         />
         <p
-          className="font-helvetica absolute top-(--y) left-(--x) text-[length:calc(15*var(--u))] leading-none font-bold tracking-[0.02em] whitespace-nowrap text-white uppercase opacity-80"
+          className="font-helvetica absolute top-(--y) left-0 w-full text-center text-[length:calc(15*var(--u))] leading-none font-bold tracking-[0.02em] whitespace-nowrap text-white uppercase opacity-80"
           style={at(126, 94)}
         >
           AJC in Punjab / ਪੰਜਾਬ
         </p>
         <p
-          className="font-helvetica absolute top-(--y) left-(--x) text-[length:calc(15*var(--u))] leading-none font-bold tracking-[0.02em] whitespace-nowrap text-white uppercase opacity-80"
+          className="font-helvetica absolute top-(--y) left-0 w-full text-center text-[length:calc(15*var(--u))] leading-none font-bold tracking-[0.02em] whitespace-nowrap text-white uppercase opacity-80"
           style={at(152, 617)}
         >
           2025 / २०२५
@@ -1831,7 +1835,7 @@ function RanjitsSvaasaMobile() {
                 className="group absolute inset-0 h-full w-full cursor-pointer"
               >
                 <OptimizedImage
-                  src={`${IMG}/stories-poster.png`}
+                  src={`${IMG}/stories-poster-${storyIndex + 1}.jpg`}
                   alt=""
                   fill
                   sizes="198px"

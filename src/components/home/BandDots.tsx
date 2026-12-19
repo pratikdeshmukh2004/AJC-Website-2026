@@ -2,7 +2,7 @@
 
 import OptimizedImage from "@/components/ui/OptimizedImage";
 import { useEffect, useRef, useState } from "react";
-import { cn, u } from "@/lib/utils";
+import { cn, swipe, u } from "@/lib/utils";
 
 /**
  * River-band stage interaction ("worlds within worlds") driven by scroll
@@ -128,8 +128,10 @@ const CONVERGE_FRACTION = 0.85;
 // moving. Just above 0 so a pixel of scroll jitter at the top doesn't hide it.
 const HEADLINE_HIDE_AT = 0.01;
 
-// Autoplay cadence.
-const AUTOPLAY_MS = 3000;
+// Autoplay cadence (final review): the first change comes after 1s, so visitors
+// see that the band moves, then every 2s.
+const FIRST_SLIDE_MS = 1000;
+const AUTOPLAY_MS = 2000;
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const clamp01 = (n: number) => (n < 0 ? 0 : n > 1 ? 1 : n);
@@ -188,6 +190,8 @@ export function BandDots({
   const [tilesRequested, setTilesRequested] = useState(false);
 
   const rafRef = useRef<number | null>(null);
+  // False until autoplay has made its first change (that one uses FIRST_SLIDE_MS).
+  const autoplayStarted = useRef(false);
 
   // Carousel is active once the dots have finished lining up.
   const active = progress >= 0.999;
@@ -268,15 +272,19 @@ export function BandDots({
 
   // --- Autoplay timer. Runs only while active, not paused and motion is
   // allowed. Cleared on every dependency change (pause/hover/deactivate) and
-  // on unmount. `resetKey` restarts the 3s window after a manual select. -----
+  // on unmount. `resetKey` restarts the window after a manual select. -----
   useEffect(() => {
     if (typeof window === "undefined") return;
     if (!active || paused || reduceMotion) return;
-    const id = window.setInterval(() => {
-      setIndex((i) => (i + 1) % SLIDE_COUNT);
-    }, AUTOPLAY_MS);
-    return () => window.clearInterval(id);
-  }, [active, paused, reduceMotion, resetKey]);
+    const id = window.setTimeout(
+      () => {
+        autoplayStarted.current = true;
+        setIndex((i) => (i + 1) % SLIDE_COUNT);
+      },
+      autoplayStarted.current ? AUTOPLAY_MS : FIRST_SLIDE_MS,
+    );
+    return () => window.clearTimeout(id);
+  }, [active, paused, reduceMotion, resetKey, index]);
 
   // Manual dot select: jump to the slide and reset the autoplay window.
   const selectSlide = (i: number) => {
@@ -297,8 +305,17 @@ export function BandDots({
     <div
       ref={rootRef}
       className="absolute inset-0"
-      onMouseEnter={active ? () => setPaused(true) : undefined}
-      onMouseLeave={active ? () => setPaused(false) : undefined}
+      // Pointer events, mouse only: a tap on a phone also fires mouseenter and
+      // would leave autoplay paused for good (final review: "only moving when we
+      // click on a dot"). Phones swipe left / right instead.
+      onPointerEnter={active ? (e) => e.pointerType === "mouse" && setPaused(true) : undefined}
+      onPointerLeave={active ? (e) => e.pointerType === "mouse" && setPaused(false) : undefined}
+      {...(active
+        ? swipe(
+            () => selectSlide((index - 1 + SLIDE_COUNT) % SLIDE_COUNT),
+            () => selectSlide((index + 1) % SLIDE_COUNT),
+          )
+        : null)}
       onFocusCapture={active ? () => setPaused(true) : undefined}
       onBlurCapture={active ? () => setPaused(false) : undefined}
     >
@@ -494,14 +511,15 @@ function BandSlide({
 
       {title ? (
         // Left-aligned near the stage edge (x 200), vertically centred on the dot
-        // row (y 583). Soft dark halo keeps the cream text readable on light paintings.
+        // row (y 583). Soft dark halo keeps the cream text readable on light
+        // paintings; the phone has none and tighter tracking (final review).
         <div
           aria-hidden={!shown}
           className={cn(
-            "pointer-events-none absolute transition-opacity [text-shadow:0_calc(1*var(--u))_calc(3*var(--u))_rgba(0,0,0,0.35),0_0_calc(22*var(--u))_rgba(0,0,0,0.5)]",
+            "pointer-events-none absolute transition-opacity",
             mobile
               ? "inset-x-0 top-[calc(250*var(--u))] text-center"
-              : "top-[calc(583*var(--u))] left-[calc(200*var(--u))] -translate-y-1/2 text-left",
+              : "top-[calc(583*var(--u))] left-[calc(200*var(--u))] -translate-y-1/2 text-left [text-shadow:0_calc(1*var(--u))_calc(3*var(--u))_rgba(0,0,0,0.35),0_0_calc(22*var(--u))_rgba(0,0,0,0.5)]",
             shown
               ? "opacity-100 delay-300 duration-500 motion-reduce:delay-0"
               : "opacity-0 duration-200",
@@ -511,7 +529,7 @@ function BandSlide({
             className={cn(
               "font-cormorant font-semibold text-[#f8f7f2]",
               mobile
-                ? "text-[length:calc(28*var(--u))] leading-[calc(32*var(--u))] tracking-[calc(0.56*var(--u))]"
+                ? "text-[length:calc(28*var(--u))] leading-[calc(32*var(--u))] tracking-normal"
                 : "text-[length:calc(55*var(--u))] leading-[calc(60*var(--u))] tracking-[calc(1.1*var(--u))]",
             )}
           >

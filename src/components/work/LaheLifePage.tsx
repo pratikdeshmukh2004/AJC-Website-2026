@@ -265,7 +265,9 @@ function LaheLifeMobile() {
             className="font-helvetica-regular text-taupe absolute top-(--y) left-(--x) w-(--w) text-[length:calc(12*var(--u))] leading-[calc(14*var(--u))] tracking-[0.02em] uppercase opacity-80"
             style={at(55, 864, 150)}
           >
-            Brand Identity Narrative
+            Brand Identity
+            <br />
+            Brand Narrative
           </p>
           <div className="relative ml-[calc(81*var(--u))] w-[calc(252*var(--u))]">
             <Expandable
@@ -480,7 +482,9 @@ export function LaheLifePage() {
           className="font-helvetica-regular text-taupe px-6 text-lg tracking-[0.02em] uppercase opacity-80 xl:absolute xl:top-(--y) xl:left-(--x) xl:w-(--w) xl:p-0 xl:text-[length:calc(28*var(--u))] xl:leading-[0.9976] xl:tracking-[calc(0.56*var(--u))]"
           style={at(109, 1435, 523)}
         >
-          Brand Identity Narrative
+          Brand Identity
+          <br />
+          Brand Narrative
         </p>
         <Copy x={981} y={1440} w={677} className="px-6 xl:px-0">
           <Expandable expanded={introExpanded}>

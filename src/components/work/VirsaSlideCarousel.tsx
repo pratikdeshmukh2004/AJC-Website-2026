@@ -3,7 +3,7 @@
 import { useState, type CSSProperties } from "react";
 import OptimizedImage from "@/components/ui/OptimizedImage";
 import { VirsaFilmPlayer } from "@/components/work/VirsaFilmPlayer";
-import { cn, place, u } from "@/lib/utils";
+import { cn, place, swipe, u } from "@/lib/utils";
 
 /*
   One image at a time in a Figma box, with the design's "<" / ">" arrows
@@ -93,6 +93,10 @@ export function VirsaSlideCarousel({
     <section
       aria-roledescription="carousel"
       aria-label={label}
+      {...swipe(
+        () => step(-1),
+        () => step(1),
+      )}
       className={cn(
         responsive
           ? "relative aspect-(--ar) w-full md:aspect-auto md:h-(--h) xl:absolute xl:top-(--y) xl:left-0"
