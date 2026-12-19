@@ -1,5 +1,5 @@
-:HL["/AJC-Website-2026/_next/static/chunks/44rwgfs_ewiwr.css","style"]
+:HL["/AJC-Website-2026/_next/static/chunks/2lyso5izdjkta.css","style"]
 :HC["/",""]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"privacy","h":96,"c":"$Q2"}]]
-0:{"b":"x8ia7abn3ahDE_s_Ogx_6","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"p4PGcTuf7y4t9e1InZROu","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
