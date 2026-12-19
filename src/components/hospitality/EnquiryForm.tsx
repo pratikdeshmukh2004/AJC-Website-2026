@@ -1,16 +1,17 @@
 "use client";
 
-import { useEffect, useId, useState, useSyncExternalStore, type FormEvent } from "react";
+import {
+  useEffect,
+  useState,
+  useSyncExternalStore,
+  type CSSProperties,
+  type FormEvent,
+} from "react";
 import { siteConfig } from "@/config/site";
 import { ENQUIRY_ENDPOINT, at, submitEnquiry, u } from "@/lib/utils";
 
-// The four "Current phase" choices, in Figma order. (x, y) is the ring's position.
-const PHASES = [
-  { value: "Under Construction", x: 145, y: 8284 },
-  { value: "New Launch", x: 575, y: 8282 },
-  { value: "Hotel Re-brand", x: 145, y: 8333 },
-  { value: "Other (if any)", x: 575, y: 8333 },
-] as const;
+// The "Current phase" choices, in Figma order (shown in a drop-down since the final review).
+const PHASES = ["Under Construction", "New Launch", "Hotel Re-brand", "Other (if any)"] as const;
 
 /**
  * "Write to Us" enquiry form for hotels.
@@ -36,8 +37,7 @@ const noopSubscribe = () => () => {};
  * fields sit at design-px offsets from the form's top edge.
  */
 export function EnquiryForm({ mobile = false }: { mobile?: boolean }) {
-  const [phase, setPhase] = useState<string>(PHASES[0].value);
-  const phaseLabelId = useId();
+  const [phase, setPhase] = useState<string>("");
   const email = siteConfig.contactEmail;
   const [status, setStatus] = useState<Status>("idle");
   // False in the server HTML, true once React has hydrated. Until then Submit is
@@ -93,7 +93,7 @@ export function EnquiryForm({ mobile = false }: { mobile?: boolean }) {
       await submitEnquiry(values);
       setStatus("sent");
       form.reset();
-      setPhase(PHASES[0].value);
+      setPhase("");
     } catch {
       setStatus("error");
     }
@@ -118,7 +118,7 @@ export function EnquiryForm({ mobile = false }: { mobile?: boolean }) {
         onInput={() => status !== "idle" && status !== "sending" && setStatus("idle")}
         aria-label="Write to us"
         className="relative"
-        style={{ height: u(600) }}
+        style={{ height: u(481) }}
       >
         <input
           name="name"
@@ -149,68 +149,19 @@ export function EnquiryForm({ mobile = false }: { mobile?: boolean }) {
           className={fieldClass}
           style={field(124, 148)}
         />
-        <div role="radiogroup" aria-labelledby={phaseLabelId}>
-          <p
-            id={phaseLabelId}
-            className="font-helvetica-ui absolute inset-x-0 text-center tracking-[0.04em] text-[#9b9484]/80 uppercase"
-            style={{ top: u(183), fontSize: u(12), lineHeight: u(14) }}
-          >
-            Current phase
-          </p>
-          {[PHASES[0], PHASES[2], PHASES[1], PHASES[3]].map((p, i) => {
-            const checked = phase === p.value;
-            return (
-              <label
-                key={p.value}
-                className="absolute flex cursor-pointer items-center whitespace-nowrap"
-                style={{ left: u(104), top: u(221 + i * 29), height: u(16), gap: u(9) }}
-              >
-                <input
-                  type="radio"
-                  name="phase"
-                  value={p.value}
-                  checked={checked}
-                  onChange={() => setPhase(p.value)}
-                  className="peer sr-only"
-                />
-                <span
-                  aria-hidden
-                  className="shrink-0 rounded-full text-[#8f8275] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#8f8275]"
-                  style={{ width: u(16), height: u(16) }}
-                >
-                  <svg viewBox="0 0 23 23" className="block h-full w-full" focusable="false">
-                    {checked ? (
-                      <circle cx="11.5" cy="11.5" r="11.5" fill="currentColor" />
-                    ) : (
-                      <ellipse
-                        cx="11.5"
-                        cy="11.5"
-                        rx="10.7"
-                        ry="10.2"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.6"
-                      />
-                    )}
-                  </svg>
-                </span>
-                <span
-                  className="font-helvetica-ui tracking-[0.04em] text-[#9b9484]/80 uppercase"
-                  style={{ fontSize: u(12) }}
-                >
-                  {p.value}
-                </span>
-              </label>
-            );
-          })}
-        </div>
+        <PhaseSelect
+          value={phase}
+          onChange={setPhase}
+          className={fieldClass}
+          style={field(183, 207)}
+        />
         <textarea
           name="message"
           rows={1}
           aria-label="Your message"
           placeholder="Please write a message"
           className={fieldClass.replace("overflow-hidden", "overflow-y-auto")}
-          style={field(360, 384)}
+          style={field(241, 265)}
         />
         <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
           <label>
@@ -222,7 +173,7 @@ export function EnquiryForm({ mobile = false }: { mobile?: boolean }) {
           type="submit"
           disabled={!ready || status === "sending"}
           className="font-helvetica-ui absolute cursor-pointer rounded-full border-0 bg-[#957d54] p-0 text-center tracking-[0.02em] text-[#fdfbf4] uppercase transition-opacity hover:opacity-90 disabled:cursor-wait disabled:opacity-70"
-          style={{ left: u(132), top: u(435), width: u(125), height: u(28), fontSize: u(12) }}
+          style={{ left: u(132), top: u(316), width: u(125), height: u(28), fontSize: u(12) }}
         >
           {status === "sending" ? "Sending…" : "Submit"}
         </button>
@@ -230,7 +181,7 @@ export function EnquiryForm({ mobile = false }: { mobile?: boolean }) {
           role="status"
           aria-live="polite"
           className="font-helvetica-ui absolute text-center text-[#7d7062] empty:hidden"
-          style={{ left: u(60), top: u(470), width: u(270), fontSize: u(11), lineHeight: u(14) }}
+          style={{ left: u(60), top: u(351), width: u(270), fontSize: u(11), lineHeight: u(14) }}
         >
           {status === "sent"
             ? "Thank you, your enquiry has been sent. We'll be in touch soon."
@@ -247,7 +198,7 @@ export function EnquiryForm({ mobile = false }: { mobile?: boolean }) {
         </p>
         <p
           className="font-helvetica-ui absolute inset-x-0 text-center tracking-[0.02em] uppercase"
-          style={{ top: u(497), fontSize: u(13.3), lineHeight: u(16) }}
+          style={{ top: u(378), fontSize: u(13.3), lineHeight: u(16) }}
         >
           <span className="block text-[#9b9484]">or write to us on</span>
           <a href={`mailto:${email}`} className="block text-[#836b43] normal-case hover:underline">
@@ -273,7 +224,7 @@ export function EnquiryForm({ mobile = false }: { mobile?: boolean }) {
         aria-label="Full name"
         placeholder="Full name"
         className="font-helvetica-ui box-border block w-full border-0 border-b-2 border-solid border-[#c2b7a2] bg-transparent py-2 text-center text-[0.875rem] leading-[1.5] tracking-[0.04em] text-[#8b7f73] uppercase outline-none placeholder:text-[#9b9484]/80 focus:border-[#8b7f73] xl:absolute xl:top-(--y) xl:left-(--x) xl:m-0 xl:h-[calc(41*var(--u))] xl:w-(--w) xl:border-b-[length:calc(4*var(--u))] xl:pt-0 xl:pb-[calc(10*var(--u))] xl:text-[length:calc(22*var(--u))] xl:leading-[calc(27*var(--u))]"
-        style={at(146, 7956, 647)}
+        style={at(146, 7739, 647)}
       />
       <input
         name="email"
@@ -283,7 +234,7 @@ export function EnquiryForm({ mobile = false }: { mobile?: boolean }) {
         aria-label="Email address"
         placeholder="Email address"
         className="font-helvetica-ui box-border block w-full border-0 border-b-2 border-solid border-[#c2b7a2] bg-transparent py-2 text-center text-[0.875rem] leading-[1.5] tracking-[0.04em] text-[#8b7f73] uppercase outline-none placeholder:text-[#9b9484]/80 focus:border-[#8b7f73] xl:absolute xl:top-(--y) xl:left-(--x) xl:m-0 xl:h-[calc(41*var(--u))] xl:w-(--w) xl:border-b-[length:calc(4*var(--u))] xl:pt-0 xl:pb-[calc(10*var(--u))] xl:text-[length:calc(22*var(--u))] xl:leading-[calc(27*var(--u))]"
-        style={at(146, 8042, 647)}
+        style={at(146, 7835, 647)}
       />
       <input
         name="hotel"
@@ -292,68 +243,15 @@ export function EnquiryForm({ mobile = false }: { mobile?: boolean }) {
         aria-label="Hotel name and location"
         placeholder="Hotel name & location"
         className="font-helvetica-ui box-border block w-full border-0 border-b-2 border-solid border-[#c2b7a2] bg-transparent py-2 text-center text-[0.875rem] leading-[1.5] tracking-[0.04em] text-[#8b7f73] uppercase outline-none placeholder:text-[#9b9484]/80 focus:border-[#8b7f73] xl:absolute xl:top-(--y) xl:left-(--x) xl:m-0 xl:h-[calc(41*var(--u))] xl:w-(--w) xl:border-b-[length:calc(4*var(--u))] xl:pt-0 xl:pb-[calc(10*var(--u))] xl:text-[length:calc(22*var(--u))] xl:leading-[calc(27*var(--u))]"
-        style={at(146, 8131, 647)}
+        style={at(146, 7931, 647)}
       />
 
-      <div role="radiogroup" aria-labelledby={phaseLabelId} className="pt-2 xl:pt-0">
-        <p
-          id={phaseLabelId}
-          className="font-helvetica-ui text-center text-[0.875rem] leading-[1.5] tracking-[0.04em] whitespace-nowrap text-[#9b9484]/80 uppercase xl:absolute xl:top-(--y) xl:left-(--x) xl:m-0 xl:w-(--w) xl:text-[length:calc(22*var(--u))] xl:leading-[calc(37*var(--u))]"
-          style={at(95, 8212, 749)}
-        >
-          Current phase
-        </p>
-        {/* One column on phones: "Under Construction" + "Other (if any)" side by
-            side need about 380px. */}
-        <div className="mx-auto mt-4 grid w-fit grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2 xl:mt-0 xl:block">
-          {PHASES.map((p) => {
-            const checked = phase === p.value;
-            return (
-              <label
-                key={p.value}
-                className="flex cursor-pointer items-center gap-2 whitespace-nowrap xl:absolute xl:top-(--y) xl:left-(--x) xl:m-0 xl:h-[calc(23*var(--u))] xl:gap-[calc(14*var(--u))]"
-                style={at(p.x, p.y)}
-              >
-                <input
-                  type="radio"
-                  name="phase"
-                  value={p.value}
-                  checked={checked}
-                  onChange={() => setPhase(p.value)}
-                  className="peer sr-only"
-                />
-                {/* Figma: a 23px disc when selected, else a 23 x 22 ring with a
-                    1.6px stroke. Drawn in SVG because Chrome floors a 1.6px CSS
-                    border to 1px. */}
-                <span
-                  aria-hidden
-                  className="h-3.5 w-3.5 shrink-0 rounded-full text-[#7d7062] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#7d7062] xl:h-[calc(23*var(--u))] xl:w-[calc(23*var(--u))]"
-                >
-                  <svg viewBox="0 0 23 23" className="block h-full w-full" focusable="false">
-                    {checked ? (
-                      <circle cx="11.5" cy="11.5" r="11.5" fill="currentColor" />
-                    ) : (
-                      <ellipse
-                        cx="11.5"
-                        cy="11.5"
-                        rx="10.7"
-                        ry="10.2"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.6"
-                      />
-                    )}
-                  </svg>
-                </span>
-                {/* The design gives every option the same colour; the disc marks the choice. */}
-                <span className="font-helvetica-ui text-[0.875rem] tracking-[0.04em] text-[#9b9484]/80 uppercase xl:text-[length:calc(22*var(--u))]">
-                  {p.value}
-                </span>
-              </label>
-            );
-          })}
-        </div>
-      </div>
+      <PhaseSelect
+        value={phase}
+        onChange={setPhase}
+        className="font-helvetica-ui box-border block w-full cursor-pointer border-0 border-b-2 border-solid border-[#c2b7a2] bg-transparent py-2 text-center text-[0.875rem] leading-[1.5] tracking-[0.04em] text-[#8b7f73] uppercase outline-none [text-align-last:center] focus:border-[#8b7f73] xl:absolute xl:top-(--y) xl:left-(--x) xl:m-0 xl:h-[calc(41*var(--u))] xl:w-(--w) xl:border-b-[length:calc(4*var(--u))] xl:pt-0 xl:pb-[calc(10*var(--u))] xl:text-[length:calc(22*var(--u))] xl:leading-[calc(27*var(--u))]"
+        style={at(146, 8027, 647)}
+      />
 
       <textarea
         name="message"
@@ -361,7 +259,7 @@ export function EnquiryForm({ mobile = false }: { mobile?: boolean }) {
         aria-label="Your message"
         placeholder="Please write a message"
         className="font-helvetica-ui box-border block [field-sizing:content] w-full resize-none overflow-hidden border-0 border-b-2 border-solid border-[#c2b7a2] bg-transparent py-2 text-center text-[0.875rem] leading-[1.5] tracking-[0.04em] text-[#8b7f73] uppercase outline-none placeholder:text-[#9b9484]/80 focus:border-[#8b7f73] xl:absolute xl:top-(--y) xl:left-(--x) xl:m-0 xl:min-h-[calc(41*var(--u))] xl:w-(--w) xl:border-b-[length:calc(4*var(--u))] xl:pt-0 xl:pb-[calc(10*var(--u))] xl:text-[length:calc(22*var(--u))] xl:leading-[calc(27*var(--u))]"
-        style={at(146, 8407, 647)}
+        style={at(146, 8123, 647)}
       />
 
       {/* Honeypot, hidden from people and assistive tech */}
@@ -376,17 +274,17 @@ export function EnquiryForm({ mobile = false }: { mobile?: boolean }) {
         type="submit"
         disabled={!ready || status === "sending"}
         className="font-helvetica-ui mt-4 cursor-pointer self-center rounded-full border-0 bg-[#836b43] px-12 py-3 text-center text-[0.875rem] tracking-[0.02em] text-[#fdfbf4] uppercase transition-opacity hover:opacity-90 disabled:cursor-wait disabled:opacity-70 xl:absolute xl:top-(--y) xl:left-(--x) xl:m-0 xl:h-[calc(55*var(--u))] xl:w-(--w) xl:p-0 xl:text-[length:calc(22*var(--u))]"
-        style={at(345, 8695, 249)}
+        style={at(345, 8228, 249)}
       >
         {status === "sending" ? "Sending…" : "Submit"}
       </button>
 
-      {/* Between the button (ends y8750) and "or write to us at" (y8843). */}
+      {/* Between the button (ends y8283) and "or write to us at" (y8348). */}
       <p
         role="status"
         aria-live="polite"
         className="font-helvetica-ui mt-4 text-center text-[0.875rem] leading-[1.5] text-[#7d7062] empty:hidden xl:absolute xl:top-(--y) xl:left-(--x) xl:m-0 xl:w-(--w) xl:text-[length:calc(20*var(--u))] xl:leading-[calc(28*var(--u))]"
-        style={at(84, 8772, 789)}
+        style={at(75, 8298, 789)}
       >
         {status === "sent"
           ? "Thank you, your enquiry has been sent. We'll be in touch soon."
@@ -404,7 +302,7 @@ export function EnquiryForm({ mobile = false }: { mobile?: boolean }) {
 
       <p
         className="font-helvetica-ui mt-4 text-center text-[0.875rem] leading-[1.7] tracking-[0.04em] uppercase xl:absolute xl:top-(--y) xl:left-(--x) xl:m-0 xl:w-(--w) xl:text-[length:calc(22*var(--u))] xl:leading-[calc(29*var(--u))] xl:whitespace-nowrap"
-        style={at(84, 8843, 789)}
+        style={at(75, 8348, 789)}
       >
         <span className="block text-[#9b9484]">or write to us at</span>
         <a href={`mailto:${email}`} className="block text-[#836b43] normal-case hover:underline">
@@ -412,5 +310,40 @@ export function EnquiryForm({ mobile = false }: { mobile?: boolean }) {
         </a>
       </p>
     </form>
+  );
+}
+
+/** "Current phase" drop-down. Grey while nothing is chosen, like the other placeholders. */
+function PhaseSelect({
+  value,
+  onChange,
+  className,
+  style,
+}: {
+  value: string;
+  onChange: (value: string) => void;
+  className: string;
+  style: CSSProperties;
+}) {
+  return (
+    <select
+      name="phase"
+      aria-label="Current phase"
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      className={className}
+      style={{
+        ...style,
+        textAlignLast: "center",
+        ...(value ? null : { color: "rgb(155 148 132 / 0.8)" }),
+      }}
+    >
+      <option value="">Current phase</option>
+      {PHASES.map((phase) => (
+        <option key={phase} value={phase} className="text-[#8b7f73]">
+          {phase}
+        </option>
+      ))}
+    </select>
   );
 }

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
 import { RouteTransitionListener } from "@/components/layout/RouteTransitionListener";
 import { Footer } from "@/components/layout/Footer";
+import { MediaGuard } from "@/components/layout/MediaGuard";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import "@/styles/globals.css";
 
@@ -38,6 +39,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang={siteConfig.locale} data-scroll-behavior="smooth">
       <body className="min-h-screen">
         <RouteTransitionListener />
+        <MediaGuard />
         {/* On every page, Home included (it waits for the landing gate). */}
         <SiteHeader />
         {children}

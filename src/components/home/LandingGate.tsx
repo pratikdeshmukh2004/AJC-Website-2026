@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { assetPath, cn } from "@/lib/utils";
-import { ApekshaJainWordmark } from "@/components/brand";
+import { AjcLogo, ApekshaJainWordmark } from "@/components/brand";
 
 /**
  * Entry screen shown before the home page.
@@ -32,8 +32,10 @@ export function LandingGate({
     return () => clearTimeout(t);
   }, [leaving, onExited]);
 
+  // Review feedback: the filled white bars were heavy, so the choices are now
+  // quiet text links that only underline on hover.
   const buttonClass =
-    "h-9 w-full cursor-pointer bg-cream text-xs tracking-[0.02em] text-taupe uppercase transition-colors duration-300 hover:bg-taupe hover:text-white focus-visible:outline-white md:h-auto md:bg-white md:px-6 md:py-5 md:text-lg md:tracking-[0.04em]";
+    "cursor-pointer py-1 text-[11px] tracking-[0.18em] text-white/80 uppercase underline-offset-[0.5em] transition-colors duration-300 hover:text-white hover:underline focus-visible:text-white focus-visible:underline focus-visible:outline-none md:text-xs";
 
   return (
     <div
@@ -60,13 +62,14 @@ export function LandingGate({
       />
 
       <div className="relative flex h-full flex-col items-center justify-between px-6 pt-[74px] pb-[70px] md:pt-[14vh] md:pb-[14vh]">
-        {/* Takes the text colour — change `text-white` to recolour. */}
-        <ApekshaJainWordmark
-          title="Apeksha Jain"
-          className="w-[151px] text-white md:w-[min(60vw,445px)]"
-        />
+        {/* "Apeksha Jain  AJC" lock-up, sized like the site header. Takes the text
+            colour — change `text-white` to recolour. */}
+        <div className="flex items-center gap-5 text-white md:gap-8">
+          <ApekshaJainWordmark title="Apeksha Jain" className="h-[11px] md:h-[22px]" />
+          <AjcLogo className="h-[20px] md:h-[22px]" />
+        </div>
 
-        <div className="font-helvetica flex w-full max-w-[206px] flex-col gap-4 md:max-w-[38rem] md:gap-7">
+        <div className="font-helvetica flex flex-col items-center gap-3 md:gap-4">
           <button
             type="button"
             onClick={() => onEnter(true)}

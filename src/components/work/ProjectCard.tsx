@@ -77,14 +77,14 @@ export function ProjectCard({
  */
 function CardText({ project }: { project: Project }) {
   return (
-    <div className="mt-8 grid grid-cols-1 gap-y-3 md:mt-[52px] md:grid-cols-2 md:items-start md:gap-x-3">
-      {/* Figma: Cormorant Garamond 80px, line-height 65px, tracking -4.8px (-0.06em), taupe */}
-      <h2 className="font-cormorant text-ink text-4xl leading-[1.05] tracking-[-0.06em] md:text-[80px] md:leading-[65px]">
+    <div className="mt-8 grid grid-cols-1 gap-y-3 md:mt-[44px] md:grid-cols-2 md:items-center md:gap-x-3 md:px-[clamp(1rem,2vw,2.5rem)]">
+      {/* Client review: Figma 80px read as too big and crowded, so the title scales 36-60px */}
+      <h2 className="font-cormorant text-ink text-3xl leading-[1.05] tracking-[-0.05em] md:text-[clamp(2.25rem,3.4vw,3.75rem)] md:leading-[1.05]">
         {project.title}
       </h2>
       {/* Figma: Cormorant Garamond 30px, line-height 30px, tracking -1.8px (-0.06em), taupe.
           Block width ~849px in the design. */}
-      <p className="font-cormorant text-ink-soft max-w-[849px] text-xl leading-[1.1] tracking-[-0.06em] md:text-[30px] md:leading-[30px]">
+      <p className="font-cormorant text-ink-soft max-w-[640px] text-lg leading-[1.2] tracking-[-0.04em] md:text-[clamp(1rem,1.25vw,1.375rem)] md:leading-[1.25]">
         {project.description}
       </p>
     </div>

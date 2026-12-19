@@ -74,6 +74,7 @@ function PressLogo({
   top,
   width,
   height,
+  scale = 1,
 }: {
   src: string;
   alt: string;
@@ -82,7 +83,11 @@ function PressLogo({
   top: number;
   width: number;
   height: number;
+  /** Shrinks the logo about its centre (client review: desktop logos were too big). */
+  scale?: number;
 }) {
+  const w = width * scale;
+  const h = height * scale;
   return (
     <a
       href={href}
@@ -90,7 +95,12 @@ function PressLogo({
       rel="noopener noreferrer"
       aria-label={alt}
       className="absolute block overflow-hidden transition-opacity duration-300 hover:opacity-70"
-      style={{ left: u(left), top: u(top), width: u(width), height: u(height) }}
+      style={{
+        left: u(left + (width - w) / 2),
+        top: u(top + (height - h) / 2),
+        width: u(w),
+        height: u(h),
+      }}
     >
       <OptimizedImage
         src={`${IMG}/${src}`}
@@ -488,7 +498,7 @@ function NeemranaDesktop() {
 
         {/* ============ FEATURES ============ */}
         <h2
-          className="font-cormorant absolute text-[length:calc(97*var(--u))] leading-[calc(76*var(--u))] tracking-[calc(-5.82*var(--u))] text-[#7d7062]"
+          className="font-cormorant absolute text-[length:calc(64*var(--u))] leading-[calc(64*var(--u))] tracking-[calc(-3.84*var(--u))] text-[#7d7062]"
           style={{ left: u(109), top: u(4218), width: u(1088) }}
         >
           Features
@@ -501,6 +511,7 @@ function NeemranaDesktop() {
           top={4389}
           width={116}
           height={75}
+          scale={0.7}
         />
         <PressLogo
           src="press-cnt.png"
@@ -510,6 +521,7 @@ function NeemranaDesktop() {
           top={4395}
           width={193}
           height={69}
+          scale={0.7}
         />
         <PressLogo
           src="press-outlook.png"
@@ -519,6 +531,7 @@ function NeemranaDesktop() {
           top={4396}
           width={269}
           height={68}
+          scale={0.7}
         />
         <PressLogo
           src="press-forbes.png"
@@ -528,11 +541,12 @@ function NeemranaDesktop() {
           top={4396}
           width={269}
           height={68}
+          scale={0.7}
         />
 
         {/* ============ TEAM ============ */}
         <h2
-          className="font-cormorant absolute text-[length:calc(97*var(--u))] leading-[calc(76*var(--u))] tracking-[calc(-5.82*var(--u))] text-[#7d7062]"
+          className="font-cormorant absolute text-[length:calc(64*var(--u))] leading-[calc(64*var(--u))] tracking-[calc(-3.84*var(--u))] text-[#7d7062]"
           style={{ left: u(109), top: u(4577), width: u(1088) }}
         >
           Team

@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import OptimizedImage from "@/components/ui/OptimizedImage";
 import { BandDots } from "@/components/home/BandDots";
 import { AboutWhatWeDo } from "@/components/about/AboutWhatWeDo";
+import { ProjectLink } from "@/components/about/ProjectLink";
 import { ScrollLine } from "@/components/about/ScrollLine";
 import { assetPath, u } from "@/lib/utils";
 
@@ -262,8 +263,12 @@ function AboutDesktop() {
           className={`font-helvetica-regular absolute text-[length:calc(22.85*var(--u))] leading-[1.15] tracking-[calc(0.457*var(--u))] whitespace-nowrap text-[#7d7062] uppercase opacity-[0.99]`}
           style={{ left: u(147), top: u(6806 - 3477) }}
         >
-          <p>raé by zhiwaling</p>
-          <p>Ascent by ZHIWALING</p>
+          <p>
+            <ProjectLink>raé by zhiwaling</ProjectLink>
+          </p>
+          <p>
+            <ProjectLink>Ascent by ZHIWALING</ProjectLink>
+          </p>
         </div>
         {/* Region: In Ladakh */}
         <div
@@ -300,22 +305,34 @@ function AboutDesktop() {
           className={`font-helvetica-regular absolute text-[length:calc(22.85*var(--u))] leading-[1.15] tracking-[calc(0.457*var(--u))] whitespace-nowrap text-[#7d7062] uppercase opacity-[0.99]`}
           style={{ left: u(147), top: u(7856 - 3477) }}
         >
-          <p>VIRSA BALTISTAN</p>
-          <p>farmers’ house</p>
+          <p>
+            <ProjectLink slug="virsa-baltistan">VIRSA BALTISTAN</ProjectLink>
+          </p>
+          <p>
+            <ProjectLink slug="farmers-house-cafe">farmers’ house</ProjectLink>
+          </p>
         </div>
         <div
           className={`font-helvetica-regular absolute text-[length:calc(22.85*var(--u))] leading-[1.15] tracking-[calc(0.457*var(--u))] whitespace-nowrap text-[#7d7062] uppercase opacity-[0.99]`}
           style={{ left: u(394.96), top: u(7856 - 3477) }}
         >
-          <p>HILL TRIBE</p>
-          <p>silk route</p>
+          <p>
+            <ProjectLink slug="hill-tribe">HILL TRIBE</ProjectLink>
+          </p>
+          <p>
+            <ProjectLink slug="silk-route-atelier">silk route</ProjectLink>
+          </p>
         </div>
         <div
           className={`font-helvetica-regular absolute text-[length:calc(22.85*var(--u))] leading-[1.15] tracking-[calc(0.457*var(--u))] whitespace-nowrap text-[#7d7062] uppercase opacity-[0.99]`}
           style={{ left: u(577.63), top: u(7856 - 3477) }}
         >
-          <p>balti kitchen</p>
-          <p>ALCHI KITCHEN</p>
+          <p>
+            <ProjectLink slug="balti-kitchen">balti kitchen</ProjectLink>
+          </p>
+          <p>
+            <ProjectLink slug="alchi-kitchen">ALCHI KITCHEN</ProjectLink>
+          </p>
         </div>
         {/* Region: In Punjab */}
         <div
@@ -353,7 +370,9 @@ function AboutDesktop() {
           className={`font-helvetica-regular absolute text-[length:calc(22.85*var(--u))] leading-[1.15] tracking-[calc(0.457*var(--u))] whitespace-nowrap text-[#7d7062] uppercase opacity-[0.99]`}
           style={{ left: u(147), top: u(8998 - 3477) }}
         >
-          <p>ranjit’s svaasa</p>
+          <p>
+            <ProjectLink slug="ranjits-svaasa">ranjit’s svaasa</ProjectLink>
+          </p>
         </div>
         {/* Region: In Assam */}
         <div
@@ -390,8 +409,12 @@ function AboutDesktop() {
           className={`font-helvetica-regular absolute text-[length:calc(22.85*var(--u))] leading-[1.15] tracking-[calc(0.457*var(--u))] whitespace-nowrap text-[#7d7062] uppercase opacity-[0.99]`}
           style={{ left: u(147), top: u(10055 - 3477) }}
         >
-          <p>laheké cafe</p>
-          <p>lahé life</p>
+          <p>
+            <ProjectLink slug="laheke-cafe">laheké cafe</ProjectLink>
+          </p>
+          <p>
+            <ProjectLink slug="lahe-life">lahé life</ProjectLink>
+          </p>
         </div>
         {/* Region: In Bengal */}
         <div
@@ -428,7 +451,9 @@ function AboutDesktop() {
           className={`font-helvetica-regular absolute text-[length:calc(22.85*var(--u))] leading-[1.15] tracking-[calc(0.457*var(--u))] whitespace-nowrap text-[#7d7062] uppercase opacity-[0.99]`}
           style={{ left: u(147), top: u(11164 - 3477) }}
         >
-          <p>assam bengal navigation</p>
+          <p>
+            <ProjectLink slug="assam-bengal-navigation">assam bengal navigation</ProjectLink>
+          </p>
         </div>
         {/* Region: In Delhi */}
         <div
@@ -465,7 +490,9 @@ function AboutDesktop() {
           className={`font-helvetica-regular absolute text-[length:calc(22.85*var(--u))] leading-[1.15] tracking-[calc(0.457*var(--u))] whitespace-nowrap text-[#7d7062] uppercase opacity-[0.99]`}
           style={{ left: u(147), top: u(12247 - 3477) }}
         >
-          <p>haveli dharampura</p>
+          <p>
+            <ProjectLink slug="haveli-dharampura">haveli dharampura</ProjectLink>
+          </p>
         </div>
         {/* Region: In Rajasthan */}
         <div
@@ -502,7 +529,9 @@ function AboutDesktop() {
           className={`font-helvetica-regular absolute text-[length:calc(22.85*var(--u))] leading-[1.15] tracking-[calc(0.457*var(--u))] whitespace-nowrap text-[#7d7062] uppercase opacity-[0.99]`}
           style={{ left: u(147), top: u(13324 - 3477) }}
         >
-          <p>NEEMRANA HOTELs</p>
+          <p>
+            <ProjectLink slug="neemrana-hotels">NEEMRANA HOTELs</ProjectLink>
+          </p>
         </div>
       </div>
     </div>
@@ -714,8 +743,12 @@ function AboutMobile() {
             linkTop={3494}
             links={
               <>
-                <p>raé by zhiwaling</p>
-                <p>Ascent by ZHIWALING</p>
+                <p>
+                  <ProjectLink>raé by zhiwaling</ProjectLink>
+                </p>
+                <p>
+                  <ProjectLink>Ascent by ZHIWALING</ProjectLink>
+                </p>
               </>
             }
           >
@@ -746,14 +779,26 @@ function AboutMobile() {
             links={
               <div className="flex" style={{ gap: u(37) }}>
                 <div>
-                  <p>VIRSA BALTISTAN</p>
-                  <p>farmers’ house</p>
-                  <p>HILL TRIBE</p>
+                  <p>
+                    <ProjectLink slug="virsa-baltistan">VIRSA BALTISTAN</ProjectLink>
+                  </p>
+                  <p>
+                    <ProjectLink slug="farmers-house-cafe">farmers’ house</ProjectLink>
+                  </p>
+                  <p>
+                    <ProjectLink slug="hill-tribe">HILL TRIBE</ProjectLink>
+                  </p>
                 </div>
                 <div>
-                  <p>silk route</p>
-                  <p>balti kitchen</p>
-                  <p>ALCHI KITCHEN</p>
+                  <p>
+                    <ProjectLink slug="silk-route-atelier">silk route</ProjectLink>
+                  </p>
+                  <p>
+                    <ProjectLink slug="balti-kitchen">balti kitchen</ProjectLink>
+                  </p>
+                  <p>
+                    <ProjectLink slug="alchi-kitchen">ALCHI KITCHEN</ProjectLink>
+                  </p>
                 </div>
               </div>
             }
@@ -786,7 +831,11 @@ function AboutMobile() {
             alt="Punjab — the Golden Temple"
             title="In Punjab"
             linkTop={4920}
-            links={<p>ranjit’s svaasa</p>}
+            links={
+              <p>
+                <ProjectLink slug="ranjits-svaasa">ranjit’s svaasa</ProjectLink>
+              </p>
+            }
           >
             Punjab is soul—it is Khatirdari, a spirit
             <br />
@@ -818,8 +867,12 @@ function AboutMobile() {
             linkTop={5621}
             links={
               <>
-                <p>laheké cafe</p>
-                <p>lahé life</p>
+                <p>
+                  <ProjectLink slug="laheke-cafe">laheké cafe</ProjectLink>
+                </p>
+                <p>
+                  <ProjectLink slug="lahe-life">lahé life</ProjectLink>
+                </p>
               </>
             }
           >
@@ -847,7 +900,11 @@ function AboutMobile() {
             alt="Bengal — the Howrah Bridge"
             title="In Bengal"
             linkTop={6317}
-            links={<p>assam bengal navigation</p>}
+            links={
+              <p>
+                <ProjectLink slug="assam-bengal-navigation">assam bengal navigation</ProjectLink>
+              </p>
+            }
           >
             Most people look at Bengal and see soil;
             <br />
@@ -873,7 +930,11 @@ function AboutMobile() {
             alt="Delhi — the Red Fort"
             title="In Delhi"
             linkTop={7031}
-            links={<p>haveli dharampura</p>}
+            links={
+              <p>
+                <ProjectLink slug="haveli-dharampura">haveli dharampura</ProjectLink>
+              </p>
+            }
           >
             Delhi is our cultural chaos, our curiosity.
             <br />
@@ -904,7 +965,11 @@ function AboutMobile() {
             alt="Rajasthan — the Lake Palace"
             title="In Rajasthan"
             linkTop={7713}
-            links={<p>NEEMRANA HOTELs</p>}
+            links={
+              <p>
+                <ProjectLink slug="neemrana-hotels">NEEMRANA HOTELs</ProjectLink>
+              </p>
+            }
           >
             In Rajasthan, royalty was once a rule of
             <br />

@@ -39,9 +39,24 @@ const EXPERIENCES_HREF = "/work/virsa-experiences";
 const ARCHIVE_HREF = "/work/virsa-archive";
 
 const SPLIT = 1966;
+/**
+ * The designer tightened the Figma frame after review (node 4441:2410): below
+ * the ibex film everything sits 139 px higher, the Instagram carousel and the
+ * Creative Direction block close up further, and the press logos sit 80 px
+ * closer to the award banner. Desktop only: every element at or below `from`
+ * (old frame y) moves up by `by` (mobile is flow layout and unaffected).
+ */
+const GAP_CUTS = [
+  { from: 10500, by: 139 },
+  { from: 19000, by: 236 },
+  { from: 20500, by: 316 },
+  { from: 24400, by: 80 },
+];
+const CUT_TOTAL = GAP_CUTS.reduce((sum, cut) => sum + cut.by, 0);
 // Last element: the "Virsa Experiences" label at y25115, plus breathing room.
-const END = 25355;
-const r = (y: number) => y - SPLIT;
+const END = 25355 - CUT_TOTAL;
+const r = (y: number) =>
+  y - SPLIT - GAP_CUTS.reduce((sum, cut) => sum + (y >= cut.from ? cut.by : 0), 0);
 
 const WEBSITE = Array.from({ length: 9 }, (_, i) => ({
   src: `${IMG}/website-${i + 1}.png`,
@@ -314,11 +329,12 @@ export function VirsaBaltistanPage() {
           style={at(117, 1437, 523)}
         >
           <li>Strategy</li>
+          <li>Brand Narrative</li>
           <li>Brand Identity</li>
-          <li>Narrative</li>
-          <li>Website Design &amp; Dev</li>
-          <li>Social Media &amp; PR</li>
-          <li>Hotel Launch</li>
+          <li>Visual Design</li>
+          <li>Website Design</li>
+          <li>Social Media</li>
+          <li>Hotel Launch &amp; PR</li>
         </ul>
 
         <div className="mt-[51px] pr-[57px] pl-[82px] max-md:mt-[50px] xl:contents">
@@ -333,7 +349,7 @@ export function VirsaBaltistanPage() {
             full={INTRO.map((paragraph) => (
               <p
                 key={paragraph.slice(0, 24)}
-                className="max-md:mb-[13px] max-md:whitespace-pre-line"
+                className="mb-[13px] max-md:whitespace-pre-line xl:mb-[calc(20*var(--u))]"
               >
                 {paragraph}
               </p>
@@ -491,14 +507,14 @@ export function VirsaBaltistanPage() {
                 file="ibex.png"
                 alt="The Virsa ibex mascot"
                 x={340}
-                top={r(9579)}
+                top={r(9475)}
                 w={309}
                 h={404}
               />
             </div>
             <p
               className="font-helvetica-regular mt-[50px] text-[9px] leading-[1.2] tracking-[0.02em] text-[#9b9484] opacity-80 xl:absolute xl:top-(--y) xl:left-(--x) xl:mt-0 xl:w-(--w) xl:text-[length:calc(20*var(--u))] xl:leading-[calc(23*var(--u))] xl:tracking-[calc(0.4*var(--u))] xl:opacity-100"
-              style={at(130, r(10283), 679)}
+              style={at(130, r(10096), 679)}
             >
               Rugged terrains &amp; craggy mountains, the shadow of Ibex leering in motion &amp; the
               wind gushing by. Mirroring the strength of the poised navigator of our mountains,
@@ -511,7 +527,7 @@ export function VirsaBaltistanPage() {
               src={assetPath("/videos/virsa-ibex.mp4")}
               poster={`${IMG}/ibex-film-poster.jpg`}
               title="the Virsa ibex film"
-              box={{ x: 980, y: r(9316), w: 913, h: 1061 }}
+              box={{ x: 980, y: r(9316), w: 913, h: 855 }}
               // Figma: the triangle is centred on the film (x1404 y9814, 65px).
               triangle={{ x: 424, y: 498, size: 65 }}
             />

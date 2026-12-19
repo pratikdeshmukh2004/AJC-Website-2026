@@ -73,7 +73,7 @@ export function WorkGallery() {
 
       {/* Project stack — one full-width project block per row */}
       {visible.length > 0 ? (
-        <div className="flex flex-col gap-20 md:gap-28">
+        <div className="flex flex-col gap-24 md:gap-44">
           {visible.map((project, i) => (
             <ProjectCard key={project.slug} project={project} priority={i === 0} />
           ))}

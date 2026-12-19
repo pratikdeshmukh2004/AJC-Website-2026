@@ -86,7 +86,7 @@ export function HillTribePage() {
   // the longer copy never lands on the next image. 1903 / 4675 are the Figma
   // tops of the full-bleed images that follow each block.
   const [introRef, introShift] = useExpandReflow(introExpanded, 1903);
-  const [identityRef, identityShift] = useExpandReflow(identityExpanded, 4675);
+  const [identityRef, identityShift] = useExpandReflow(identityExpanded, 4537);
   const totalShift = introShift + identityShift;
 
   return (
@@ -191,7 +191,7 @@ export function HillTribePage() {
 
             <ReadMoreCopy
               ref={identityRef}
-              className="top-[calc(4099*var(--u))] left-[calc(953*var(--u))] w-[calc(596*var(--u))]"
+              className="top-[calc(4040*var(--u))] left-[calc(953*var(--u))] w-[calc(596*var(--u))]"
               textClassName="text-[#a69576]"
               lead={[
                 "The branding brief for Hill Tribe, hence, was not manufactured; it was observed. It was formed from his personal narrative: a man, a mountain, and his donkey in search of Shilajit.",

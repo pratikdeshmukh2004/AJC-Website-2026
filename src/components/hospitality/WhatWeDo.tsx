@@ -16,7 +16,8 @@ type Stage = {
 
 /*
   Stage content from the Figma comments on the "What We Do" list (ticket AJC-10).
-  The design shows "Launch Identity System" selected, so it is the default.
+  The design shows "Launch Identity System" selected; the final review asked for
+  the page to open on Overview instead, so that is the default.
 */
 const STAGES: Stage[] = [
   {
@@ -62,7 +63,7 @@ const STAGES: Stage[] = [
     services: ["Social Media Strategy", "PR Guidelines & Direction", "Launch Experience"],
   },
 ];
-const DEFAULT_STAGE = 1;
+const DEFAULT_STAGE = 0;
 
 /**
  * "What We Do": the stage list on the left; the selected stage's description
