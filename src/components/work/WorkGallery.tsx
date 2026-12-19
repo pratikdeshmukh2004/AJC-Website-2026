@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Container } from "@/components/ui/Container";
 import { ProjectCard } from "./ProjectCard";
 import { cn } from "@/lib/utils";
+import { scrollToTopInstant } from "@/lib/page-transition";
 import {
   WORK_CATEGORY_EVENT,
   categoryFromHash,
@@ -27,8 +28,17 @@ export function WorkGallery() {
   // this page (event) or from another page (hash read on arrival).
   useEffect(() => {
     // Deferred a frame: state is set from a callback, not during the effect.
-    const frame = requestAnimationFrame(() => setActive(categoryFromHash(window.location.hash)));
-    const onPick = (e: Event) => setActive((e as CustomEvent<WorkCategory>).detail);
+    // A filter link carries a hash that names no element, so Next does not reset
+    // the scroll for it (from another page, or from the menu on this one). The
+    // gallery starts from the top in both cases.
+    const frame = requestAnimationFrame(() => {
+      setActive(categoryFromHash(window.location.hash));
+      if (window.location.hash) scrollToTopInstant();
+    });
+    const onPick = (e: Event) => {
+      setActive((e as CustomEvent<WorkCategory>).detail);
+      scrollToTopInstant();
+    };
     window.addEventListener(WORK_CATEGORY_EVENT, onPick);
     return () => {
       cancelAnimationFrame(frame);

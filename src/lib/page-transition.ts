@@ -29,7 +29,7 @@ const MAX_BLOCK_AFTER_MS = 2000;
 let resolvePending: (() => void) | null = null;
 
 /** Jump to the top without the global `scroll-behavior: smooth`. */
-function scrollToTopInstant(): void {
+export function scrollToTopInstant(): void {
   const html = document.documentElement;
   const prev = html.style.scrollBehavior;
   html.style.scrollBehavior = "auto";
