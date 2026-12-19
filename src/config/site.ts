@@ -39,9 +39,9 @@ export const siteConfig = {
       { label: "About Us", href: "/about" },
       { label: "Our Work", href: "/our-work" },
       { label: "Philosophy", href: "/philosophy" },
+      { label: "AJC Hospitality", href: "/hospitality" },
     ],
     resources: [
-      { label: "AJC Hospitality", href: "/hospitality" },
       { label: "Contact Us", href: "/contact" },
       { label: "Privacy Policy", href: "/privacy" },
       { label: "Terms & Conditions", href: "/terms" },

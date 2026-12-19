@@ -19,8 +19,8 @@ import { cn } from "@/lib/utils";
   circles are 26px (frame: 49px) after the final review; the 141px bar is unchanged.
   The menu button stays fixed while the page scrolls; the rest of the header scrolls away.
 
-  Rendered once from the root layout, so every page has it, Home included. It
-  sits at the top of the page (not fixed) and has no background: the marks are
+  Rendered once from the root layout, so every page has it, Home included. The
+  marks sit at the top of the page (only the menu button is fixed) with no background: the marks are
   white over photo heroes and taupe on the paper-coloured pages.
 
   Home opens on the landing gate, so the header stays out until the visitor has

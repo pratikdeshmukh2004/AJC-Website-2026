@@ -83,7 +83,11 @@ function PressLogo({
   top: number;
   width: number;
   height: number;
-  /** Shrinks the logo about its centre (client review: desktop logos were too big). */
+  /**
+   * Shrinks the logo from its left edge, keeping its vertical centre (client
+   * review: desktop logos were too big), so the row still starts on the
+   * heading's x.
+   */
   scale?: number;
 }) {
   const w = width * scale;
@@ -96,7 +100,7 @@ function PressLogo({
       aria-label={alt}
       className="absolute block overflow-hidden transition-opacity duration-300 hover:opacity-70"
       style={{
-        left: u(left + (width - w) / 2),
+        left: u(left),
         top: u(top + (height - h) / 2),
         width: u(w),
         height: u(h),
@@ -517,7 +521,7 @@ function NeemranaDesktop() {
           src="press-cnt.png"
           alt="Read the Neemrana feature in Condé Nast Traveller"
           href="https://www.cntraveller.in/story/10-best-hotels-for-a-weekend-getaway-from-delhi/"
-          left={348}
+          left={313}
           top={4395}
           width={193}
           height={69}
@@ -527,7 +531,7 @@ function NeemranaDesktop() {
           src="press-outlook.png"
           alt="Read the Neemrana feature in Outlook Traveller"
           href="https://www.outlooktraveller.com/stay/head-north-with-neemrana"
-          left={664}
+          left={571}
           top={4396}
           width={269}
           height={68}
@@ -537,7 +541,7 @@ function NeemranaDesktop() {
           src="press-forbes.png"
           alt="Read the Neemrana feature in Forbes India"
           href="https://www.forbesindia.com/amp/article/lifes/deserts-paradox-when-water-built-an-empire/95084/1"
-          left={1056}
+          left={882}
           top={4396}
           width={269}
           height={68}

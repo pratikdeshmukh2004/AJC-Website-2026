@@ -115,7 +115,12 @@ export function WhatWeDo({ mobile = false }: { mobile?: boolean }) {
               tabIndex={i === active ? 0 : -1}
               onClick={() => setActive(i)}
               onKeyDown={(e) => onKeyDown(e, i)}
-              className="font-helvetica-ui text-taupe block w-full cursor-pointer border-0 bg-transparent p-0 text-left tracking-[0.04em] uppercase opacity-[0.59]"
+              // The chosen stage is full strength and darker; the rest sit back
+              // (final review: "sections are not getting highlighted").
+              className={cn(
+                "font-helvetica-ui block w-full cursor-pointer border-0 bg-transparent p-0 text-left tracking-[0.04em] uppercase transition-[color,opacity]",
+                i === active ? "text-taupe-dark opacity-100" : "text-taupe opacity-[0.59]",
+              )}
               style={{ fontSize: u(12), lineHeight: u(19) }}
             >
               {s.label}

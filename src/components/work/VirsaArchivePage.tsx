@@ -45,7 +45,9 @@ const SPLIT = 1991;
 // Client review: the gap between the intro and Rooms & Suites looked empty, so the
 // rest of the canvas starts GAP_CUT Figma px higher.
 const GAP_CUT = 200;
-const END = 23061 - GAP_CUT;
+// END stays the Figma value: the cut is taken out of the top section only, and
+// r() below is not shifted, so shortening END would clip the page's last rows.
+const END = 23061;
 const r = (y: number) => y - SPLIT;
 
 /** Experience tiles, in carousel order (shared with the identity page). */

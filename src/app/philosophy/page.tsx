@@ -67,8 +67,7 @@ const STAGES: Stage[] = [
       >
         <p>
           So I did what I could. I kept all my travel tickets, my antiques, the coins I found inside
-          that box, intact. It became my box of memories,
-          <br className="md:hidden" />
+          that box, intact. It became my box of memories, <br className="md:hidden" />
           of my life’s pieces.
         </p>
       </div>
@@ -95,17 +94,13 @@ const STAGES: Stage[] = [
         style={{ fontSize: fig(20, "0.95rem"), lineHeight: 1.275, letterSpacing: "0.01em" }}
       >
         <p>
-          Our driving force is to create what
-          <br className="md:hidden" />
-          doesn’t yet exist, and to tell stories
-          <br className="md:hidden" />
+          Our driving force is to create what <br className="md:hidden" />
+          doesn’t yet exist, and to tell stories <br className="md:hidden" />
           that outlive all of us.
         </p>
         <p>
-          We give you a place to put your life’s pieces in,
-          <br className="md:hidden" />
-          by slowing down enough to
-          <br className="md:hidden" />
+          We give you a place to put your life’s pieces in, <br className="md:hidden" />
+          by slowing down enough to <br className="md:hidden" />
           hear it.
         </p>
       </div>
@@ -243,7 +238,9 @@ function PhilosophyMobile() {
       <main>
         <section
           className="relative w-full overflow-hidden bg-[linear-gradient(to_bottom,#f0eee9_0%,#f3f0eb_12%,#dcdad3_30%,#c2c0b8_46%,#b9b6ae_100%)]"
-          style={{ height: u(859) }}
+          // 859 in the frame, but never taller than the screen, so the quote stays
+          // in the first view (final review). Photo and quote hang from the bottom.
+          style={{ height: `min(${u(859)}, 100svh)` }}
         >
           <Image
             src={heroValley}
@@ -251,9 +248,12 @@ function PhilosophyMobile() {
             priority
             sizes="100vw"
             className="absolute max-w-none [mask-image:linear-gradient(to_bottom,transparent,black_20%)]"
-            style={{ left: u(-163), top: u(402), width: u(1000), height: "auto" }}
+            style={{ left: u(-163), bottom: u(-13), width: u(1000), height: "auto" }}
           />
-          <figure className="absolute inset-x-0 text-center text-[#f8f7f2]" style={{ top: u(606) }}>
+          <figure
+            className="absolute inset-x-0 text-center text-[#f8f7f2]"
+            style={{ bottom: u(133) }}
+          >
             <blockquote>
               <h1
                 className="font-cormorant tracking-[-0.06em]"
@@ -278,13 +278,16 @@ function PhilosophyMobile() {
           </figure>
         </section>
         <StagedPanelMobile stages={STAGES} />
-        <div style={{ marginTop: u(58) }}>
+        {/* Final review: even out the space around the photos. The pinned panel
+            above ends with about a quarter-screen of empty paper, so the photos
+            are pulled up into it, and the gaps after them are opened a little. */}
+        <div style={{ marginTop: `calc(${u(58)} - 15svh)` }}>
           <PhotoCarousel mobile />
         </div>
         <p
           className="font-cormorant mx-auto text-center text-[#8b7f73]"
           style={{
-            marginTop: u(57),
+            marginTop: u(76),
             width: u(216),
             fontSize: u(20),
             lineHeight: u(21),
@@ -298,7 +301,7 @@ function PhilosophyMobile() {
         <section
           aria-label="Write to us"
           className="relative w-full overflow-hidden"
-          style={{ marginTop: u(59), height: u(318) }}
+          style={{ marginTop: u(76), height: u(318) }}
         >
           <Image
             src={family}

@@ -17,7 +17,7 @@ import { ReadMoreLabel } from "@/components/ui/ReadMoreLabel";
 import { assetPath, at, cn, u } from "@/lib/utils";
 
 /*
-  Ranjit's Svaasa ΓÇö reproduction of the Figma project-page frame
+  Ranjit's Svaasa — reproduction of the Figma project-page frame
   "Ranjit Svaasa" (node 2823:2259, 1920 wide) for AJC-20.
 
   Same technique as the other case studies: an absolutely positioned canvas
@@ -94,6 +94,8 @@ export function RanjitsSvaasaPage() {
               key={track}
               src={assetPath(`/audio/ranjits-svaasa/${track}.mp3`)}
               autoPlay
+              // MediaGuard pauses the music when a film starts; clear the toggle too.
+              onPause={() => setTrack(null)}
               onEnded={() => setTrack(null)}
             />
           )}
@@ -102,7 +104,7 @@ export function RanjitsSvaasaPage() {
             {/* ============ HERO ============ */}
             <OptimizedImage
               src={`${IMG}/1.png`}
-              alt="Sunlit red-brick facade of RanjitΓÇÖs Svaasa with white columns"
+              alt="Sunlit red-brick facade of Ranjit’s Svaasa with white columns"
               width={1920}
               height={1080}
               priority
@@ -110,10 +112,10 @@ export function RanjitsSvaasaPage() {
               className="absolute top-0 left-0 h-[calc(1086*var(--u))] w-full object-cover"
             />
             <p className="font-helvetica absolute top-[calc(526*var(--u))] left-[calc(103*var(--u))] w-[calc(348*var(--u))] text-[length:calc(28*var(--u))] font-bold tracking-[calc(0.56*var(--u))] text-white uppercase opacity-80">
-              2025 / αÑ¿αÑªαÑ¿αÑ½
+              2025 / २०२५
             </p>
             <p className="font-helvetica absolute top-[calc(526*var(--u))] right-[calc(103*var(--u))] w-[calc(348*var(--u))] text-right text-[length:calc(28*var(--u))] font-bold tracking-[calc(0.56*var(--u))] text-white uppercase opacity-80">
-              AJC in Punjab / α¿¬α⌐░α¿£α¿╛α¿¼
+              AJC in Punjab / ਪੰਜਾਬ
             </p>
 
             {/* ============ EVERYTHING BELOW THE INTRO (pushed down when it expands) ============ */}
@@ -124,14 +126,14 @@ export function RanjitsSvaasaPage() {
               {/* Film frame */}
               <OptimizedImage
                 src={`${IMG}/2.png`}
-                alt="Sunlit courtyard of RanjitΓÇÖs Svaasa"
+                alt="Sunlit courtyard of Ranjit’s Svaasa"
                 width={1920}
                 height={1080}
                 sizes="(min-width: 1920px) 1920px, 100vw"
                 className="absolute top-[calc(1960*var(--u))] left-0 h-[calc(1080*var(--u))] w-full object-cover"
               />
 
-              {/* ============ THE ARCHIVAL ΓÇö posts ============ */}
+              {/* ============ THE ARCHIVAL — posts ============ */}
               <div
                 className="absolute inset-0 transition-transform duration-500 ease-out"
                 style={{ transform: `translateY(${u(shiftB)})` }}
@@ -140,7 +142,7 @@ export function RanjitsSvaasaPage() {
                   The Archival
                 </h2>
 
-                {/* Post index ΓÇö click to scroll to that post */}
+                {/* Post index — click to scroll to that post */}
                 <nav
                   aria-label="Archival posts"
                   className="font-helvetica text-sage absolute top-[calc(3971*var(--u))] left-[calc(109*var(--u))] flex flex-col text-[length:calc(25*var(--u))] leading-[calc(54*var(--u))] font-bold tracking-[calc(0.5*var(--u))] opacity-63"
@@ -203,7 +205,7 @@ export function RanjitsSvaasaPage() {
                     generation.. witnessed, lived, and lovingly passed down.
                   </p>
                   <p>
-                    In the once-quiet lanes of AmritsarΓÇÖs walled city settled a family of traders
+                    In the once-quiet lanes of Amritsar’s walled city settled a family of traders
                     who journeyed along the Silk Route, carrying spices and tea from Afghanistan and
                     beyond to the lush gardens of Assam and Bengal.
                   </p>
@@ -246,9 +248,9 @@ export function RanjitsSvaasaPage() {
                   </p>
                   <p>
                     Where life changed too soon, determined to honour his memory, Rama Ranjit Mehra
-                    undertook the heartfelt endeavour of restoring her husbandΓÇÖs ancestral haveli,
+                    undertook the heartfelt endeavour of restoring her husband’s ancestral haveli,
                     where they had lived their early married life. She transformed the haveli into
-                    RanjitΓÇÖs Svaasa, a home that offered solace, succour, service.
+                    Ranjit’s Svaasa, a home that offered solace, succour, service.
                   </p>
                   <p>And today, it does exactly what she hoped for.</p>
                 </div>
@@ -288,9 +290,9 @@ export function RanjitsSvaasaPage() {
                   <p>
                     His marriage to Rama Kapoor in 1977 brought together two families of heritage
                     and warmth. Their early years were spent in his ancestral haveli on Mall Road..
-                    the very space that would later become RanjitΓÇÖs SVAASA.
+                    the very space that would later become Ranjit’s SVAASA.
                   </p>
-                  <p>ΓÇÿSvaasaΓÇÖ, from ΓÇÿsv-aasΓÇÖ, literally a breath of life.</p>
+                  <p>‘Svaasa’, from ‘sv-aas’, literally a breath of life.</p>
                 </div>
 
                 {/* ---- Post 04 ---- */}
@@ -315,23 +317,18 @@ export function RanjitsSvaasaPage() {
                 />
                 <div className="font-helvetica-regular text-sage absolute top-[calc(7046*var(--u))] left-[calc(1069*var(--u))] w-[calc(476*var(--u))] space-y-[calc(23*var(--u))] text-[length:calc(20*var(--u))] leading-[normal] tracking-[calc(0.4*var(--u))]">
                   <p>
-                    In a city that breathes faith ΓÇó{" "}
-                    <span lang="pa">α¿àα⌐░α¿«α⌐ìα¿░α¿┐α¿ñα¿╕α¿░</span>
+                    In a city that breathes faith • <span lang="pa">ਅੰਮ੍ਰਿਤਸਰ</span>
                   </p>
                   <p>
                     Where still can be heard the echo of footsteps of emperors, pilgrims, poets, and
                     seekers. The four gates open not just to the world, but reinstate the Sikh
-                    belief - ΓÇÿsarbat da bhalaΓÇÖ.. goodwill for all.
+                    belief - ‘sarbat da bhala’.. goodwill for all.
                   </p>
                   <p>
-                    <span lang="pa">
-                      α¿╕α¿Üα¿╣α⌐ü α¿ôα¿░α⌐ê α¿╕α¿¡α⌐ü α¿òα⌐ï α¿ëα¿¬α¿░α¿┐ α¿╕α¿Üα⌐ü α¿åα¿Üα¿╛α¿░α⌐ü
-                      αÑÑα⌐½αÑÑ
-                    </span>
+                    <span lang="pa">ਸਚਹੁ ਓਰੈ ਸਭੁ ਕੋ ਉਪਰਿ ਸਚੁ ਆਚਾਰੁ ॥੫॥</span>
                     <br />
                     Truth is high, but higher still is truthful living.
-                    <br />
-                    ΓÇó Guru Granth Sahib ΓÇó
+                    <br />• Guru Granth Sahib •
                   </p>
                   <p>
                     This rare 1875 photograph of Sri Harmandir Sahib captures a moment before the
@@ -364,8 +361,8 @@ export function RanjitsSvaasaPage() {
                 <div className="font-helvetica-regular text-sage absolute top-[calc(7924*var(--u))] left-[calc(396*var(--u))] w-[calc(523*var(--u))] space-y-[calc(23*var(--u))] text-[length:calc(20*var(--u))] leading-[normal] tracking-[calc(0.4*var(--u))]">
                   <p>
                     Across the old walled city of Amritsar, twelve historic gates once guarded a
-                    world shaped by traders, travellers, saints, & kingsΓÇª each entrance a
-                    threshold that defined how the city breathed, moved, and grew.
+                    world shaped by traders, travellers, saints, & kings… each entrance a threshold
+                    that defined how the city breathed, moved, and grew.
                   </p>
                   <p>
                     From Hathi Gate, where elephants once passed, to Lohgarh Gate, once the armoury
@@ -373,7 +370,7 @@ export function RanjitsSvaasaPage() {
                     everyday life.
                   </p>
                   <p>
-                    Here, on this greater map of memory and movement, RanjitΓÇÖs Svaasa was once a
+                    Here, on this greater map of memory and movement, Ranjit’s Svaasa was once a
                     modest chapter, before being reimagined, restored, and returned to the world as
                     a haveli that carries forward the heritage of the city it belongs to.
                   </p>
@@ -409,7 +406,7 @@ export function RanjitsSvaasaPage() {
                     and kinship. The Mehra family lived among them, shaped quietly by the everyday
                     rhythms of this city.
                   </p>
-                  <p>The family till date is known as the ΓÇÿChai wale MehrasΓÇÖ.</p>
+                  <p>The family till date is known as the ‘Chai wale Mehras’.</p>
                 </div>
 
                 {/* ---- Post 07 ---- */}
@@ -445,12 +442,12 @@ export function RanjitsSvaasaPage() {
                     the lime-plastered walls represent early Punjabi building traditions.
                   </p>
                   <p>
-                    It is a home that has carried many erasΓÇª yet still breathes with the quiet
+                    It is a home that has carried many eras… yet still breathes with the quiet
                     symmetry it was born with.
                   </p>
                 </div>
 
-                {/* ---- Post 08 ΓÇö the film ---- */}
+                {/* ---- Post 08 — the film ---- */}
                 <div
                   id="post-08"
                   className="absolute top-[calc(10357*var(--u))] left-[calc(197*var(--u))] h-[calc(856*var(--u))] w-[calc(1529*var(--u))] overflow-hidden"
@@ -492,7 +489,7 @@ export function RanjitsSvaasaPage() {
                   <b>The SVAASA Film</b>
                 </p>
                 <p className="font-helvetica-regular text-sage absolute top-[calc(11248*var(--u))] left-[calc(980*var(--u))] -translate-x-1/2 text-center text-[length:calc(20*var(--u))] leading-[calc(26*var(--u))] tracking-[calc(0.4*var(--u))] whitespace-nowrap">
-                  ΓÇ£Jo tera hai tere kol khud aayega, har roz onnu paan di khwaish na kar.ΓÇ¥
+                  “Jo tera hai tere kol khud aayega, har roz onnu paan di khwaish na kar.”
                 </p>
                 <p className="font-helvetica text-sage absolute top-[calc(11248*var(--u))] left-[calc(1646*var(--u))] -translate-x-1/2 text-center text-[length:calc(20*var(--u))] leading-[calc(26*var(--u))] font-bold tracking-[calc(0.4*var(--u))] whitespace-nowrap">
                   Directed by AJC
@@ -517,7 +514,7 @@ export function RanjitsSvaasaPage() {
                 />
                 <div className="font-helvetica-regular text-sage absolute top-[calc(11778*var(--u))] left-[calc(1069*var(--u))] w-[calc(493*var(--u))] space-y-[calc(23*var(--u))] text-[length:calc(20*var(--u))] leading-[normal] tracking-[calc(0.4*var(--u))]">
                   <p>
-                    The old lock opensΓÇª and with it, a world two centuries deep.
+                    The old lock opens… and with it, a world two centuries deep.
                     <br />
                     <br />
                     Once fitted to the original doors of the Haveli,
@@ -525,13 +522,12 @@ export function RanjitsSvaasaPage() {
                   <p>
                     this Aligarh-crafted Royal lock carries the quiet memories of life within these
                     walls... moments that shaped generations of the Mehra family. The home, once
-                    fondly known as ΓÇÿRitz Walo Ki KothiΓÇÖ, still holds echoes of its storied
-                    past.
+                    fondly known as ‘Ritz Walo Ki Kothi’, still holds echoes of its storied past.
                   </p>
                   <p>
                     Within this very courtyard, marriages were celebrated, children were born, and
                     the women of the house saw milestone chapters unfold. Thus a home where a simple
-                    relic was preservedΓÇª holding echoes of a home where stories were lived long
+                    relic was preserved… holding echoes of a home where stories were lived long
                     before they were ever told.
                   </p>
                 </div>
@@ -555,16 +551,16 @@ export function RanjitsSvaasaPage() {
                 />
                 <div className="font-helvetica-regular text-sage absolute top-[calc(12736*var(--u))] left-[calc(396*var(--u))] w-[calc(501*var(--u))] space-y-[calc(23*var(--u))] text-[length:calc(20*var(--u))] leading-[normal] tracking-[calc(0.4*var(--u))]">
                   <p>
-                    ΓÇ£I bow not to them, but to my lineage. I salute my ancestry, whose strength
-                    allows me to hold this position... and to use it in service of my people.ΓÇ¥
+                    “I bow not to them, but to my lineage. I salute my ancestry, whose strength
+                    allows me to hold this position... and to use it in service of my people.”
                     <br />
                     <br />
                     For Rai Bahadur Lala Ratan Chand, these were not merely words, but a way of
                     life.
                   </p>
                   <p>
-                    A builder of AmritsarΓÇÖs civic foundations, a champion of welfare, and the
-                    force behind hospitals, schools, and public institutions that still echo his
+                    A builder of Amritsar’s civic foundations, a champion of welfare, and the force
+                    behind hospitals, schools, and public institutions that still echo his
                     generosity. His life was devoted to the people he served.
                   </p>
                   <p>A just man. A noble legacy. Our forefather.</p>
@@ -602,7 +598,7 @@ export function RanjitsSvaasaPage() {
                     the city we know today.
                   </p>
                   <p>
-                    At RanjitΓÇÖs SVAASA, their legacy lives, just as across the city of Amritsar...
+                    At Ranjit’s SVAASA, their legacy lives, just as across the city of Amritsar...
                     that was their home, their people.
                   </p>
                 </div>
@@ -632,7 +628,7 @@ export function RanjitsSvaasaPage() {
                   <OptimizedImage
                     key={slide}
                     src={`${IMG}/6-${slide + 1}.png`}
-                    alt="RanjitΓÇÖs Svaasa Instagram feed"
+                    alt="Ranjit’s Svaasa Instagram feed"
                     width={889}
                     height={1756}
                     sizes="(min-width: 1920px) 889px, 50vw"
@@ -677,7 +673,7 @@ export function RanjitsSvaasaPage() {
                 {/* The 12 grid tiles as one composite; multiply drops its white backdrop onto the cream page. */}
                 <OptimizedImage
                   src={`${IMG}/7.png`}
-                  alt="The RanjitΓÇÖs Svaasa Instagram grid"
+                  alt="The Ranjit’s Svaasa Instagram grid"
                   width={1920}
                   height={1080}
                   sizes="(min-width: 1920px) 1920px, 100vw"
@@ -757,10 +753,10 @@ export function RanjitsSvaasaPage() {
                 </button>
 
                 <p className="font-helvetica-regular text-sage absolute top-[calc(18330*var(--u))] left-[calc(530*var(--u))] w-[calc(860*var(--u))] text-center text-[length:calc(20*var(--u))] leading-[calc(28*var(--u))] tracking-[calc(0.4*var(--u))]">
-                  ΓÇ£To mirror the philosophy of svaasa, the social media roll-out was structured
-                  not by chronological date, but by narrative density.. gradually moving the
-                  audience from the macro-history of Amritsar into the intimate, generational
-                  lineage of the Haveli.ΓÇ¥
+                  “To mirror the philosophy of svaasa, the social media roll-out was structured not
+                  by chronological date, but by narrative density.. gradually moving the audience
+                  from the macro-history of Amritsar into the intimate, generational lineage of the
+                  Haveli.”
                 </p>
                 {/* AJC mark (Figma Group 109) */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -778,7 +774,7 @@ export function RanjitsSvaasaPage() {
                   href="https://www.cntraveller.in/story/ranjits-svaasa-amritsar-homestay/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Read the RanjitΓÇÖs Svaasa story in Cond├⌐ Nast Traveller"
+                  aria-label="Read the Ranjit’s Svaasa story in Condé Nast Traveller"
                   className="absolute top-[calc(18696*var(--u))] left-[calc(51*var(--u))] h-[calc(1090*var(--u))] w-[calc(905*var(--u))] overflow-hidden transition-opacity duration-300 hover:opacity-85"
                 >
                   <OptimizedImage
@@ -805,7 +801,7 @@ export function RanjitsSvaasaPage() {
                   href="https://www.architecturaldigest.in/story/inside-this-200-year-old-haveli-in-amritsar-that-iconic-actor-rekha-once-visited/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Read the RanjitΓÇÖs Svaasa story in Architectural Digest"
+                  aria-label="Read the Ranjit’s Svaasa story in Architectural Digest"
                   className="absolute top-[calc(18696*var(--u))] left-[calc(969*var(--u))] h-[calc(1090*var(--u))] w-[calc(906*var(--u))] overflow-hidden transition-opacity duration-300 hover:opacity-85"
                 >
                   <OptimizedImage
@@ -838,8 +834,8 @@ export function RanjitsSvaasaPage() {
                   href="https://www.cntraveller.in/story/ranjits-svaasa-amritsar-homestay/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Cond├⌐ Nast Traveller"
-                  className="absolute top-[calc(19932*var(--u))] left-[calc(110*var(--u))] h-[calc(69*var(--u))] w-[calc(193*var(--u))] transition-opacity hover:opacity-60"
+                  aria-label="Condé Nast Traveller"
+                  className="absolute top-[calc(19940.5*var(--u))] left-[calc(110*var(--u))] h-[calc(52*var(--u))] w-[calc(145*var(--u))] transition-opacity hover:opacity-60"
                 >
                   <OptimizedImage
                     src={`${IMG}/press-cnt.png`}
@@ -854,7 +850,7 @@ export function RanjitsSvaasaPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Forbes"
-                  className="absolute top-[calc(19924*var(--u))] left-[calc(384*var(--u))] h-[calc(88*var(--u))] w-[calc(260*var(--u))] overflow-hidden transition-opacity hover:opacity-60"
+                  className="absolute top-[calc(19935*var(--u))] left-[calc(336*var(--u))] h-[calc(66*var(--u))] w-[calc(195*var(--u))] overflow-hidden transition-opacity hover:opacity-60"
                 >
                   <OptimizedImage
                     src={`${IMG}/press-forbes.png`}
@@ -870,7 +866,7 @@ export function RanjitsSvaasaPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Architectural Digest"
-                  className="absolute top-[calc(19905*var(--u))] left-[calc(725*var(--u))] h-[calc(94*var(--u))] w-[calc(145*var(--u))] transition-opacity hover:opacity-60"
+                  className="absolute top-[calc(19917*var(--u))] left-[calc(612*var(--u))] h-[calc(70.5*var(--u))] w-[calc(109*var(--u))] transition-opacity hover:opacity-60"
                 >
                   <OptimizedImage
                     src={`${IMG}/press-ad.png`}
@@ -885,7 +881,7 @@ export function RanjitsSvaasaPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Robb Report India"
-                  className="absolute top-[calc(19932*var(--u))] left-[calc(951*var(--u))] h-[calc(95*var(--u))] w-[calc(460*var(--u))] overflow-hidden transition-opacity hover:opacity-60"
+                  className="absolute top-[calc(19944*var(--u))] left-[calc(802*var(--u))] h-[calc(71*var(--u))] w-[calc(345*var(--u))] overflow-hidden transition-opacity hover:opacity-60"
                 >
                   <OptimizedImage
                     src={`${IMG}/press-robb.png`}
@@ -923,7 +919,7 @@ export function RanjitsSvaasaPage() {
                   Photographs
                 </p>
                 <p className="font-helvetica-regular text-sage absolute top-[calc(20189*var(--u))] left-[calc(1013*var(--u))] text-[length:calc(20*var(--u))] leading-[normal] tracking-[calc(0.4*var(--u))] whitespace-nowrap uppercase">
-                  RanjitΓÇÖs Svaasa
+                  Ranjit’s Svaasa
                 </p>
                 <p className="font-helvetica text-sage absolute top-[calc(20153*var(--u))] left-[calc(1300*var(--u))] text-[length:calc(20*var(--u))] leading-[normal] font-bold tracking-[calc(0.4*var(--u))] whitespace-nowrap uppercase">
                   Concept &amp; Ideation
@@ -952,7 +948,7 @@ export function RanjitsSvaasaPage() {
                   Next Project
                 </Link>
                 <p className="font-helvetica-regular text-sage absolute top-[calc(20573*var(--u))] left-[calc(810*var(--u))] w-[calc(300*var(--u))] text-center text-[length:calc(20*var(--u))] leading-[normal] tracking-[calc(0.4*var(--u))] whitespace-nowrap uppercase">
-                  Lah├⌐ Life
+                  Lahé Life
                 </p>
               </div>
 
@@ -962,10 +958,10 @@ export function RanjitsSvaasaPage() {
                 className="top-[calc(3320*var(--u))] left-[calc(1069*var(--u))] w-[calc(677*var(--u))]"
                 lead={[
                   "The strategy was to build a digital archive where a person could travel through centuries of time before returning to live in the present, which is precisely how Svaasa feels when you stay there.",
-                  "Every creative choice was an intentional act of preservation. The reliance on sepia and black-and-white tones strips away modern noise, while the acoustic soundscape, sourcing the rare, nostalgic Punjabi folk tunes of Surinder Kaur and the classical depth of Bhai Bidi Chand.. restores the rhythm of the province. You may find yourself humming these tunes when youΓÇÖre at Svaasa.",
+                  "Every creative choice was an intentional act of preservation. The reliance on sepia and black-and-white tones strips away modern noise, while the acoustic soundscape, sourcing the rare, nostalgic Punjabi folk tunes of Surinder Kaur and the classical depth of Bhai Bidi Chand.. restores the rhythm of the province. You may find yourself humming these tunes when you’re at Svaasa.",
                 ]}
                 expandedTail={[
-                  "Defying the fleeting, fast-paced rules of the Instagram algorithm, the written stories are deliberately expansive. This is not content; it is a permanent archival for Svaasa ΓÇô a breath of life, a home, a history.",
+                  "Defying the fleeting, fast-paced rules of the Instagram algorithm, the written stories are deliberately expansive. This is not content; it is a permanent archival for Svaasa – a breath of life, a home, a history.",
                 ]}
                 expanded={strategyExpanded}
                 onToggle={() => setStrategyExpanded((prev) => !prev)}
@@ -974,7 +970,7 @@ export function RanjitsSvaasaPage() {
 
             {/* ============ TITLE + CREDITS + INTRO ============ */}
             <h1 className="font-cormorant text-taupe absolute top-[calc(1294*var(--u))] left-[calc(103*var(--u))] w-[calc(900*var(--u))] text-[length:calc(97*var(--u))] leading-[calc(76*var(--u))] tracking-[calc(-5.82*var(--u))]">
-              RanjitΓÇÖs Svaasa
+              Ranjit’s Svaasa
             </h1>
             <div className="font-helvetica-regular text-taupe absolute top-[calc(1438*var(--u))] left-[calc(109*var(--u))] w-[calc(523*var(--u))] text-[length:calc(28*var(--u))] leading-[0.9976] tracking-[calc(0.56*var(--u))] uppercase opacity-80">
               <p>Brand Film</p>
@@ -986,12 +982,12 @@ export function RanjitsSvaasaPage() {
               ref={introRef}
               className="top-[calc(1440*var(--u))] left-[calc(981*var(--u))] w-[calc(677*var(--u))]"
               lead={[
-                "RanjitΓÇÖs Svaasa is a 200-year-old palatial haveli, now a family-hosted boutique homestay in the heart of Amritsar city.",
-                "The Mehra family, who still opens these ancestral doors to the world, has roots embedded seven generations deep into this soil. When we approached the creative direction for their social media and brand film, we knew the narrative could not merely start from the present. It had to honor all those who lived before us ΓÇô the lineage of the family, the civic fabric of Amritsar as shaped by them, and the timeless sanctum of the Golden Temple as respected and taken care of by them.",
+                "Ranjit’s Svaasa is a 200-year-old palatial haveli, now a family-hosted boutique homestay in the heart of Amritsar city.",
+                "The Mehra family, who still opens these ancestral doors to the world, has roots embedded seven generations deep into this soil. When we approached the creative direction for their social media and brand film, we knew the narrative could not merely start from the present. It had to honor all those who lived before us – the lineage of the family, the civic fabric of Amritsar as shaped by them, and the timeless sanctum of the Golden Temple as respected and taken care of by them.",
               ]}
               expandedTail={[
-                "The brand then came alive as a weave of archival frames, as a familyΓÇÖs story, stitched into the walls of a haveli and carefully captured through our lens. Every frame holds a revived fragment.. a tale, an old wall, or the quiet gestures that make a house a home.",
-                "ΓÇ£For SVAASA, we lingered on the history living inside corridors, the sun-shadows dancing along carved balconies, and the chaotic moments of Punjab slipping gently between frames.ΓÇ¥ The result is more than documentation, it is an intimate portrait where heritage, family, and the passage of time converge into a visual reverie, inviting you to step inside and linger.",
+                "The brand then came alive as a weave of archival frames, as a family’s story, stitched into the walls of a haveli and carefully captured through our lens. Every frame holds a revived fragment.. a tale, an old wall, or the quiet gestures that make a house a home.",
+                "“For SVAASA, we lingered on the history living inside corridors, the sun-shadows dancing along carved balconies, and the chaotic moments of Punjab slipping gently between frames.” The result is more than documentation, it is an intimate portrait where heritage, family, and the passage of time converge into a visual reverie, inviting you to step inside and linger.",
               ]}
               expanded={introExpanded}
               onToggle={() => setIntroExpanded((prev) => !prev)}
@@ -1161,6 +1157,8 @@ function RanjitsSvaasaMobile() {
           key={track}
           src={assetPath(`/audio/ranjits-svaasa/${track}.mp3`)}
           autoPlay
+          // MediaGuard pauses the music when a film starts; clear the toggle too.
+          onPause={() => setTrack(null)}
           onEnded={() => setTrack(null)}
         />
       )}
@@ -1169,7 +1167,7 @@ function RanjitsSvaasaMobile() {
       <section className="relative" style={{ height: u(HERO_HEIGHT) }}>
         <OptimizedImage
           src={`${IMG}/1.png`}
-          alt="Sunlit red-brick facade of RanjitΓÇÖs Svaasa with white columns"
+          alt="Sunlit red-brick facade of Ranjit’s Svaasa with white columns"
           width={1920}
           height={1080}
           priority
@@ -1178,22 +1176,22 @@ function RanjitsSvaasaMobile() {
           className="absolute top-0 left-0 h-[calc(700*var(--u))] w-full object-cover object-[6%_50%]"
         />
         <p
-          className="font-helvetica absolute top-(--y) left-(--x) text-[length:calc(15*var(--u))] leading-none font-bold tracking-[0.02em] whitespace-nowrap text-white uppercase opacity-80"
+          className="font-helvetica absolute top-(--y) left-0 w-full text-center text-[length:calc(15*var(--u))] leading-none font-bold tracking-[0.02em] whitespace-nowrap text-white uppercase opacity-80"
           style={at(126, 94)}
         >
-          AJC in Punjab / α¿¬α⌐░α¿£α¿╛α¿¼
+          AJC in Punjab / ਪੰਜਾਬ
         </p>
         <p
-          className="font-helvetica absolute top-(--y) left-(--x) text-[length:calc(15*var(--u))] leading-none font-bold tracking-[0.02em] whitespace-nowrap text-white uppercase opacity-80"
+          className="font-helvetica absolute top-(--y) left-0 w-full text-center text-[length:calc(15*var(--u))] leading-none font-bold tracking-[0.02em] whitespace-nowrap text-white uppercase opacity-80"
           style={at(152, 617)}
         >
-          2025 / αÑ¿αÑªαÑ¿αÑ½
+          2025 / २०२५
         </p>
         <h1
           className="font-cormorant text-taupe absolute top-(--y) left-(--x) text-[length:calc(44*var(--u))] leading-none tracking-[-0.06em] whitespace-nowrap"
           style={at(49, 759)}
         >
-          RanjitΓÇÖs Svaasa
+          Ranjit’s Svaasa
         </h1>
         <div
           className="font-helvetica-regular text-taupe absolute top-(--y) left-(--x) text-[length:calc(11*var(--u))] leading-[calc(19*var(--u))] tracking-[0.02em] uppercase opacity-80"
@@ -1213,14 +1211,14 @@ function RanjitsSvaasaMobile() {
         lead={
           <>
             <p>
-              RanjitΓÇÖs Svaasa is a 200-year-old palatial haveli, now a family-hosted boutique
+              Ranjit’s Svaasa is a 200-year-old palatial haveli, now a family-hosted boutique
               homestay in the heart of Amritsar city.
             </p>
             <p>
               The Mehra family, who still opens these ancestral doors to the world, has roots
               embedded seven generations deep into this soil. When we approached the creative
               direction for their social media and brand film, we knew the narrative could not
-              merely start from the present. It had to honor all those who lived before us ΓÇô the
+              merely start from the present. It had to honor all those who lived before us – the
               lineage of the family, the civic fabric of Amritsar as shaped by them, and the
               timeless sanctum of the Golden Temple as respected and taken care of by them.
             </p>
@@ -1229,15 +1227,15 @@ function RanjitsSvaasaMobile() {
         more={
           <>
             <p>
-              The brand then came alive as a weave of archival frames, as a familyΓÇÖs story,
-              stitched into the walls of a haveli and carefully captured through our lens. Every
-              frame holds a revived fragment.. a tale, an old wall, or the quiet gestures that make
-              a house a home.
+              The brand then came alive as a weave of archival frames, as a family’s story, stitched
+              into the walls of a haveli and carefully captured through our lens. Every frame holds
+              a revived fragment.. a tale, an old wall, or the quiet gestures that make a house a
+              home.
             </p>
             <p>
-              ΓÇ£For SVAASA, we lingered on the history living inside corridors, the sun-shadows
+              “For SVAASA, we lingered on the history living inside corridors, the sun-shadows
               dancing along carved balconies, and the chaotic moments of Punjab slipping gently
-              between frames.ΓÇ¥ The result is more than documentation, it is an intimate portrait
+              between frames.” The result is more than documentation, it is an intimate portrait
               where heritage, family, and the passage of time converge into a visual reverie,
               inviting you to step inside and linger.
             </p>
@@ -1247,7 +1245,7 @@ function RanjitsSvaasaMobile() {
 
       <OptimizedImage
         src={`${IMG}/2.png`}
-        alt="Sunlit courtyard of RanjitΓÇÖs Svaasa"
+        alt="Sunlit courtyard of Ranjit’s Svaasa"
         width={1920}
         height={1080}
         sizes="100vw"
@@ -1270,20 +1268,20 @@ function RanjitsSvaasaMobile() {
               and black-and-white tones strips away modern noise, while the acoustic soundscape,
               sourcing the rare, nostalgic Punjabi folk tunes of Surinder Kaur and the classical
               depth of Bhai Bidi Chand.. restores the rhythm of the province. You may find yourself
-              humming these tunes when youΓÇÖre at Svaasa.
+              humming these tunes when you’re at Svaasa.
             </p>
           </>
         }
         more={
           <p>
             Defying the fleeting, fast-paced rules of the Instagram algorithm, the written stories
-            are deliberately expansive. This is not content; it is a permanent archival for Svaasa
-            ΓÇô a breath of life, a home, a history.
+            are deliberately expansive. This is not content; it is a permanent archival for Svaasa –
+            a breath of life, a home, a history.
           </p>
         }
       />
 
-      {/* ============ THE ARCHIVAL ΓÇö posts ============ */}
+      {/* ============ THE ARCHIVAL — posts ============ */}
       <section
         className="relative mt-[calc(49*var(--u))]"
         style={{ height: u(SOCIAL_TOP - MOBILE_POSTS_TOP) }}
@@ -1332,7 +1330,7 @@ function RanjitsSvaasaMobile() {
             generation.. witnessed, lived, and lovingly passed down.
           </p>
           <p>
-            In the once-quiet lanes of AmritsarΓÇÖs walled city settled a family of traders who
+            In the once-quiet lanes of Amritsar’s walled city settled a family of traders who
             journeyed along the Silk Route, carrying spices and tea from Afghanistan and beyond to
             the lush gardens of Assam and Bengal.
           </p>
@@ -1371,8 +1369,8 @@ function RanjitsSvaasaMobile() {
           </p>
           <p>
             Where life changed too soon, determined to honour his memory, Rama Ranjit Mehra
-            undertook the heartfelt endeavour of restoring her husbandΓÇÖs ancestral haveli, where
-            they had lived their early married life. She transformed the haveli into RanjitΓÇÖs
+            undertook the heartfelt endeavour of restoring her husband’s ancestral haveli, where
+            they had lived their early married life. She transformed the haveli into Ranjit’s
             Svaasa, a home that offered solace, succour, service.
           </p>
           <p>And today, it does exactly what she hoped for.</p>
@@ -1407,9 +1405,9 @@ function RanjitsSvaasaMobile() {
           <p>
             His marriage to Rama Kapoor in 1977 brought together two families of heritage and
             warmth. Their early years were spent in his ancestral haveli on Mall Road.. the very
-            space that would later become RanjitΓÇÖs SVAASA.
+            space that would later become Ranjit’s SVAASA.
           </p>
-          <p>ΓÇÿSvaasaΓÇÖ, from ΓÇÿsv-aasΓÇÖ, literally a breath of life.</p>
+          <p>‘Svaasa’, from ‘sv-aas’, literally a breath of life.</p>
         </MobilePost>
 
         <MobilePost
@@ -1430,22 +1428,18 @@ function RanjitsSvaasaMobile() {
           trackLabel="Play music for post 04"
         >
           <p>
-            In a city that breathes faith ΓÇó <span lang="pa">α¿àα⌐░α¿«α⌐ìα¿░α¿┐α¿ñα¿╕α¿░</span>
+            In a city that breathes faith • <span lang="pa">ਅੰਮ੍ਰਿਤਸਰ</span>
           </p>
           <p>
             Where still can be heard the echo of footsteps of emperors, pilgrims, poets, and
             seekers. The four gates open not just to the world, but reinstate the Sikh belief -
-            ΓÇÿsarbat da bhalaΓÇÖ.. goodwill for all.
+            ‘sarbat da bhala’.. goodwill for all.
           </p>
           <p>
-            <span lang="pa">
-              α¿╕α¿Üα¿╣α⌐ü α¿ôα¿░α⌐ê α¿╕α¿¡α⌐ü α¿òα⌐ï α¿ëα¿¬α¿░α¿┐ α¿╕α¿Üα⌐ü α¿åα¿Üα¿╛α¿░α⌐ü
-              αÑÑα⌐½αÑÑ
-            </span>
+            <span lang="pa">ਸਚਹੁ ਓਰੈ ਸਭੁ ਕੋ ਉਪਰਿ ਸਚੁ ਆਚਾਰੁ ॥੫॥</span>
             <br />
             Truth is high, but higher still is truthful living.
-            <br />
-            ΓÇó Guru Granth Sahib ΓÇó
+            <br />• Guru Granth Sahib •
           </p>
           <p>
             This rare 1875 photograph of Sri Harmandir Sahib captures a moment before the marble
@@ -1474,7 +1468,7 @@ function RanjitsSvaasaMobile() {
         >
           <p>
             Across the old walled city of Amritsar, twelve historic gates once guarded a world
-            shaped by traders, travellers, saints, & kingsΓÇª each entrance a threshold that defined
+            shaped by traders, travellers, saints, & kings… each entrance a threshold that defined
             how the city breathed, moved, and grew.
           </p>
           <p>
@@ -1482,7 +1476,7 @@ function RanjitsSvaasaMobile() {
             and now a thriving market street, the old routes now hum with shops and everyday life.
           </p>
           <p>
-            Here, on this greater map of memory and movement, RanjitΓÇÖs Svaasa was once a modest
+            Here, on this greater map of memory and movement, Ranjit’s Svaasa was once a modest
             chapter, before being reimagined, restored, and returned to the world as a haveli that
             carries forward the heritage of the city it belongs to.
           </p>
@@ -1514,7 +1508,7 @@ function RanjitsSvaasaMobile() {
             kinship. The Mehra family lived among them, shaped quietly by the everyday rhythms of
             this city.
           </p>
-          <p>The family till date is known as the ΓÇÿChai wale MehrasΓÇÖ.</p>
+          <p>The family till date is known as the ‘Chai wale Mehras’.</p>
         </MobilePost>
 
         <MobilePost
@@ -1545,12 +1539,12 @@ function RanjitsSvaasaMobile() {
             lime-plastered walls represent early Punjabi building traditions.
           </p>
           <p>
-            It is a home that has carried many erasΓÇª yet still breathes with the quiet symmetry it
+            It is a home that has carried many eras… yet still breathes with the quiet symmetry it
             was born with.
           </p>
         </MobilePost>
 
-        {/* Post 08 ΓÇö the film */}
+        {/* Post 08 — the film */}
         <p
           id="m-post-08"
           className="font-helvetica text-sage absolute top-(--y) left-(--x) text-[length:calc(7*var(--u))] leading-none font-bold tracking-[0.02em] whitespace-nowrap"
@@ -1605,9 +1599,9 @@ function RanjitsSvaasaMobile() {
           className="font-helvetica-regular text-sage absolute top-(--y) left-0 w-full text-center text-[length:calc(9*var(--u))] leading-[calc(11*var(--u))] tracking-[0.02em]"
           style={at(0, 6461 - MOBILE_POSTS_TOP)}
         >
-          ΓÇ£Jo tera hai tere kol khud aayega,
+          “Jo tera hai tere kol khud aayega,
           <br />
-          har roz onnu paan di khwaish na kar.ΓÇ¥
+          har roz onnu paan di khwaish na kar.”
         </p>
 
         <MobilePost
@@ -1626,7 +1620,7 @@ function RanjitsSvaasaMobile() {
           trackLabel="Play music for post 09"
         >
           <p>
-            The old lock opensΓÇª and with it, a world two centuries deep.
+            The old lock opens… and with it, a world two centuries deep.
             <br />
             <br />
             Once fitted to the original doors of the Haveli,
@@ -1634,13 +1628,13 @@ function RanjitsSvaasaMobile() {
           <p>
             this Aligarh-crafted Royal lock carries the quiet memories of life within these walls...
             moments that shaped generations of the Mehra family. The home, once fondly known as
-            ΓÇÿRitz Walo Ki KothiΓÇÖ, still holds echoes of its storied past.
+            ‘Ritz Walo Ki Kothi’, still holds echoes of its storied past.
           </p>
           <p>
             Within this very courtyard, marriages were celebrated, children were born, and the women
             of the house saw milestone chapters unfold. Thus a home where a simple relic was
-            preservedΓÇª holding echoes of a home where stories were lived long before they were
-            ever told.
+            preserved… holding echoes of a home where stories were lived long before they were ever
+            told.
           </p>
         </MobilePost>
 
@@ -1660,14 +1654,14 @@ function RanjitsSvaasaMobile() {
           trackLabel="Play music for post 10"
         >
           <p>
-            ΓÇ£I bow not to them, but to my lineage. I salute my ancestry, whose strength allows me
-            to hold this position... and to use it in service of my people.ΓÇ¥
+            “I bow not to them, but to my lineage. I salute my ancestry, whose strength allows me to
+            hold this position... and to use it in service of my people.”
             <br />
             <br />
             For Rai Bahadur Lala Ratan Chand, these were not merely words, but a way of life.
           </p>
           <p>
-            A builder of AmritsarΓÇÖs civic foundations, a champion of welfare, and the force behind
+            A builder of Amritsar’s civic foundations, a champion of welfare, and the force behind
             hospitals, schools, and public institutions that still echo his generosity. His life was
             devoted to the people he served.
           </p>
@@ -1703,8 +1697,8 @@ function RanjitsSvaasaMobile() {
             know today.
           </p>
           <p>
-            At RanjitΓÇÖs SVAASA, their legacy lives, just as across the city of Amritsar... that
-            was their home, their people.
+            At Ranjit’s SVAASA, their legacy lives, just as across the city of Amritsar... that was
+            their home, their people.
           </p>
         </MobilePost>
       </section>
@@ -1741,7 +1735,7 @@ function RanjitsSvaasaMobile() {
           <OptimizedImage
             key={slide}
             src={`${IMG}/6-${slide + 1}.png`}
-            alt="RanjitΓÇÖs Svaasa Instagram feed"
+            alt="Ranjit’s Svaasa Instagram feed"
             width={889}
             height={1756}
             sizes="254px"
@@ -1791,7 +1785,7 @@ function RanjitsSvaasaMobile() {
           >
             <OptimizedImage
               src={`${IMG}/7.png`}
-              alt={i === 0 ? "The RanjitΓÇÖs Svaasa Instagram grid" : ""}
+              alt={i === 0 ? "The Ranjit’s Svaasa Instagram grid" : ""}
               width={1920}
               height={1080}
               sizes="650px"
@@ -1890,9 +1884,9 @@ function RanjitsSvaasaMobile() {
           className="font-helvetica-regular text-sage absolute top-(--y) left-(--x) w-(--w) text-center text-[length:calc(11*var(--u))] leading-[calc(13*var(--u))] tracking-[0.02em]"
           style={at(55, 9763 - SOCIAL_TOP, 280)}
         >
-          ΓÇ£To mirror the philosophy of svaasa, the social media roll-out was structured not by
+          “To mirror the philosophy of svaasa, the social media roll-out was structured not by
           chronological date, but by narrative density.. gradually moving the audience from the
-          macro-history of Amritsar into the intimate, generational lineage of the Haveli.ΓÇ¥
+          macro-history of Amritsar into the intimate, generational lineage of the Haveli.”
         </p>
         {/* AJC mark (Figma Group 109) */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -1913,7 +1907,7 @@ function RanjitsSvaasaMobile() {
           href="https://www.cntraveller.in/story/ranjits-svaasa-amritsar-homestay/"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Read the RanjitΓÇÖs Svaasa story in Cond├⌐ Nast Traveller"
+          aria-label="Read the Ranjit’s Svaasa story in Condé Nast Traveller"
           className="absolute top-(--y) left-(--x) h-[calc(409*var(--u))] w-[calc(323*var(--u))] overflow-hidden transition-opacity duration-300 hover:opacity-85"
           style={at(33, 9981 - SOCIAL_TOP)}
         >
@@ -1941,7 +1935,7 @@ function RanjitsSvaasaMobile() {
           href="https://www.architecturaldigest.in/story/inside-this-200-year-old-haveli-in-amritsar-that-iconic-actor-rekha-once-visited/"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Read the RanjitΓÇÖs Svaasa story in Architectural Digest"
+          aria-label="Read the Ranjit’s Svaasa story in Architectural Digest"
           className="absolute top-(--y) left-(--x) h-[calc(421*var(--u))] w-[calc(326*var(--u))] overflow-hidden transition-opacity duration-300 hover:opacity-85"
           style={at(29, 10415 - SOCIAL_TOP)}
         >
@@ -1975,7 +1969,7 @@ function RanjitsSvaasaMobile() {
           href="https://www.cntraveller.in/story/ranjits-svaasa-amritsar-homestay/"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Cond├⌐ Nast Traveller"
+          aria-label="Condé Nast Traveller"
           className="absolute top-(--y) left-(--x) h-[calc(17.6*var(--u))] w-[calc(49.2*var(--u))] transition-opacity hover:opacity-60"
           style={at(27, 10889 - SOCIAL_TOP)}
         >
@@ -2068,7 +2062,7 @@ function RanjitsSvaasaMobile() {
             <p className="font-helvetica w-[calc(139*var(--u))] shrink-0 pr-[calc(44*var(--u))] font-bold">
               Photographs
             </p>
-            <p>RanjitΓÇÖs Svaasa</p>
+            <p>Ranjit’s Svaasa</p>
           </div>
           <div className="flex" style={{ marginTop: u(25) }}>
             <p className="font-helvetica w-[calc(139*var(--u))] shrink-0 pr-[calc(44*var(--u))] font-bold">
@@ -2102,7 +2096,7 @@ function RanjitsSvaasaMobile() {
           className="font-helvetica-regular text-sage absolute top-(--y) left-0 w-full text-center text-[length:calc(11*var(--u))] leading-none tracking-[0.02em] uppercase"
           style={at(0, 11321 - SOCIAL_TOP)}
         >
-          Lah├⌐ Life
+          Lahé Life
         </p>
       </section>
     </div>

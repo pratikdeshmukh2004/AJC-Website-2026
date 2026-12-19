@@ -9,7 +9,8 @@ import { useEffect } from "react";
  * Muted clips (the looping background films) are left alone.
  *
  * Done once, here, with listeners on the document, so each page's own player
- * does not need to know about the others. `play` does not bubble, hence capture.
+ * does not need to know about the others. `play` and `volumechange` do not
+ * bubble, hence capture.
  */
 export function MediaGuard() {
   useEffect(() => {
@@ -22,18 +23,23 @@ export function MediaGuard() {
       }
     });
 
-    const onPlay = (e: Event) => {
+    // Runs on `play` and on `volumechange`, so a film that started muted and is
+    // unmuted later (the Home film, or the native volume control) is covered too.
+    const onAudible = (e: Event) => {
       const playing = e.target;
-      if (!(playing instanceof HTMLMediaElement) || !isAudible(playing)) return;
+      if (!(playing instanceof HTMLMediaElement)) return;
+      if (playing.paused || !isAudible(playing)) return;
       document.querySelectorAll<HTMLMediaElement>("video, audio").forEach((other) => {
         if (other !== playing && !other.paused && isAudible(other)) other.pause();
       });
       if (playing instanceof HTMLVideoElement) observer.observe(playing);
     };
 
-    document.addEventListener("play", onPlay, true);
+    document.addEventListener("play", onAudible, true);
+    document.addEventListener("volumechange", onAudible, true);
     return () => {
-      document.removeEventListener("play", onPlay, true);
+      document.removeEventListener("play", onAudible, true);
+      document.removeEventListener("volumechange", onAudible, true);
       observer.disconnect();
     };
   }, []);

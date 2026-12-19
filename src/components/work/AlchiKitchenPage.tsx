@@ -921,7 +921,8 @@ export function AlchiKitchenPage() {
             contain
             className="mx-auto max-w-xs px-6 xl:max-w-none xl:px-0"
           />
-          <Copy x={981} y={b(4993)} w={584}>
+          {/* Final review: lifted so the last line ends on the image base (y 5126). */}
+          <Copy x={981} y={b(4958)} w={584}>
             The Alchi wordmark is crafted in a custom ink-pen script, directly inspired by the lines
             and curves found in the calligraphy of ancient regional literature and Buddhist
             manuscripts. In contrast, Kitchen is typeset in a structured, locally adapted script.

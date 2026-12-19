@@ -8,10 +8,7 @@ import {
   type FormEvent,
 } from "react";
 import { siteConfig } from "@/config/site";
-import { ENQUIRY_ENDPOINT, at, submitEnquiry, u } from "@/lib/utils";
-
-// The "Current phase" choices, in Figma order (shown in a drop-down since the final review).
-const PHASES = ["Under Construction", "New Launch", "Hotel Re-brand", "Other (if any)"] as const;
+import { ENQUIRY_ENDPOINT, at, cn, submitEnquiry, u } from "@/lib/utils";
 
 /**
  * "Write to Us" enquiry form for hotels.
@@ -150,6 +147,7 @@ export function EnquiryForm({ mobile = false }: { mobile?: boolean }) {
           style={field(124, 148)}
         />
         <PhaseSelect
+          key={status === "sent" ? "sent" : "form"}
           value={phase}
           onChange={setPhase}
           className={fieldClass}
@@ -247,9 +245,10 @@ export function EnquiryForm({ mobile = false }: { mobile?: boolean }) {
       />
 
       <PhaseSelect
+        key={status === "sent" ? "sent" : "form"}
         value={phase}
         onChange={setPhase}
-        className="font-helvetica-ui box-border block w-full cursor-pointer border-0 border-b-2 border-solid border-[#c2b7a2] bg-transparent py-2 text-center text-[0.875rem] leading-[1.5] tracking-[0.04em] text-[#8b7f73] uppercase outline-none [text-align-last:center] focus:border-[#8b7f73] xl:absolute xl:top-(--y) xl:left-(--x) xl:m-0 xl:h-[calc(41*var(--u))] xl:w-(--w) xl:border-b-[length:calc(4*var(--u))] xl:pt-0 xl:pb-[calc(10*var(--u))] xl:text-[length:calc(22*var(--u))] xl:leading-[calc(27*var(--u))]"
+        className="font-helvetica-ui box-border block w-full cursor-pointer border-0 border-b-2 border-solid border-[#c2b7a2] bg-transparent py-2 text-center text-[0.875rem] leading-[1.5] tracking-[0.04em] text-[#8b7f73] uppercase outline-none focus:border-[#8b7f73] xl:absolute xl:top-(--y) xl:left-(--x) xl:m-0 xl:h-[calc(41*var(--u))] xl:w-(--w) xl:border-b-[length:calc(4*var(--u))] xl:pt-0 xl:pb-[calc(10*var(--u))] xl:text-[length:calc(22*var(--u))] xl:leading-[calc(27*var(--u))]"
         style={at(146, 8027, 647)}
       />
 
@@ -313,7 +312,14 @@ export function EnquiryForm({ mobile = false }: { mobile?: boolean }) {
   );
 }
 
-/** "Current phase" drop-down. Grey while nothing is chosen, like the other placeholders. */
+/** The drop-down entry that swaps the select for a text box. */
+const OTHER_PHASE = "Other (if any)";
+
+/**
+ * "Current phase" drop-down. Grey while nothing is chosen, like the other
+ * placeholders. Choosing "Other" turns it into a text box (final review); leaving
+ * that box empty brings the drop-down back.
+ */
 function PhaseSelect({
   value,
   onChange,
@@ -325,25 +331,58 @@ function PhaseSelect({
   className: string;
   style: CSSProperties;
 }) {
+  const [typing, setTyping] = useState(false);
+
+  if (typing) {
+    return (
+      <input
+        name="phase"
+        type="text"
+        autoFocus
+        aria-label="Current phase"
+        placeholder="Please tell us your current phase"
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        onBlur={() => {
+          if (!value.trim()) {
+            onChange("");
+            setTyping(false);
+          }
+        }}
+        className={cn(className, "cursor-text placeholder:text-[#9b9484]/80")}
+        style={style}
+      />
+    );
+  }
   return (
     <select
       name="phase"
       aria-label="Current phase"
       value={value}
-      onChange={(e) => onChange(e.target.value)}
-      className={className}
-      style={{
-        ...style,
-        textAlignLast: "center",
-        ...(value ? null : { color: "rgb(155 148 132 / 0.8)" }),
+      onChange={(e) => {
+        if (e.target.value === OTHER_PHASE) {
+          onChange("");
+          setTyping(true);
+        } else {
+          onChange(e.target.value);
+        }
       }}
+      className={cn(className, "[text-align-last:center]", !value && "text-[#9b9484]/80")}
+      style={style}
     >
       <option value="">Current phase</option>
-      {PHASES.map((phase) => (
-        <option key={phase} value={phase} className="text-[#8b7f73]">
-          {phase}
-        </option>
-      ))}
+      <option value="Under Construction" className="text-[#8b7f73]">
+        Under Construction
+      </option>
+      <option value="New Launch" className="text-[#8b7f73]">
+        New Launch
+      </option>
+      <option value="Hotel Re-brand" className="text-[#8b7f73]">
+        Hotel Re-brand
+      </option>
+      <option value={OTHER_PHASE} className="text-[#8b7f73]">
+        Other (if any)
+      </option>
     </select>
   );
 }

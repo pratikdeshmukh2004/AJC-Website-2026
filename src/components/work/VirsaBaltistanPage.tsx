@@ -211,6 +211,7 @@ function Pic({
   ar,
   priority,
   className,
+  phoneSizes = "100vw",
 }: {
   file: string;
   alt: string;
@@ -221,6 +222,8 @@ function Pic({
   ar?: string;
   priority?: boolean;
   className?: string;
+  /** `sizes` below xl. Raise it when a phone crop draws the photo wider than the screen. */
+  phoneSizes?: string;
 }) {
   return (
     <div
@@ -236,7 +239,7 @@ function Pic({
         width={w}
         height={h}
         priority={priority}
-        sizes={`(min-width: 1920px) ${w}px, (min-width: 1280px) ${+((w / 1920) * 100).toFixed(2)}vw, 100vw`}
+        sizes={`(min-width: 1920px) ${w}px, (min-width: 1280px) ${+((w / 1920) * 100).toFixed(2)}vw, ${phoneSizes}`}
       />
     </div>
   );
@@ -304,8 +307,12 @@ export function VirsaBaltistanPage() {
             h={1104}
             ar="390 / 700"
             priority
-            // Mobile frame: the photo is a 1307x699 plate at x-97 (node 175-DSC06192).
-            className="max-md:[&_img]:left-[-97px]! max-md:[&_img]:w-[1307px]! max-md:[&_img]:max-w-none!"
+            // Final review: the rider must be in view on phones, so the cover crop is
+            // centred on him (he sits at about 52% of the photo's width). The crop
+            // draws the photo about 3x the screen width, hence the larger `sizes`,
+            // which stops the cover pixelating.
+            className="max-md:[&_img]:object-[52%_50%]"
+            phoneSizes="320vw"
           />
           <p
             className="font-helvetica absolute inset-x-0 top-[90px] text-center text-[15px] font-bold tracking-[0.02em] text-white uppercase opacity-80 xl:inset-x-auto xl:top-(--y) xl:left-(--x) xl:w-(--w) xl:text-right xl:text-[length:calc(28*var(--u))] xl:tracking-[calc(0.56*var(--u))]"
@@ -546,8 +553,7 @@ export function VirsaBaltistanPage() {
             box={{ x: 261, y: r(10753), w: 1414, h: 884 }}
             arrows={{ y: r(11094), left: 90, right: 1773 }}
             fit="contain"
-            // Opens on website-5, the page the client wants seen first.
-            start={4}
+            // Final review: the pages run in the Drive order, from website-1.
           />
         </div>
 

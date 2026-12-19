@@ -67,12 +67,25 @@ export function WorkCarousel({
           const isActive = i === active;
           const { href, label, children: content } = tile.props;
           const size = isActive ? big : side;
-          const className =
-            "ease-editorial relative block shrink-0 overflow-hidden transition-[width,height] duration-700 @container [&>img]:h-full [&>img]:w-full [&>img]:object-cover";
           const style = { width: u(size.w), height: u(size.h) };
           // A tile that is not in the middle only moves there; it never navigates.
-          return href && isActive ? (
-            <Link key={i} href={href} aria-label={label} className={className} style={style}>
+          // A linked tile stays a link in both states (the click is cancelled
+          // while it is on the side), so the element is not swapped and its size
+          // change animates and keeps keyboard focus.
+          return href ? (
+            <Link
+              key={i}
+              href={href}
+              aria-label={isActive ? label : `Show ${label}`}
+              aria-current={isActive ? "true" : undefined}
+              onClick={(e) => {
+                if (isActive) return;
+                e.preventDefault();
+                setActive(i);
+              }}
+              className="ease-editorial @container relative block shrink-0 overflow-hidden transition-[width,height] duration-700 [&>img]:h-full [&>img]:w-full [&>img]:object-cover"
+              style={style}
+            >
               {content}
             </Link>
           ) : (
@@ -82,7 +95,10 @@ export function WorkCarousel({
               aria-label={isActive ? label : `Show ${label}`}
               aria-current={isActive ? "true" : undefined}
               onClick={() => setActive(i)}
-              className={cn(className, isActive ? "cursor-default" : "cursor-pointer")}
+              className={cn(
+                "ease-editorial @container relative block shrink-0 overflow-hidden transition-[width,height] duration-700 [&>img]:h-full [&>img]:w-full [&>img]:object-cover",
+                isActive ? "cursor-default" : "cursor-pointer",
+              )}
               style={style}
             >
               {content}
