@@ -955,7 +955,7 @@ export function RanjitsSvaasaPage() {
               {/* ============ STRATEGY (sits above the posts, pushes them down) ============ */}
               <ReadMoreCopy
                 ref={strategyRef}
-                className="top-[calc(3320*var(--u))] left-[calc(1069*var(--u))] w-[calc(677*var(--u))]"
+                className="top-[calc(3405*var(--u))] left-[calc(1069*var(--u))] w-[calc(677*var(--u))]"
                 lead={[
                   "The strategy was to build a digital archive where a person could travel through centuries of time before returning to live in the present, which is precisely how Svaasa feels when you stay there.",
                   "Every creative choice was an intentional act of preservation. The reliance on sepia and black-and-white tones strips away modern noise, while the acoustic soundscape, sourcing the rare, nostalgic Punjabi folk tunes of Surinder Kaur and the classical depth of Bhai Bidi Chand.. restores the rhythm of the province. You may find yourself humming these tunes when you’re at Svaasa.",

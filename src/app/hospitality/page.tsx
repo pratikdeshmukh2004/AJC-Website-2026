@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import type { CSSProperties, ReactNode } from "react";
+import Link from "next/link";
 import OptimizedImage from "@/components/ui/OptimizedImage";
 import { AjcLogo, ApekshaJainWordmark, ScriptCycle } from "@/components/brand";
 import { EnquiryForm } from "@/components/hospitality/EnquiryForm";
 import { ProcessStage } from "@/components/hospitality/ProcessStage";
-import { ComingSoonTile } from "@/components/hospitality/ComingSoonTile";
 import { WhatWeDo } from "@/components/hospitality/WhatWeDo";
 import { WorkCarousel, WorkTile } from "@/components/hospitality/WorkCarousel";
 import { assetPath, at, cn, u } from "@/lib/utils";
@@ -448,9 +448,6 @@ function HospitalityDesktop() {
                   <span className="block">Life</span>
                 </span>
               </WorkTile>
-              <WorkTile label="Zhiwaling Hotels, coming soon">
-                <ComingSoonTile />
-              </WorkTile>
             </WorkCarousel>
           </div>
           <p
@@ -808,39 +805,52 @@ function HospitalityMobile() {
         These are all living archives of our life, in our brands.
       </p>
       {/* The outer tiles overhang the frame, as in the design. */}
-      <div style={{ marginTop: u(47) }}>
-        <WorkCarousel mobile initial={1}>
-          <WorkTile href="/work/haveli-dharampura" label="Haveli Dharampura">
-            <OptimizedImage
-              src={`${IMG}/3.png`}
-              alt="Multi-storey courtyard with carved wooden arches and stained-glass doors"
-              width={494}
-              height={741}
-              sizes="30vw"
-            />
-          </WorkTile>
-          <WorkTile href="/work/virsa-baltistan" label="Virsa Baltistan">
-            <OptimizedImage
-              src={`${IMG}/4.png`}
-              alt="A stone-paved veranda between two open wooden doors, with mountains beyond"
-              width={843}
-              height={1061}
-              sizes="50vw"
-            />
-          </WorkTile>
-          <WorkTile href="/work/lahe-life" label="Lahé Life">
-            <OptimizedImage
-              src={`${IMG}/5.png`}
-              alt="A cargo ship on grey water, seen through a dark window frame"
-              width={493}
-              height={741}
-              sizes="30vw"
-            />
-          </WorkTile>
-          <WorkTile label="Zhiwaling Hotels, coming soon">
-            <ComingSoonTile />
-          </WorkTile>
-        </WorkCarousel>
+      <div className="relative w-full overflow-hidden" style={{ marginTop: u(47), height: u(226) }}>
+        <Link
+          href="/work/haveli-dharampura"
+          aria-label="Haveli Dharampura"
+          className="absolute block overflow-hidden"
+          style={{ left: u(-19), top: u(28), width: u(117), height: u(175) }}
+        >
+          <OptimizedImage
+            src={`${IMG}/3.png`}
+            alt="Multi-storey courtyard with carved wooden arches and stained-glass doors"
+            width={494}
+            height={741}
+            sizes="30vw"
+            className="h-full w-full object-cover"
+          />
+        </Link>
+        <Link
+          href="/work/virsa-baltistan"
+          aria-label="Virsa Baltistan"
+          className="absolute block overflow-hidden"
+          style={{ left: u(105), top: 0, width: u(180), height: u(226) }}
+        >
+          <OptimizedImage
+            src={`${IMG}/4.png`}
+            alt="A stone-paved veranda between two open wooden doors, with mountains beyond"
+            width={843}
+            height={1061}
+            sizes="50vw"
+            className="h-full w-full object-cover"
+          />
+        </Link>
+        <Link
+          href="/work/lahe-life"
+          aria-label="Lahé Life"
+          className="absolute block overflow-hidden"
+          style={{ left: u(291), top: u(28), width: u(117), height: u(175) }}
+        >
+          <OptimizedImage
+            src={`${IMG}/5.png`}
+            alt="A cargo ship on grey water, seen through a dark window frame"
+            width={493}
+            height={741}
+            sizes="30vw"
+            className="h-full w-full object-cover"
+          />
+        </Link>
       </div>
       <p
         className="font-helvetica-ui text-sage mx-auto text-center tracking-[0.02em] opacity-[0.79]"
