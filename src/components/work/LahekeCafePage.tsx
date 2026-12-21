@@ -95,8 +95,7 @@ export function LahekeCafePage() {
             Laheké Cafe
           </h1>
           <div className="font-helvetica-regular text-taupe absolute top-[calc(1434*var(--u))] left-[calc(109*var(--u))] w-[calc(523*var(--u))] text-[length:calc(28*var(--u))] leading-[calc(42*var(--u))] tracking-[calc(0.56*var(--u))] uppercase opacity-80">
-            <p>Brand Identity</p>
-            <p>Narrative</p>
+            <p>Brand Identity Narrative</p>
             <p>Communication Design</p>
             <p>Packaging design</p>
           </div>
@@ -203,7 +202,7 @@ export function LahekeCafePage() {
           />
 
           {/* ============ PACKAGING ============ */}
-          <p className="font-helvetica-regular text-taupe absolute top-[calc(7005*var(--u))] left-[calc(698*var(--u))] w-[calc(523*var(--u))] text-center text-[length:calc(28*var(--u))] leading-[calc(42*var(--u))] tracking-[calc(0.56*var(--u))] uppercase opacity-80">
+          <p className="font-helvetica-regular text-taupe absolute top-[calc(7043*var(--u))] left-[calc(698*var(--u))] w-[calc(523*var(--u))] text-center text-[length:calc(28*var(--u))] leading-[calc(42*var(--u))] tracking-[calc(0.56*var(--u))] uppercase opacity-80">
             packaging design
           </p>
           <Pic
@@ -243,7 +242,7 @@ export function LahekeCafePage() {
           />
 
           {/* ============ UNIFORM ============ */}
-          <p className="font-helvetica-regular text-taupe absolute top-[calc(10188*var(--u))] left-[calc(698*var(--u))] w-[calc(523*var(--u))] text-center text-[length:calc(28*var(--u))] leading-[calc(42*var(--u))] tracking-[calc(0.56*var(--u))] uppercase opacity-80">
+          <p className="font-helvetica-regular text-taupe absolute top-[calc(10204*var(--u))] left-[calc(698*var(--u))] w-[calc(523*var(--u))] text-center text-[length:calc(28*var(--u))] leading-[calc(42*var(--u))] tracking-[calc(0.56*var(--u))] uppercase opacity-80">
             UNIFORM design
           </p>
           <Pic
@@ -269,7 +268,7 @@ export function LahekeCafePage() {
             alt=""
             width={1920}
             height={1377}
-            className="top-[calc(11284*var(--u))] left-0 h-[calc(961*var(--u))] w-[calc(1920*var(--u))]"
+            className="top-[calc(11165*var(--u))] left-0 h-[calc(1080*var(--u))] w-[calc(1920*var(--u))]"
           />
           <p className="font-cormorant absolute top-[calc(11800*var(--u))] left-[calc(546*var(--u))] w-[calc(827*var(--u))] text-center text-[length:calc(80*var(--u))] leading-[calc(76*var(--u))] tracking-[calc(-4.8*var(--u))] text-white">
             Gentle . Slow . Rooted
@@ -372,8 +371,7 @@ function LahekeMobile({ expanded, onToggle }: { expanded: boolean; onToggle: () 
           Laheké Cafe
         </h1>
         <div className="font-helvetica-regular text-taupe absolute top-[calc(875*var(--u))] left-[calc(55*var(--u))] w-[calc(160*var(--u))] text-[length:calc(12*var(--u))] leading-[calc(14*var(--u))] tracking-[0.02em] uppercase opacity-80">
-          <p>Brand Identity</p>
-          <p>Narrative</p>
+          <p>Brand Identity Narrative</p>
           <p>Communication Design</p>
           <p>Packaging design</p>
         </div>

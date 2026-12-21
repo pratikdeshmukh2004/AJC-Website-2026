@@ -66,6 +66,11 @@ const STAGES: Stage[] = [
         style={{ fontSize: fig(20, "0.95rem"), lineHeight: 1.275, letterSpacing: "0.01em" }}
       >
         <p>
+          When I was younger, my grandmother passed away and left me a steel-box that held her
+          life’s pieces. I didn’t get it till she was gone, so there was no meaning in asking her
+          what to do with this.
+        </p>
+        <p>
           So I did what I could. I kept all my travel tickets, my antiques, the coins I found inside
           that box, intact. It became my box of memories, <br className="md:hidden" />
           of my life’s pieces.
@@ -81,7 +86,15 @@ const STAGES: Stage[] = [
         className="font-helvetica-regular text-[#8b7f73] [&_p+p]:mt-[1.275em]"
         style={{ fontSize: fig(20, "0.95rem"), lineHeight: 1.275, letterSpacing: "0.01em" }}
       >
-        <p>That box is our entry into your world.</p>
+        <p>
+          I believe every person on this planet has their steel-box within them. When they create
+          their life’s work, that steel box opens and overflows.
+        </p>
+        <p>
+          If they’re able to hand it over to someone who can unpack it and hold the pieces, then
+          they create spaces for partnership &amp; progression.
+        </p>
+        <p>That box, is our entry into your world.</p>
       </div>
     ),
   },
@@ -94,6 +107,12 @@ const STAGES: Stage[] = [
         style={{ fontSize: fig(20, "0.95rem"), lineHeight: 1.275, letterSpacing: "0.01em" }}
       >
         <p>
+          AJC is all of us—
+          <br />
+          our team, their souls,
+          <br />
+          their deeply intentional eyes.
+          <br />
           Our driving force is to create what <br className="md:hidden" />
           doesn’t yet exist, and to tell stories <br className="md:hidden" />
           that outlive all of us.

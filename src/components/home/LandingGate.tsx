@@ -32,10 +32,8 @@ export function LandingGate({
     return () => clearTimeout(t);
   }, [leaving, onExited]);
 
-  // Review feedback: the filled white bars were heavy, so the choices are now
-  // quiet text links that only underline on hover.
   const buttonClass =
-    "cursor-pointer py-1 text-[11px] tracking-[0.18em] text-white/80 uppercase underline-offset-[0.5em] transition-colors duration-300 hover:text-white hover:underline focus-visible:text-white focus-visible:underline focus-visible:outline-none md:text-xs";
+    "h-9 w-full cursor-pointer bg-cream text-xs tracking-[0.02em] text-taupe uppercase transition-colors duration-300 hover:bg-taupe hover:text-white focus-visible:outline-white md:h-auto md:bg-white md:px-6 md:py-5 md:text-lg md:tracking-[0.04em]";
 
   return (
     <div
@@ -69,7 +67,7 @@ export function LandingGate({
           <AjcLogo className="h-[20px] md:h-[22px]" />
         </div>
 
-        <div className="font-helvetica flex flex-col items-center gap-3 md:gap-4">
+        <div className="font-helvetica flex w-full max-w-[206px] flex-col gap-4 md:max-w-[38rem] md:gap-7">
           <button
             type="button"
             onClick={() => onEnter(true)}

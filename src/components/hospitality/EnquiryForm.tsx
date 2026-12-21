@@ -2,6 +2,7 @@
 
 import {
   useEffect,
+  useId,
   useState,
   useSyncExternalStore,
   type CSSProperties,
@@ -9,6 +10,10 @@ import {
 } from "react";
 import { siteConfig } from "@/config/site";
 import { ENQUIRY_ENDPOINT, at, cn, submitEnquiry, u } from "@/lib/utils";
+
+// The phone form's "Current phase" choices, in the 390 frame's order (top to
+// bottom). The first is selected by default, as in the design.
+const PHONE_PHASES = ["Under Construction", "Hotel Re-brand", "New Launch", "Other (if any)"];
 
 /**
  * "Write to Us" enquiry form for hotels.
@@ -34,7 +39,9 @@ const noopSubscribe = () => () => {};
  * fields sit at design-px offsets from the form's top edge.
  */
 export function EnquiryForm({ mobile = false }: { mobile?: boolean }) {
-  const [phase, setPhase] = useState<string>("");
+  // Phones keep the design's radio dots; larger screens use the drop-down.
+  const [phase, setPhase] = useState<string>(mobile ? PHONE_PHASES[0] : "");
+  const phaseLabelId = useId();
   const email = siteConfig.contactEmail;
   const [status, setStatus] = useState<Status>("idle");
   // False in the server HTML, true once React has hydrated. Until then Submit is
@@ -90,7 +97,7 @@ export function EnquiryForm({ mobile = false }: { mobile?: boolean }) {
       await submitEnquiry(values);
       setStatus("sent");
       form.reset();
-      setPhase("");
+      setPhase(mobile ? PHONE_PHASES[0] : "");
     } catch {
       setStatus("error");
     }
@@ -115,7 +122,7 @@ export function EnquiryForm({ mobile = false }: { mobile?: boolean }) {
         onInput={() => status !== "idle" && status !== "sending" && setStatus("idle")}
         aria-label="Write to us"
         className="relative"
-        style={{ height: u(481) }}
+        style={{ height: u(600) }}
       >
         <input
           name="name"
@@ -146,20 +153,68 @@ export function EnquiryForm({ mobile = false }: { mobile?: boolean }) {
           className={fieldClass}
           style={field(124, 148)}
         />
-        <PhaseSelect
-          key={status === "sent" ? "sent" : "form"}
-          value={phase}
-          onChange={setPhase}
-          className={fieldClass}
-          style={field(183, 207)}
-        />
+        <div role="radiogroup" aria-labelledby={phaseLabelId}>
+          <p
+            id={phaseLabelId}
+            className="font-helvetica-ui absolute inset-x-0 text-center tracking-[0.04em] text-[#9b9484]/80 uppercase"
+            style={{ top: u(183), fontSize: u(12), lineHeight: u(14) }}
+          >
+            Current phase
+          </p>
+          {PHONE_PHASES.map((value, i) => {
+            const checked = phase === value;
+            return (
+              <label
+                key={value}
+                className="absolute flex cursor-pointer items-center whitespace-nowrap"
+                style={{ left: u(104), top: u(221 + i * 29), height: u(16), gap: u(9) }}
+              >
+                <input
+                  type="radio"
+                  name="phase"
+                  value={value}
+                  checked={checked}
+                  onChange={() => setPhase(value)}
+                  className="peer sr-only"
+                />
+                <span
+                  aria-hidden
+                  className="shrink-0 rounded-full text-[#8f8275] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#8f8275]"
+                  style={{ width: u(16), height: u(16) }}
+                >
+                  <svg viewBox="0 0 23 23" className="block h-full w-full" focusable="false">
+                    {checked ? (
+                      <circle cx="11.5" cy="11.5" r="11.5" fill="currentColor" />
+                    ) : (
+                      <ellipse
+                        cx="11.5"
+                        cy="11.5"
+                        rx="10.7"
+                        ry="10.2"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.6"
+                      />
+                    )}
+                  </svg>
+                </span>
+                <span
+                  className="font-helvetica-ui tracking-[0.04em] text-[#9b9484]/80 uppercase"
+                  style={{ fontSize: u(12) }}
+                >
+                  {value}
+                </span>
+              </label>
+            );
+          })}
+        </div>
         <textarea
           name="message"
           rows={1}
           aria-label="Your message"
           placeholder="Please write a message"
           className={fieldClass.replace("overflow-hidden", "overflow-y-auto")}
-          style={field(241, 265)}
+          style={field(360, 384)}
         />
         <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
           <label>
@@ -171,7 +226,7 @@ export function EnquiryForm({ mobile = false }: { mobile?: boolean }) {
           type="submit"
           disabled={!ready || status === "sending"}
           className="font-helvetica-ui absolute cursor-pointer rounded-full border-0 bg-[#957d54] p-0 text-center tracking-[0.02em] text-[#fdfbf4] uppercase transition-opacity hover:opacity-90 disabled:cursor-wait disabled:opacity-70"
-          style={{ left: u(132), top: u(316), width: u(125), height: u(28), fontSize: u(12) }}
+          style={{ left: u(132), top: u(435), width: u(125), height: u(28), fontSize: u(12) }}
         >
           {status === "sending" ? "Sending…" : "Submit"}
         </button>
@@ -179,7 +234,7 @@ export function EnquiryForm({ mobile = false }: { mobile?: boolean }) {
           role="status"
           aria-live="polite"
           className="font-helvetica-ui absolute text-center text-[#7d7062] empty:hidden"
-          style={{ left: u(60), top: u(351), width: u(270), fontSize: u(11), lineHeight: u(14) }}
+          style={{ left: u(60), top: u(470), width: u(270), fontSize: u(11), lineHeight: u(14) }}
         >
           {status === "sent"
             ? "Thank you, your enquiry has been sent. We'll be in touch soon."
@@ -196,7 +251,7 @@ export function EnquiryForm({ mobile = false }: { mobile?: boolean }) {
         </p>
         <p
           className="font-helvetica-ui absolute inset-x-0 text-center tracking-[0.02em] uppercase"
-          style={{ top: u(378), fontSize: u(13.3), lineHeight: u(16) }}
+          style={{ top: u(497), fontSize: u(13.3), lineHeight: u(16) }}
         >
           <span className="block text-[#9b9484]">or write to us on</span>
           <a href={`mailto:${email}`} className="block text-[#836b43] normal-case hover:underline">
