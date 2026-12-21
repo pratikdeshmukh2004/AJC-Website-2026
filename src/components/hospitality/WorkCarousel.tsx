@@ -7,9 +7,8 @@ import { cn, u } from "@/lib/utils";
 /**
  * One tile of a {@link WorkCarousel}. It renders nothing itself: the carousel
  * reads its props and draws the tile (size, position, link) around `children`.
- * Leave `href` off for a project that has no page yet.
  */
-export function WorkTile(props: { href?: string; label: string; children: ReactNode }) {
+export function WorkTile(props: { href: string; label: string; children: ReactNode }) {
   void props;
   return null;
 }
@@ -17,13 +16,12 @@ export function WorkTile(props: { href?: string; label: string; children: ReactN
 /*
   Tile sizes in Figma px. The desktop frame (AJC Hospitality, 1920 wide) has a
   843 x 1061 tile in the middle with 494 x 741 tiles either side, 45px apart.
-  The mobile frame (390 wide) has 180 x 226 and 117 x 175, about 6px apart.
-  Both read `--u` from the page.
+  Reads `--u` from the page.
 */
-const SIZES = {
-  desktop: { frame: 1920, active: { w: 843, h: 1061 }, side: { w: 494, h: 741 }, gap: 45 },
-  mobile: { frame: 390, active: { w: 180, h: 226 }, side: { w: 117, h: 175 }, gap: 6 },
-};
+const FRAME = 1920;
+const BIG = { w: 843, h: 1061 };
+const SIDE = { w: 494, h: 741 };
+const GAP = 45;
 
 /**
  * Hospitality "Our Work" row: one tile is enlarged in the middle and the rest
@@ -33,46 +31,43 @@ const SIZES = {
  */
 export function WorkCarousel({
   children,
-  mobile = false,
   initial = 0,
 }: {
-  children: ReactElement<{ href?: string; label: string; children: ReactNode }>[];
-  mobile?: boolean;
+  children: ReactElement<{ href: string; label: string; children: ReactNode }>[];
   /** Index of the tile that starts in the middle. */
   initial?: number;
 }) {
   const tiles = Children.toArray(children) as ReactElement<{
-    href?: string;
+    href: string;
     label: string;
     children: ReactNode;
   }>[];
   const [active, setActive] = useState(initial);
-  const { frame, active: big, side, gap } = SIZES[mobile ? "mobile" : "desktop"];
 
   // Centre the active tile: the tiles before it are all side-sized.
-  const shift = frame / 2 - (active * (side.w + gap) + big.w / 2);
+  const shift = FRAME / 2 - (active * (SIDE.w + GAP) + BIG.w / 2);
 
   return (
     <div
       aria-roledescription="carousel"
       aria-label="Our work"
       className="relative w-full overflow-hidden"
-      style={{ height: u(big.h) }}
+      style={{ height: u(BIG.h) }}
     >
       <div
         className="ease-editorial absolute top-0 left-0 flex h-full items-center transition-transform duration-700"
-        style={{ gap: u(gap), transform: `translateX(${u(shift)})` }}
+        style={{ gap: u(GAP), transform: `translateX(${u(shift)})` }}
       >
         {tiles.map((tile, i) => {
           const isActive = i === active;
           const { href, label, children: content } = tile.props;
-          const size = isActive ? big : side;
+          const size = isActive ? BIG : SIDE;
           const style = { width: u(size.w), height: u(size.h) };
           // A tile that is not in the middle only moves there; it never navigates.
-          // A linked tile stays a link in both states (the click is cancelled
+          // It stays a link in both states (the click is cancelled
           // while it is on the side), so the element is not swapped and its size
           // change animates and keeps keyboard focus.
-          return href ? (
+          return (
             <Link
               key={i}
               href={href}
@@ -88,21 +83,6 @@ export function WorkCarousel({
             >
               {content}
             </Link>
-          ) : (
-            <button
-              key={i}
-              type="button"
-              aria-label={isActive ? label : `Show ${label}`}
-              aria-current={isActive ? "true" : undefined}
-              onClick={() => setActive(i)}
-              className={cn(
-                "ease-editorial @container relative block shrink-0 overflow-hidden transition-[width,height] duration-700 [&>img]:h-full [&>img]:w-full [&>img]:object-cover",
-                isActive ? "cursor-default" : "cursor-pointer",
-              )}
-              style={style}
-            >
-              {content}
-            </button>
           );
         })}
       </div>

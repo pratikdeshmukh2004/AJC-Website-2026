@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AjcLogo, ApekshaJainWordmark, NATIVE_SCRIPTS, ScriptCycle } from "@/components/brand";
+import { AjcLogo, ApekshaJainWordmark, ScriptCycle } from "@/components/brand";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 
@@ -35,7 +35,7 @@ export function Footer() {
           {/* Desktop canvas starts 2.5px above the headings' line box, as in Figma. */}
           <ScriptCycle
             align="start-md"
-            scripts={NATIVE_SCRIPTS}
+            intervalMs={1500}
             className="col-start-2 row-start-1 w-[min(calc(96*var(--u)),26vw)] md:-mt-[3px] md:w-[clamp(8.5rem,11.875vw,228px)]"
           />
           <div className="contents md:mt-[clamp(1.25rem,2.6042vw,50px)] md:flex md:items-center md:gap-[clamp(2.5rem,5.8854vw,113px)]">
