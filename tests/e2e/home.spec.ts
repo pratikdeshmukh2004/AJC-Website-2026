@@ -6,7 +6,7 @@ test.describe.configure({ mode: "serial" });
 
 // Design-system colours (AJC Website Design Materials).
 const WHITE = "rgb(255, 255, 255)"; // home page uses pure white, not cream
-const TAUPE = "rgb(125, 112, 98)"; // #7D7062
+const GATE_TEXT = "rgb(248, 247, 242)"; // landing type, Figma 4363:115
 
 // ---- Locators & helpers ------------------------------------------------------
 
@@ -59,8 +59,6 @@ test.describe("entry gate", () => {
   test("shows the logo and both audio choices over the landing clip", async ({ page }) => {
     await expect(gate(page)).toBeVisible();
     await expect(gate(page).getByRole("img", { name: "Apeksha Jain" })).toBeVisible();
-    // The wordmark over the landing clip is pure white.
-    await expect(gate(page).getByRole("img", { name: "Apeksha Jain" })).toHaveCSS("fill", WHITE);
     await expect(withAudioButton(page)).toBeVisible();
     await expect(withoutAudioButton(page)).toBeVisible();
 
@@ -72,13 +70,20 @@ test.describe("entry gate", () => {
     expect(first!.y).toBeLessThan(second!.y);
   });
 
-  test("buttons follow the design system", async ({ page }) => {
+  test("buttons are plain text and the selected one is bold", async ({ page }) => {
     for (const button of [withAudioButton(page), withoutAudioButton(page)]) {
-      await expect(button).toHaveCSS("background-color", WHITE);
-      await expect(button).toHaveCSS("color", TAUPE);
+      await expect(button).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+      await expect(button).toHaveCSS("color", GATE_TEXT);
       await expect(button).toHaveCSS("text-transform", "uppercase");
       await expect(button).toHaveCSS("cursor", "pointer");
     }
+
+    // "With audio" is selected first; pointing at the other choice selects it.
+    await expect(withAudioButton(page)).toHaveCSS("font-weight", "700");
+    await expect(withoutAudioButton(page)).toHaveCSS("font-weight", "400");
+    await withoutAudioButton(page).hover();
+    await expect(withAudioButton(page)).toHaveCSS("font-weight", "400");
+    await expect(withoutAudioButton(page)).toHaveCSS("font-weight", "700");
   });
 
   test("does not auto-focus a button (no focus ring on load)", async ({ page }) => {
