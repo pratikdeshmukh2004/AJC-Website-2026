@@ -59,21 +59,28 @@ const STAGES: Stage[] = [
   },
   {
     image: boxKey,
+    // The key hangs below the box: 333 of the image's 786px.
+    overhang: 333 / 786,
     mobile: { x: 97, w: 204 },
     content: (
       <div
         className="font-helvetica-regular text-[#8b7f73] [&_p+p]:mt-[1.275em]"
-        style={{ fontSize: fig(20, "0.95rem"), lineHeight: 1.275, letterSpacing: "0.01em" }}
+        style={{
+          maxWidth: fig(480, "20rem"),
+          fontSize: fig(20, "0.95rem"),
+          lineHeight: 1.275,
+          letterSpacing: "0.01em",
+        }}
       >
         <p>
-          When I was younger, my grandmother passed away and left me a steel-box that held her
-          life’s pieces. I didn’t get it till she was gone, so there was no meaning in asking her
-          what to do with this.
+          When I was younger, my grandmother passed away and left me a steel box that once held her
+          life’s pieces in it. It came to me long after she was gone, too late to ask her why it was
+          meant for me.
         </p>
         <p>
-          So I did what I could. I kept all my travel tickets, my antiques, the coins I found inside
-          that box, intact. It became my box of memories, <br className="md:hidden" />
-          of my life’s pieces.
+          So I did what I could with it. I put my letters inside. Then my coins, my collectibles,
+          the small antiques I picked up along the way. Soon, it became a box of memory; her life’s
+          pieces, resting beside mine.
         </p>
       </div>
     ),
@@ -84,17 +91,25 @@ const STAGES: Stage[] = [
     content: (
       <div
         className="font-helvetica-regular text-[#8b7f73] [&_p+p]:mt-[1.275em]"
-        style={{ fontSize: fig(20, "0.95rem"), lineHeight: 1.275, letterSpacing: "0.01em" }}
+        style={{
+          maxWidth: fig(480, "20rem"),
+          fontSize: fig(20, "0.95rem"),
+          lineHeight: 1.275,
+          letterSpacing: "0.01em",
+        }}
       >
         <p>
-          I believe every person on this planet has their steel-box within them. When they create
-          their life’s work, that steel box opens and overflows.
+          I believe every person carries a steel box within them. As they set out to build their
+          life’s work, it opens, and everything inside it.. overflows.
         </p>
         <p>
-          If they’re able to hand it over to someone who can unpack it and hold the pieces, then
-          they create spaces for partnership &amp; progression.
+          When they choose to hand it to someone who unpacks it and holds the pieces gently
+          together, that is where partnership begins.
         </p>
-        <p>That box, is our entry into your world.</p>
+        <p>
+          <strong className="font-helvetica font-bold">That box</strong> is our entry into your
+          world.
+        </p>
       </div>
     ),
   },
@@ -104,7 +119,12 @@ const STAGES: Stage[] = [
     content: (
       <div
         className="font-helvetica-regular text-[#8b7f73] [&_p+p]:mt-[1.275em]"
-        style={{ fontSize: fig(20, "0.95rem"), lineHeight: 1.275, letterSpacing: "0.01em" }}
+        style={{
+          maxWidth: fig(480, "20rem"),
+          fontSize: fig(20, "0.95rem"),
+          lineHeight: 1.275,
+          letterSpacing: "0.01em",
+        }}
       >
         <p>
           AJC is all of us—
@@ -112,15 +132,16 @@ const STAGES: Stage[] = [
           our team, their souls,
           <br />
           their deeply intentional eyes.
-          <br />
-          Our driving force is to create what <br className="md:hidden" />
-          doesn’t yet exist, and to tell stories <br className="md:hidden" />
-          that outlive all of us.
         </p>
         <p>
-          We give you a place to put your life’s pieces in, <br className="md:hidden" />
-          by slowing down enough to <br className="md:hidden" />
-          hear it.
+          Our driving force is to create what doesn’t yet
+          <br />
+          exist, and to tell stories that outlive all of us.
+        </p>
+        <p>
+          We give you a place to put your life’s pieces in,
+          <br />
+          by slowing down enough to hear it.
         </p>
       </div>
     ),

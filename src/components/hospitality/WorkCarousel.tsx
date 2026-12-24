@@ -26,26 +26,33 @@ const GAP = 45;
 /**
  * Hospitality "Our Work" row: one tile is enlarged in the middle and the rest
  * sit smaller on either side. Clicking a smaller tile (or an arrow) brings that
- * tile to the middle; clicking the middle tile opens its project. Built for a
+ * tile to the middle; clicking the middle tile opens its project. The row loops
+ * both ways without a gap, and the first tile starts in the middle. Built for a
  * growing list, so more projects only need another `WorkTile`.
  */
 export function WorkCarousel({
   children,
-  initial = 0,
+  mobile = false,
 }: {
-  children: ReactElement<{ href: string; label: string; children: ReactNode }>[];
-  /** Index of the tile that starts in the middle. */
-  initial?: number;
+  children: ReactElement<{ href?: string; label: string; children: ReactNode }>[];
+  mobile?: boolean;
 }) {
   const tiles = Children.toArray(children) as ReactElement<{
     href: string;
     label: string;
     children: ReactNode;
   }>[];
-  const [active, setActive] = useState(initial);
+  // Counts on without limit; the tile shown at a place is that place modulo the list.
+  const [active, setActive] = useState(0);
+  const { frame, active: big, side, gap } = SIZES[mobile ? "mobile" : "desktop"];
 
-  // Centre the active tile: the tiles before it are all side-sized.
-  const shift = FRAME / 2 - (active * (SIDE.w + GAP) + BIG.w / 2);
+  // Left edge of the tile `d` places from the middle.
+  const leftOf = (d: number) =>
+    d === 0
+      ? (frame - big.w) / 2
+      : d > 0
+        ? (frame + big.w) / 2 + gap + (d - 1) * (side.w + gap)
+        : (frame - big.w) / 2 + d * (side.w + gap);
 
   return (
     <div
@@ -54,66 +61,50 @@ export function WorkCarousel({
       className="relative w-full overflow-hidden"
       style={{ height: u(BIG.h) }}
     >
-      <div
-        className="ease-editorial absolute top-0 left-0 flex h-full items-center transition-transform duration-700"
-        style={{ gap: u(GAP), transform: `translateX(${u(shift)})` }}
-      >
-        {tiles.map((tile, i) => {
-          const isActive = i === active;
-          const { href, label, children: content } = tile.props;
-          const size = isActive ? BIG : SIDE;
-          const style = { width: u(size.w), height: u(size.h) };
-          // A tile that is not in the middle only moves there; it never navigates.
-          // It stays a link in both states (the click is cancelled
-          // while it is on the side), so the element is not swapped and its size
-          // change animates and keeps keyboard focus.
-          return (
-            <Link
-              key={i}
-              href={href}
-              aria-label={isActive ? label : `Show ${label}`}
-              aria-current={isActive ? "true" : undefined}
-              onClick={(e) => {
-                if (isActive) return;
-                e.preventDefault();
-                setActive(i);
-              }}
-              className="ease-editorial @container relative block shrink-0 overflow-hidden transition-[width,height] duration-700 [&>img]:h-full [&>img]:w-full [&>img]:object-cover"
-              style={style}
-            >
-              {content}
-            </Link>
-          );
-        })}
-      </div>
+      {/* One spare tile beyond each edge, so there is always one to slide in. */}
+      {[-2, -1, 0, 1, 2].map((d) => {
+        const place = active + d;
+        const { href, label, children: content } = tiles.at(place % tiles.length)!.props;
+        const size = d === 0 ? big : side;
+        const className =
+          "ease-editorial absolute top-1/2 left-0 block -translate-y-1/2 overflow-hidden transition-[width,height,left] duration-700 @container [&>img]:h-full [&>img]:w-full [&>img]:object-cover";
+        const style = { left: u(leftOf(d)), width: u(size.w), height: u(size.h) };
+        // A tile that is not in the middle only moves there; it never navigates.
+        return href && d === 0 ? (
+          <Link key={place} href={href} aria-label={label} className={className} style={style}>
+            {content}
+          </Link>
+        ) : (
+          <button
+            key={place}
+            type="button"
+            aria-label={d === 0 ? label : `Show ${label}`}
+            aria-current={d === 0 ? "true" : undefined}
+            aria-hidden={Math.abs(d) > 1 || undefined}
+            tabIndex={Math.abs(d) > 1 ? -1 : undefined}
+            onClick={() => setActive(place)}
+            className={cn(className, d === 0 ? "cursor-default" : "cursor-pointer")}
+            style={style}
+          >
+            {content}
+          </button>
+        );
+      })}
 
-      <Arrow side="left" disabled={active === 0} onClick={() => setActive(active - 1)} />
-      <Arrow
-        side="right"
-        disabled={active === tiles.length - 1}
-        onClick={() => setActive(active + 1)}
-      />
+      <Arrow side="left" onClick={() => setActive(active - 1)} />
+      <Arrow side="right" onClick={() => setActive(active + 1)} />
     </div>
   );
 }
 
-function Arrow({
-  side,
-  disabled,
-  onClick,
-}: {
-  side: "left" | "right";
-  disabled: boolean;
-  onClick: () => void;
-}) {
+function Arrow({ side, onClick }: { side: "left" | "right"; onClick: () => void }) {
   return (
     <button
       type="button"
       aria-label={side === "left" ? "Previous project" : "Next project"}
-      disabled={disabled}
       onClick={onClick}
       className={cn(
-        "group absolute top-1/2 z-10 -translate-y-1/2 cursor-pointer p-2 text-[#f8f7f2] drop-shadow-[0_0_6px_rgba(0,0,0,0.55)] transition-opacity disabled:cursor-default disabled:opacity-25",
+        "group absolute top-1/2 z-10 -translate-y-1/2 cursor-pointer p-2 text-[#f8f7f2] drop-shadow-[0_0_6px_rgba(0,0,0,0.55)]",
         side === "left" ? "left-[1.5%]" : "right-[1.5%]",
       )}
     >
@@ -123,7 +114,7 @@ function Arrow({
         stroke="currentColor"
         strokeWidth="3.5"
         aria-hidden
-        className="w-4 transition-transform duration-300 group-enabled:group-hover:scale-125 md:w-6"
+        className="w-4 transition-transform duration-300 group-hover:scale-125 md:w-6"
       >
         <path d={side === "left" ? "M23 2 4 12l19 10" : "M3 2l19 10L3 22"} strokeLinejoin="miter" />
       </svg>

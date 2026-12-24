@@ -105,7 +105,8 @@ export function ContactForm({ mobile = false }: { mobile?: boolean }) {
       style={{
         // Underline thickness: 4px at the 1920px design width.
         ["--rule" as string]: mobile ? "1px" : fig(4, "2px"),
-        maxWidth: size(fig(647, "20rem"), 190),
+        // 190 in the mobile frame, but "Please add your name here" needs a little more.
+        maxWidth: size(fig(647, "20rem"), 206),
         marginTop: size(fig(105, "2.5rem"), 1),
         // The mobile frame centres the form 2px right of the page centre.
         marginLeft: mobile ? u(4) : undefined,

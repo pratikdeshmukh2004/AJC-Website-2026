@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
-import type { CSSProperties, ReactNode } from "react";
-import Link from "next/link";
+import type { ReactNode } from "react";
 import OptimizedImage from "@/components/ui/OptimizedImage";
-import { AjcLogo, ApekshaJainWordmark, ScriptCycle } from "@/components/brand";
+import { AjcHospitalityLogo, AjcLogo, ApekshaJainWordmark, ScriptCycle } from "@/components/brand";
 import { EnquiryForm } from "@/components/hospitality/EnquiryForm";
 import { ProcessStage } from "@/components/hospitality/ProcessStage";
 import { WhatWeDo } from "@/components/hospitality/WhatWeDo";
 import { WorkCarousel, WorkTile } from "@/components/hospitality/WorkCarousel";
-import { assetPath, at, cn, u } from "@/lib/utils";
+import { assetPath, at, u } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Hospitality",
@@ -20,7 +19,7 @@ export const metadata: Metadata = {
 const IMG = assetPath("/images/hospitality");
 
 /*
-  Figma: "AJC Web Page" → frame "AJC Hospitality" (node 2998:204), 1920 x 9134.
+  Figma: "AJC Web Page" → frame "AJC Hospitality" (updated node 4371:507), 1920 x 9134.
   Ticket: AJC-10.
 
   xl and up: the frame as a scaled canvas, like the About page. `--u` = 1 Figma
@@ -41,49 +40,6 @@ function Line({ children }: { children: ReactNode }) {
 }
 
 /**
- * "AJC HOSPITALITY" hero lockup, rendered as the page's <h1>.
- *
- * A 327 x 34 box (the design's ink spans x 798 to 1125, y 683 to 717 at
- * 1920px); size it with a width and its contents scale with it. "AJC" is the
- * real logo. "HOSPITALITY" is a STAND-IN: in the design it is a custom monoline
- * vector in the Apeksha Jain wordmark's letterforms, and that vector is not in
- * the repo yet. The design draws the S as a slash; the final review rejected
- * that ("S is not okay here"), so it is a plain S. It is set as live text, with
- * `textLength` pinning it to the design's span whichever fallback font renders.
- *
- * To use the real mark: export Figma node 3468:244 ("Group 190") as SVG, add it
- * beside AjcLogo as a BrandSvg component, and render it in place of the <svg>
- * below. Keep the `sr-only` text so the heading still reads "AJC Hospitality".
- */
-function HospitalityLockup({ className, style }: { className?: string; style?: CSSProperties }) {
-  return (
-    <h1 className={cn("relative m-0 aspect-[327/34] text-[#f8f7f2]", className)} style={style}>
-      <span className="sr-only">AJC Hospitality</span>
-      <AjcLogo aria-hidden className="absolute top-[5.9%] left-0 h-[86.2%]" />
-      <svg
-        aria-hidden
-        focusable="false"
-        viewBox="0 0 240 34"
-        className="absolute top-0 left-[26.6%] h-full w-[73.4%] overflow-visible"
-      >
-        <text
-          x="0"
-          y="29"
-          textLength="239"
-          lengthAdjust="spacing"
-          fill="currentColor"
-          fontSize="41"
-          fontWeight="400"
-          fontFamily="'Josefin Sans', 'Avenir Next', 'Century Gothic', Futura, 'Trebuchet MS', sans-serif"
-        >
-          HOSPITALITY
-        </text>
-      </svg>
-    </h1>
-  );
-}
-
-/**
  * AJC Hospitality (ticket AJC-10). The site footer comes from the root layout.
  */
 export default function HospitalityPage() {
@@ -99,7 +55,7 @@ export default function HospitalityPage() {
 function HospitalityDesktop() {
   return (
     <main className="@container mx-auto w-full max-w-[1920px] bg-[#f8f7f2] [--u:calc(100cqw/1920)]">
-      <div className="relative w-full xl:h-[calc(8650*var(--u))]">
+      <div className="relative w-full xl:h-[calc(8601*var(--u))]">
         {/* ---- Hero: 1920 x 1005 ---- */}
         <section className="relative flex min-h-[85svh] flex-col items-center justify-end overflow-hidden bg-[#1c1c1c] px-6 pt-32 pb-14 xl:absolute xl:top-0 xl:left-0 xl:block xl:h-[calc(1005*var(--u))] xl:min-h-0 xl:w-full xl:p-0">
           {/* Single photo filling the hero box. The export is 1920x905 while
@@ -116,10 +72,13 @@ function HospitalityDesktop() {
             />
           </div>
 
-          <HospitalityLockup
-            className="w-56 md:w-72 xl:absolute xl:top-(--y) xl:left-(--x) xl:m-0 xl:w-(--w)"
-            style={at(798, 683, 327)}
-          />
+          <h1
+            className="relative m-0 w-56 text-[#f8f7f2] md:w-72 xl:absolute xl:top-(--y) xl:left-(--x) xl:w-(--w)"
+            style={at(799, 684, 327)}
+          >
+            <span className="sr-only">AJC Hospitality</span>
+            <AjcHospitalityLogo className="block w-full" />
+          </h1>
           <p
             className="font-helvetica-ui relative mt-6 text-center text-[0.8125rem] leading-[1.6] tracking-[0.04em] text-[#f8f7f2] uppercase xl:absolute xl:top-(--y) xl:left-(--x) xl:m-0 xl:w-(--w) xl:text-[length:calc(21.5*var(--u))] xl:leading-[calc(31*var(--u))]"
             style={at(720, 750, 485)}
@@ -152,85 +111,54 @@ function HospitalityDesktop() {
           {/* Stacked below lg: cap the line length (~75 characters). */}
           <div className="mt-10 grid max-w-xl gap-8 lg:max-w-none lg:grid-cols-3 xl:mt-0 xl:block">
             <div
-              className="font-helvetica-ui text-sage text-[0.9375rem] leading-[1.6] tracking-[0.02em] opacity-[0.79] xl:absolute xl:top-(--y) xl:left-(--x) xl:m-0 xl:text-[length:calc(22*var(--u))] xl:leading-[calc(25*var(--u))]"
-              style={at(209, 1338)}
+              className="font-helvetica-ui text-sage text-[0.9375rem] leading-[1.6] tracking-[0.02em] opacity-85 xl:absolute xl:top-(--y) xl:left-(--x) xl:m-0 xl:w-(--w) xl:text-[length:calc(22*var(--u))] xl:leading-[calc(25*var(--u))]"
+              style={at(209, 1338, 424)}
             >
-              <p>
-                <Line>AJC has been our way of telling stories.</Line>
+              <p>AJC has been our way of shaping hotels.</p>
+              <p className="mt-4 xl:mt-[calc(25*var(--u))]">
+                We began in 2024 with a foundation in business and strategy, entering the world of
+                hospitality through our first residency in Ladakh.
               </p>
               <p className="mt-4 xl:mt-[calc(25*var(--u))]">
-                <Line>We began in the hospitality industry in</Line>
-                <Line>2024 with a foundation in corporate</Line>
-                <Line>business and strategy. For our first hotel</Line>
-                <Line>launch, we set out for a year-long</Line>
-                <Line>residency in India’s Himalayan region of</Line>
-                <Line>Ladakh, marking a decisive pivot and the</Line>
-                <Line>launch of AJC Hospitality, grounded in a</Line>
-                <Line>single realisation:</Line>
-              </p>
-              <p className="mt-4 xl:mt-[calc(25*var(--u))]">
-                <Line>“What guests feel when they think of a</Line>
-                <Line>hotel is just as vital as the hotel itself.”</Line>
-              </p>
-              <p className="mt-4 xl:mt-[calc(25*var(--u))]">
-                <Line>
-                  It is the human touch, <strong className="font-bold">the human story</strong>,
-                </Line>
-                <Line>that people truly travel for.</Line>
+                Over one year in the Indian Himalayas, launching a hotel, our hotel, we saw
+                firsthand what identity and cultural fabric can create: one of India’s finest
+                boutique hotels.
               </p>
             </div>
 
             <div
-              className="font-helvetica-ui text-sage text-[0.9375rem] leading-[1.6] tracking-[0.02em] opacity-[0.79] xl:absolute xl:top-(--y) xl:left-(--x) xl:m-0 xl:text-[length:calc(22*var(--u))] xl:leading-[calc(25*var(--u))]"
-              style={at(753, 1338)}
+              className="font-helvetica-ui text-sage text-[0.9375rem] leading-[1.6] tracking-[0.02em] opacity-85 xl:absolute xl:top-(--y) xl:left-(--x) xl:m-0 xl:w-(--w) xl:text-[length:calc(22*var(--u))] xl:leading-[calc(25*var(--u))]"
+              style={at(758, 1338, 385)}
             >
               <p>
-                <Line>We believe small luxury hotels around</Line>
-                <Line>the world deserve that crucial level of</Line>
-                <Line>intentionality.</Line>
+                It taught us; what guests feel when they think of a hotel is just as vital as the
+                hotel itself.
               </p>
               <p className="mt-4 xl:mt-[calc(25*var(--u))]">
-                <Line>When you invest deeply in your</Line>
-                <Line>narrative rather than selling generic</Line>
-                <Line>room nights, guests feel invited into a</Line>
-                <Line>rare cultural fabric from their very first</Line>
-                <Line>interaction.</Line>
+                “It is the human touch, the human story, that people truly travel for.”
               </p>
               <p className="mt-4 xl:mt-[calc(25*var(--u))]">
-                <Line>If your hotel feels like anywhere in the</Line>
-                <Line>world, and nowhere special, your</Line>
-                <Line>guests may never return.</Line>
+                With that truth, we soon established AJC Hospitality.
               </p>
               <p className="mt-4 xl:mt-[calc(25*var(--u))]">
-                <Line>For this, we enter your journey.</Line>
+                We believe small luxury hotels around the world deserve a crucial level of
+                intentionality.
               </p>
             </div>
 
             <div
-              className="font-helvetica-ui text-sage text-[0.9375rem] leading-[1.6] tracking-[0.02em] opacity-[0.79] xl:absolute xl:top-(--y) xl:left-(--x) xl:m-0 xl:text-[length:calc(22*var(--u))] xl:leading-[calc(25*var(--u))]"
-              style={at(1266, 1338)}
+              className="font-helvetica-ui text-sage text-[0.9375rem] leading-[1.6] tracking-[0.02em] opacity-85 xl:absolute xl:top-(--y) xl:left-(--x) xl:m-0 xl:w-(--w) xl:text-[length:calc(22*var(--u))] xl:leading-[calc(25*var(--u))]"
+              style={at(1266, 1338, 392)}
             >
               <p>
-                <Line>We are not traditional hospitality</Line>
-                <Line>consultants; we are industry</Line>
-                <Line>tastemakers.</Line>
+                When you invest deeply in your narrative rather than selling generic room nights,
+                guests stop comparing on price and begin stepping into a rare cultural world from
+                their very first interaction.
               </p>
               <p className="mt-4 xl:mt-[calc(25*var(--u))]">
-                <Line>Informed by our global travels and</Line>
-                <Line>deep engagement with cultural</Line>
-                <Line>communities, we create worlds within</Line>
-                <Line>yours.</Line>
+                If your hotel feels like anywhere else, guests will treat it like everywhere else.
               </p>
-              <p className="mt-4 xl:mt-[calc(25*var(--u))]">
-                <Line>From the foundational vision that</Line>
-                <Line>inspired your hotel to its ever-evolving</Line>
-                <Line>brand perception, we are present at</Line>
-                <Line>every step.</Line>
-              </p>
-              <p className="mt-4 xl:mt-[calc(25*var(--u))]">
-                <Line>We launch new hotels and re-brand</Line>
-                <Line>legacy ones.</Line>
-              </p>
+              <p className="mt-4 xl:mt-[calc(25*var(--u))]">For this, we enter your journey.</p>
             </div>
           </div>
         </section>
@@ -246,27 +174,13 @@ function HospitalityDesktop() {
           <div className="lg:grid lg:grid-cols-2 lg:gap-12 xl:block">
             <WhatWeDo />
           </div>
-          {/* Same centred 310 x 322 picture as About's What We Do (Figma y4688 there,
-              177px under the title); the canvas has room for it between the list and
-              the description. */}
-          <div
-            className="hidden overflow-hidden xl:absolute xl:top-(--y) xl:left-(--x) xl:m-0 xl:block xl:h-[calc(322*var(--u))] xl:w-(--w) [&>img]:h-full [&>img]:w-full [&>img]:object-cover"
-            style={at(805, 2229, 310)}
-          >
-            <OptimizedImage
-              src={assetPath("/images/about/4.png")}
-              alt="Boat crossing still water at dusk"
-              width={310}
-              height={322}
-            />
-          </div>
           <p
             className="font-cormorant text-taupe mt-16 text-center text-[1.625rem] leading-[1.2] font-normal tracking-[-0.06em] md:text-[2rem] xl:absolute xl:top-(--y) xl:left-(--x) xl:m-0 xl:mt-0 xl:w-(--w) xl:text-[length:calc(50*var(--u))] xl:leading-[calc(66*var(--u))]"
             style={at(391, 2832, 1050)}
           >
             <Line>Strategic Brand &amp; Storytelling is not just a creative layer; it is</Line>
-            <Line>the commercial engine that defines your Average Daily Rate</Line>
-            <Line>(ADR) and long-term asset valuation.</Line>
+            <Line>the commercial engine that defines the Average Daily Rate</Line>
+            <Line>(ADR) and long-term asset valuation of hotels.</Line>
           </p>
         </section>
 
@@ -315,8 +229,7 @@ function HospitalityDesktop() {
             We step into the critical window between construction and operations - and sometimes
             years later.
           </p>
-          {/* Full copy from the ticket. Each body width makes the copy wrap where
-              the design breaks its (truncated) lines; offsets are from the Figma frame. */}
+          {/* Offsets are from the Figma frame. */}
           <div className="mt-12 grid gap-12 md:grid-cols-2 md:gap-x-12 md:gap-y-14 xl:mt-0 xl:block">
             <ProcessStage
               title="De-briefing with Core Stories"
@@ -324,45 +237,58 @@ function HospitalityDesktop() {
               geometry={{
                 x: 209,
                 y: 4627,
-                body: { dx: 5, gap: 15, width: 531 },
+                body: { dx: 5, gap: 15, width: 522 },
                 more: { dx: 7, gap: 19 },
               }}
             >
-              Before any visual or experiential work begins, we unlock the foundational narrative of
-              the property. Through our 4-stage <em>Steel Box</em> debriefing process, we excavate
-              the principal’s original vision, the architectural intent, and the deeper cultural
-              roots of the region to isolate the property’s singular, defensible story.
+              <p>
+                Before any branding or experiential work begins, we uncover the foundational
+                narrative of a hotel.
+              </p>
+              <p>
+                Through our 4-stage <em>Steel Box</em> debriefing process, we understand the
+                founder’s original vision, the architectural intent, and the deeper cultural roots
+                of the region to create a singular, defensible story.
+              </p>
             </ProcessStage>
 
             <ProcessStage
               title="Living Residency & Audit"
-              lines={2}
+              lines={3}
               geometry={{
                 x: 1202,
                 y: 4631,
-                body: { dx: 0, gap: 11, width: 484 },
-                more: { dx: 7, gap: 44 },
+                body: { dx: 0, gap: 11, width: 522 },
+                more: { dx: 7, gap: 19 },
               }}
             >
-              We do not believe in designing luxury from a distance; to build something meaningful
-              in a place, we live on shared land alongside your team and community. We audit the
-              world through a sensory and narrative lens, evaluating every micro-interaction.
+              <p>We do not believe in designing luxury from a distance.</p>
+              <p>
+                To truly know a hotel, we live inside its world. Staying on shared land with your
+                team and community lets us discover the small details that go on to shape an
+                irreplaceable hotel, and where the true guest experience begins.
+              </p>
             </ProcessStage>
 
             <ProcessStage
               title="Identity & Experience Design"
-              lines={2}
+              lines={3}
               geometry={{
                 x: 214,
                 y: 4942,
-                body: { dx: 0, gap: 15, width: 518 },
-                more: { dx: 2, gap: 49 },
+                body: { dx: 0, gap: 15, width: 500 },
+                more: { dx: 2, gap: 24 },
               }}
             >
-              With the residency insights established, we craft the core brand identity, narrative,
-              visual language, culinary framework, and guest journey rituals. We bring together the
-              creative teams of photographers, filmmakers, locals and more, to birth a brand
-              directly from its land.
+              <p>
+                With the residency insights established and our discovery complete, we build the
+                core brand identity, narrative, visual language, experience framework, and guest
+                journey rituals.
+              </p>
+              <p>
+                We bring together photographers, filmmakers, local artisans, and creative partners
+                to shape a brand directly from its land.
+              </p>
             </ProcessStage>
 
             <ProcessStage
@@ -371,14 +297,18 @@ function HospitalityDesktop() {
               geometry={{
                 x: 1202,
                 y: 4940,
-                body: { dx: 0, gap: 16, width: 465 },
+                body: { dx: 0, gap: 16, width: 513 },
                 more: { dx: 7, gap: 25 },
               }}
             >
-              We translate the physical atmosphere of the hotel into its flagship digital platform
-              and communication assets. Finally, we establish the PR guidelines, social media setup,
-              and launch strategy required to unveil a hotel to the curated global audience of
-              tastemakers and guests.
+              <p>
+                We translate the physical atmosphere of the hotel into its flagship website and
+                digital presence.
+              </p>
+              <p>
+                Finally, we set up the PR guidelines, social media foundation, and launch strategy
+                needed to introduce the hotel to the right guests and media around the world.
+              </p>
             </ProcessStage>
           </div>
         </section>
@@ -404,24 +334,7 @@ function HospitalityDesktop() {
             className="mt-12 xl:absolute xl:top-(--y) xl:left-(--x) xl:m-0 xl:w-(--w)"
             style={at(0, 5832, 1920)}
           >
-            <WorkCarousel initial={1}>
-              <WorkTile href="/work/haveli-dharampura" label="Haveli Dharampura">
-                <OptimizedImage
-                  src={`${IMG}/3.png`}
-                  alt="Multi-storey courtyard with carved wooden arches and stained-glass doors"
-                  width={494}
-                  height={741}
-                  sizes="(min-width: 640px) 44vw, 100vw"
-                />
-                {/* Figma (110, 6504) w219 on the tile; 50px type on a 494px tile = 10.12cqw. */}
-                <span
-                  aria-hidden
-                  className="font-cormorant absolute top-[66.8%] left-[22.27%] w-[44.33%] text-center text-[10.12cqw] leading-[8.3cqw] font-normal tracking-[-0.06em] text-[#f8f7f2]"
-                >
-                  <span className="block">Haveli</span>
-                  <span className="block">Dharampura</span>
-                </span>
-              </WorkTile>
+            <WorkCarousel>
               {/* Virsa's label is baked into its export. */}
               <WorkTile href="/work/virsa-baltistan" label="Virsa Baltistan">
                 <OptimizedImage
@@ -430,6 +343,17 @@ function HospitalityDesktop() {
                   width={843}
                   height={1061}
                   sizes="(min-width: 640px) 44vw, 100vw"
+                />
+              </WorkTile>
+              <WorkTile label="Zhiwaling Hotels, coming soon">
+                <OptimizedImage
+                  src={`${IMG}/zhiwaling-tile.jpg`}
+                  alt="Zhiwaling Hotels, with a Michelin Guide 2026 badge. Coming soon."
+                  width={843}
+                  height={1057}
+                  sizes="(min-width: 640px) 44vw, 100vw"
+                  // Keeps the Michelin badge in view on the narrower side tile.
+                  className="object-[8%_50%]"
                 />
               </WorkTile>
               <WorkTile href="/work/lahe-life" label="Lahé Life">
@@ -448,10 +372,27 @@ function HospitalityDesktop() {
                   <span className="block">Life</span>
                 </span>
               </WorkTile>
+              <WorkTile href="/work/haveli-dharampura" label="Haveli Dharampura">
+                <OptimizedImage
+                  src={`${IMG}/3.png`}
+                  alt="Multi-storey courtyard with carved wooden arches and stained-glass doors"
+                  width={494}
+                  height={741}
+                  sizes="(min-width: 640px) 44vw, 100vw"
+                />
+                {/* Figma (110, 6504) w219 on the tile; 50px type on a 494px tile = 10.12cqw. */}
+                <span
+                  aria-hidden
+                  className="font-cormorant absolute top-[66.8%] left-[22.27%] w-[44.33%] text-center text-[10.12cqw] leading-[8.3cqw] font-normal tracking-[-0.06em] text-[#f8f7f2]"
+                >
+                  <span className="block">Haveli</span>
+                  <span className="block">Dharampura</span>
+                </span>
+              </WorkTile>
             </WorkCarousel>
           </div>
           <p
-            className="font-helvetica-ui text-sage mx-auto mt-16 max-w-2xl text-center text-[0.9375rem] leading-[1.6] tracking-[0.02em] opacity-[0.79] xl:absolute xl:top-(--y) xl:left-(--x) xl:m-0 xl:mt-0 xl:w-(--w) xl:max-w-none xl:text-[length:calc(22*var(--u))] xl:leading-[calc(25*var(--u))]"
+            className="font-helvetica-ui text-sage mx-auto mt-16 max-w-2xl text-center text-[0.9375rem] leading-[1.6] tracking-[0.02em] opacity-85 xl:absolute xl:top-(--y) xl:left-(--x) xl:m-0 xl:mt-0 xl:w-(--w) xl:max-w-none xl:text-[length:calc(22*var(--u))] xl:leading-[calc(25*var(--u))]"
             style={at(479, 7125, 963)}
           >
             <Line>
@@ -473,7 +414,7 @@ function HospitalityDesktop() {
         <section className="px-6 py-16 md:px-12 md:py-24 xl:p-0">
           <h2
             className="font-cormorant text-center text-[2.75rem] leading-[1.05] font-normal tracking-[-0.06em] text-[#7d7062] md:text-[3.5rem] xl:absolute xl:top-(--y) xl:left-(--x) xl:m-0 xl:w-(--w) xl:text-[length:calc(90.7*var(--u))] xl:leading-[calc(95*var(--u))]"
-            style={at(416, 7360, 1088)}
+            style={at(416, 7379, 1088)}
           >
             Write to Us
           </h2>
@@ -483,7 +424,7 @@ function HospitalityDesktop() {
                 959px) with the cycling script and the brand marks laid over it. */}
             <div
               className="relative aspect-[959/903] w-full overflow-hidden xl:absolute xl:top-(--y) xl:left-(--x) xl:m-0 xl:w-(--w) [&>img]:h-full [&>img]:w-full [&>img]:object-cover"
-              style={at(961, 7615, 959)}
+              style={at(961, 7566, 959)}
             >
               <OptimizedImage
                 src={`${IMG}/6.png`}
@@ -513,11 +454,9 @@ function HospitalityDesktop() {
 }
 
 /*
-  Figma: AJC Hospitality mobile frame, 390 x 5149. Flow layout so the READ MORE
-  stages and the What We Do tabs push the page down; margins are measured from
-  the PNG (1 design px = var(--u)). Not drawn in the frame: the third "Who We
-  Are" column (omitted here) and the portrait photo of two monks beside the
-  copy (the closest asset, the hero's hands, is cropped in its place).
+  Figma: AJC Hospitality mobile frame (updated node 4495:675), 390 wide. Flow
+  layout so the READ MORE stages and the What We Do tabs push the page down;
+  1 design px = var(--u).
 */
 function HospitalityMobile() {
   return (
@@ -532,9 +471,13 @@ function HospitalityMobile() {
           sizes="100vw"
           className="h-full w-full object-cover object-[36%_50%]"
         />
-        <div className="absolute" style={{ left: u(90), top: u(579), width: u(214) }}>
-          <HospitalityLockup />
-        </div>
+        <h1
+          className="absolute m-0 text-[#f8f7f2]"
+          style={{ left: u(90), top: u(581), width: u(214) }}
+        >
+          <span className="sr-only">AJC Hospitality</span>
+          <AjcHospitalityLogo className="block w-full" />
+        </h1>
         <p
           className="font-helvetica-ui absolute inset-x-0 text-center tracking-[0.04em] text-[#f8f7f2] uppercase"
           style={{ top: u(646), fontSize: u(11.5), lineHeight: u(17) }}
@@ -554,108 +497,64 @@ function HospitalityMobile() {
           <span>Europe</span>
         </p>
       </section>
-      {/* Who We Are */}
-      <section className="relative w-full" style={{ height: u(750) }}>
-        <h2
-          className="font-cormorant text-taupe absolute font-normal tracking-[-0.06em]"
-          style={{ left: u(50), top: u(52), fontSize: u(40), lineHeight: u(48) }}
-        >
-          Who We Are
-        </h2>
-        <div
-          className="absolute overflow-hidden"
-          style={{ left: u(67), top: u(153), width: u(116), height: u(348) }}
-        >
-          <OptimizedImage
-            src={`${IMG}/1.png`}
-            alt="Hands holding a curved stick beside a brass bowl"
-            width={1920}
-            height={905}
-            sizes="50vw"
-            className="h-full w-full object-cover object-[21%_50%]"
-          />
+      {/* Who We Are (updated mobile frame): copy, picture beside copy, copy. */}
+      <h2
+        className="font-cormorant text-taupe font-normal tracking-[-0.06em]"
+        style={{ marginTop: u(52), marginLeft: u(50), fontSize: u(40), lineHeight: u(48) }}
+      >
+        Who We Are
+      </h2>
+      <div
+        className="font-helvetica-ui text-sage tracking-[0.02em] opacity-85 [&_p+p]:mt-[calc(13*var(--u))]"
+        style={{
+          margin: `${u(39)} ${u(61)} ${u(46)} ${u(64)}`,
+          fontSize: u(11),
+          lineHeight: u(13),
+        }}
+      >
+        <p>AJC has been our way of shaping hotels.</p>
+        <p>
+          We began in 2024 with a foundation in business and strategy, entering the world of
+          hospitality through our first residency in Ladakh.
+        </p>
+        <p>
+          Over one year in the Indian Himalayas, launching a hotel, our hotel, we saw firsthand what
+          identity and cultural fabric can create: one of India’s finest boutique hotels.
+        </p>
+        <div className="flex items-start" style={{ gap: u(26), margin: `${u(26)} 0` }}>
+          <div
+            className="shrink-0 overflow-hidden"
+            style={{ width: u(116), height: u(151), marginTop: u(2) }}
+          >
+            <OptimizedImage
+              src={`${IMG}/what-we-do-1.jpg`}
+              alt="Boat crossing still water at dusk"
+              width={1100}
+              height={1100}
+              sizes="33vw"
+              className="h-full w-full object-cover"
+            />
+          </div>
+          <div>
+            <p>
+              It taught us; what guests feel when they think of a hotel is just as vital as the
+              hotel itself.
+            </p>
+            <p>“It is the human touch, the human story, that people truly travel for.”</p>
+            <p>With that truth, we soon established AJC Hospitality.</p>
+          </div>
         </div>
-        <div
-          className="font-helvetica-ui text-sage absolute tracking-[0.02em] opacity-[0.79] [&_p+p]:mt-[calc(13*var(--u))]"
-          style={{ left: u(208), top: u(152), fontSize: u(11), lineHeight: u(13) }}
-        >
-          <p>
-            AJC has been our way
-            <br />
-            of telling stories.
-          </p>
-          <p>
-            We began in the
-            <br />
-            hospitality industry in
-            <br />
-            2024 with a
-            <br />
-            foundation in
-            <br />
-            corporate business
-            <br />
-            and strategy. For our
-            <br />
-            first hotel launch, we
-            <br />
-            set out for a year-long
-            <br />
-            residency in India’s
-            <br />
-            Himalayan region of
-            <br />
-            Ladakh, marking a
-            <br />
-            decisive pivot and the
-            <br />
-            launch of AJC
-            <br />
-            Hospitality, grounded
-            <br />
-            in a single realisation:
-          </p>
-          <p>
-            “What guests feel
-            <br />
-            when they think of a
-            <br />
-            hotel is just as vital as
-            <br />
-            the hotel itself.”
-          </p>
-          <p>
-            It is the human touch,
-            <br />
-            <strong className="font-bold">the human story</strong>, that
-            <br />
-            people truly travel for.
-          </p>
-        </div>
-        <div
-          className="font-helvetica-ui text-sage absolute tracking-[0.02em] opacity-[0.79] [&_p+p]:mt-[calc(13*var(--u))]"
-          style={{ left: u(69), top: u(541), fontSize: u(11), lineHeight: u(13) }}
-        >
-          <p>
-            We believe small luxury hotels around the world
-            <br />
-            deserve that crucial level of intentionality.
-          </p>
-          <p>
-            When you invest deeply in your narrative rather than
-            <br />
-            selling generic room nights, guests feel invited into a
-            <br />
-            rare cultural fabric from their very first interaction.
-          </p>
-          <p>
-            If your hotel feels like anywhere in the world, and
-            <br />
-            nowhere special, your guests may never return.
-          </p>
-          <p>For this, we enter your journey.</p>
-        </div>
-      </section>
+        <p>
+          We believe small luxury hotels around the world deserve a crucial level of intentionality.
+        </p>
+        <p>
+          When you invest deeply in your narrative rather than selling generic room nights, guests
+          stop comparing on price and begin stepping into a rare cultural world from their very
+          first interaction.
+        </p>
+        <p>If your hotel feels like anywhere else, guests will treat it like everywhere else.</p>
+        <p>For this, we enter your journey.</p>
+      </div>
       {/* What We Do */}
       <h2
         className="font-cormorant text-taupe font-normal tracking-[-0.06em]"
@@ -674,11 +573,11 @@ function HospitalityMobile() {
         <br />
         the commercial engine that
         <br />
-        defines your Average Daily
+        defines the Average Daily
         <br />
         Rate (ADR) and long-term
         <br />
-        asset valuation.
+        asset valuation of hotels.
       </p>
       {/* How We Do It */}
       <section
@@ -728,52 +627,63 @@ function HospitalityMobile() {
       </p>
       <ProcessStage
         title="De-briefing with Core Stories"
-        lines={5}
+        lines={4}
         geometry={{
           x: 209,
           y: 4627,
-          body: { dx: 5, gap: 15, width: 531 },
+          body: { dx: 5, gap: 15, width: 522 },
           more: { dx: 7, gap: 19 },
         }}
         mobile={{ x: 128, mt: 44, dx: 7, bodyGap: 7, moreGap: 2 }}
       >
-        Before any visual or experiential work begins, we unlock the foundational narrative of the
-        property.
-        <br />
-        Through our 4-stage <em>Steel Box</em> debriefing process, we excavate the principal’s
-        original vision, the architectural intent, and the deeper cultural roots of the region to
-        isolate the property’s singular, defensible story.
+        <p>
+          Before any branding or experiential work begins, we uncover the foundational narrative of
+          a hotel.
+        </p>
+        <p>
+          Through our 4-stage <em>Steel Box</em> debriefing process, we understand the founder’s
+          original vision, the architectural intent, and the deeper cultural roots of the region to
+          create a singular, defensible story.
+        </p>
       </ProcessStage>
       <ProcessStage
         title="Identity & Experience Design"
-        lines={3}
+        lines={4}
         geometry={{
           x: 214,
           y: 4942,
-          body: { dx: 0, gap: 15, width: 518 },
-          more: { dx: 2, gap: 49 },
+          body: { dx: 0, gap: 15, width: 500 },
+          more: { dx: 2, gap: 24 },
         }}
         mobile={{ x: 50, mt: 37, dx: 7, bodyGap: 7, moreGap: 8 }}
       >
-        With the residency insights established, we craft the core brand identity, narrative, visual
-        language, culinary framework, and guest journey rituals. We bring together the creative
-        teams of photographers, filmmakers, locals and more, to birth a brand directly from its
-        land.
+        <p>
+          With the residency insights established and our discovery complete, we build the core
+          brand identity, narrative, visual language, experience framework, and guest journey
+          rituals.
+        </p>
+        <p>
+          We bring together photographers, filmmakers, local artisans, and creative partners to
+          shape a brand directly from its land.
+        </p>
       </ProcessStage>
       <ProcessStage
         title="Living Residency & Audit"
-        lines={3}
+        lines={4}
         geometry={{
           x: 1202,
           y: 4631,
-          body: { dx: 0, gap: 11, width: 484 },
-          more: { dx: 7, gap: 44 },
+          body: { dx: 0, gap: 11, width: 522 },
+          more: { dx: 7, gap: 19 },
         }}
         mobile={{ x: 128, mt: 45, dx: 7, bodyGap: 7, moreGap: 4 }}
       >
-        We do not believe in designing luxury from a distance; to build something meaningful in a
-        place, we live on shared land alongside your team and community. We audit the world through
-        a sensory and narrative lens, evaluating every micro-interaction.
+        <p>We do not believe in designing luxury from a distance.</p>
+        <p>
+          To truly know a hotel, we live inside its world. Staying on shared land with your team and
+          community lets us discover the small details that go on to shape an irreplaceable hotel,
+          and where the true guest experience begins.
+        </p>
       </ProcessStage>
       <ProcessStage
         title="Digital Development"
@@ -781,15 +691,19 @@ function HospitalityMobile() {
         geometry={{
           x: 1202,
           y: 4940,
-          body: { dx: 0, gap: 16, width: 465 },
+          body: { dx: 0, gap: 16, width: 513 },
           more: { dx: 7, gap: 25 },
         }}
         mobile={{ x: 50, mt: 63, dx: 7, bodyGap: 7, moreGap: 7 }}
       >
-        We translate the physical atmosphere of the hotel into its flagship digital platform and
-        communication assets. Finally, we establish the PR guidelines, social media setup, and
-        launch strategy required to unveil a hotel to the curated global audience of tastemakers and
-        guests.
+        <p>
+          We translate the physical atmosphere of the hotel into its flagship website and digital
+          presence.
+        </p>
+        <p>
+          Finally, we set up the PR guidelines, social media foundation, and launch strategy needed
+          to introduce the hotel to the right guests and media around the world.
+        </p>
       </ProcessStage>
       {/* Our Work */}
       <h2
@@ -805,56 +719,51 @@ function HospitalityMobile() {
         These are all living archives of our life, in our brands.
       </p>
       {/* The outer tiles overhang the frame, as in the design. */}
-      <div className="relative w-full overflow-hidden" style={{ marginTop: u(47), height: u(226) }}>
-        <Link
-          href="/work/haveli-dharampura"
-          aria-label="Haveli Dharampura"
-          className="absolute block overflow-hidden"
-          style={{ left: u(-19), top: u(28), width: u(117), height: u(175) }}
-        >
-          <OptimizedImage
-            src={`${IMG}/3.png`}
-            alt="Multi-storey courtyard with carved wooden arches and stained-glass doors"
-            width={494}
-            height={741}
-            sizes="30vw"
-            className="h-full w-full object-cover"
-          />
-        </Link>
-        <Link
-          href="/work/virsa-baltistan"
-          aria-label="Virsa Baltistan"
-          className="absolute block overflow-hidden"
-          style={{ left: u(105), top: 0, width: u(180), height: u(226) }}
-        >
-          <OptimizedImage
-            src={`${IMG}/4.png`}
-            alt="A stone-paved veranda between two open wooden doors, with mountains beyond"
-            width={843}
-            height={1061}
-            sizes="50vw"
-            className="h-full w-full object-cover"
-          />
-        </Link>
-        <Link
-          href="/work/lahe-life"
-          aria-label="Lahé Life"
-          className="absolute block overflow-hidden"
-          style={{ left: u(291), top: u(28), width: u(117), height: u(175) }}
-        >
-          <OptimizedImage
-            src={`${IMG}/5.png`}
-            alt="A cargo ship on grey water, seen through a dark window frame"
-            width={493}
-            height={741}
-            sizes="30vw"
-            className="h-full w-full object-cover"
-          />
-        </Link>
+      <div style={{ marginTop: u(47) }}>
+        <WorkCarousel mobile>
+          <WorkTile href="/work/virsa-baltistan" label="Virsa Baltistan">
+            <OptimizedImage
+              src={`${IMG}/4.png`}
+              alt="A stone-paved veranda between two open wooden doors, with mountains beyond"
+              width={843}
+              height={1061}
+              sizes="50vw"
+            />
+          </WorkTile>
+          <WorkTile label="Zhiwaling Hotels, coming soon">
+            <OptimizedImage
+              src={`${IMG}/zhiwaling-tile.jpg`}
+              alt="Zhiwaling Hotels, with a Michelin Guide 2026 badge. Coming soon."
+              width={843}
+              height={1057}
+              sizes="50vw"
+              // Keeps the Michelin badge in view on the narrower side tile.
+              className="object-[8%_50%]"
+            />
+          </WorkTile>
+          <WorkTile href="/work/lahe-life" label="Lahé Life">
+            <OptimizedImage
+              src={`${IMG}/5.png`}
+              alt="A cargo ship on grey water, seen through a dark window frame"
+              width={493}
+              height={741}
+              sizes="30vw"
+            />
+          </WorkTile>
+          <WorkTile href="/work/haveli-dharampura" label="Haveli Dharampura">
+            <OptimizedImage
+              src={`${IMG}/3.png`}
+              alt="Multi-storey courtyard with carved wooden arches and stained-glass doors"
+              width={494}
+              height={741}
+              sizes="30vw"
+            />
+          </WorkTile>
+        </WorkCarousel>
       </div>
       <p
-        className="font-helvetica-ui text-sage mx-auto text-center tracking-[0.02em] opacity-[0.79]"
-        style={{ marginTop: u(47), fontSize: u(9), lineHeight: u(10) }}
+        className="font-helvetica-ui text-sage mx-auto text-center tracking-[0.02em] opacity-85"
+        style={{ marginTop: u(47), fontSize: u(11), lineHeight: u(13) }}
       >
         A key insight that drives our approach at AJC is the
         <br />

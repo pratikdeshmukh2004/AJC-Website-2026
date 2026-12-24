@@ -10,7 +10,7 @@ import { assetPath, u } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "AJC is a creative consultancy shaped by stories, spaces, cultures, and the subtle art of observation.",
+    "AJC is a creative consultancy shaped by human stories, cultures, and the subtle art of observation.",
 };
 
 // String srcs are not basePath-prefixed by next/image, so prefix them here
@@ -105,9 +105,10 @@ function AboutDesktop() {
           />
         </div>
         {/* Intro lead — Cormorant 47 / 48 / -1%, centred */}
-        <div className="font-cormorant absolute top-[calc(1225*var(--u))] left-1/2 w-[calc(610*var(--u))] -translate-x-1/2 text-center text-[length:calc(47*var(--u))] leading-[calc(48*var(--u))] font-normal tracking-[-0.01em] text-[#8b7f73]">
+        <div className="font-cormorant absolute top-[calc(1225*var(--u))] left-1/2 w-[calc(610*var(--u))] -translate-x-1/2 text-center text-[length:calc(47*var(--u))] leading-[calc(48*var(--u))] font-normal tracking-[-0.01em] whitespace-nowrap text-[#8b7f73]">
           <p>AJC is a creative consultancy</p>
-          <p>shaped by stories, spaces, cultures, and the subtle art of observation.</p>
+          <p>shaped by human stories, cultures,</p>
+          <p>and the subtle art of observation.</p>
         </div>
         {/* Portrait (310x322 square, centred) */}
         <div className="absolute top-[calc(1490*var(--u))] left-1/2 h-[calc(322*var(--u))] w-[calc(310*var(--u))] -translate-x-1/2 overflow-hidden [&_img]:h-full [&_img]:w-full [&_img]:object-cover">
@@ -120,39 +121,43 @@ function AboutDesktop() {
         </div>
         {/* Left body — Helvetica 22 / 24 / +2%, 79%; Figma line breaks pinned with <br/> */}
         <p className="font-helvetica-regular absolute top-[calc(1985*var(--u))] left-[calc(239*var(--u))] w-[calc(430*var(--u))] text-[length:calc(22*var(--u))] leading-[calc(24*var(--u))] tracking-[0.02em] text-[#8b7f73] opacity-[0.79]">
-          It is where the past and the present
+          It is where we believe luxury is nothing
           <br />
-          cross over in a modern-day India-Asia,
+          but a life well lived. In this world, brand
           <br />
-          where our lens turns toward the
+          equity works like a circular economy:
           <br />
-          overlooked.. the quiet details,
+          the same people who travel also book
           <br />
-          the folklore of regions, the threads
+          hotels, they dine, they dress, and they
           <br />
-          where history and heritage meet.
+          seek discretion across their living and
+          <br />
+          being.
         </p>
-        {/* Right quote — Figma line breaks pinned with <br/> */}
+        {/* Right body — Figma line breaks pinned with <br/> */}
         <p className="font-helvetica-regular absolute top-[calc(1990*var(--u))] left-[calc(768*var(--u))] w-[calc(420*var(--u))] text-[length:calc(22*var(--u))] leading-[calc(24*var(--u))] tracking-[0.02em] text-[#8b7f73] opacity-[0.79]">
-          &ldquo;In each project, we linger on the
+          So our practice is multidisciplinary.
           <br />
-          silhouettes that define a brand, the
+          We build brands in lifestyle, fashion,
           <br />
-          stories etched in its people,and the
+          F&amp;B, hospitality, and more, with
           <br />
-          alchemy that happens when creativity
+          strategy, story, and every identity
           <br />
-          meets cultural depth.&rdquo;
+          shaped by our intentional eye.
         </p>
         {/* Right closing — Figma line breaks pinned with <br/> */}
         <p className="font-helvetica-regular absolute top-[calc(2165*var(--u))] left-[calc(768*var(--u))] w-[calc(400*var(--u))] text-[length:calc(22*var(--u))] leading-[calc(24*var(--u))] tracking-[0.02em] text-[#8b7f73] opacity-[0.79]">
-          The result is more than design…
+          Our ground is the past and present
           <br />
-          it is an invitation into a world where
+          of India, the rich culture and folklore
           <br />
-          strategy is steeped in story, and
+          of Asia. Nothing we build is invented
           <br />
-          every identity is shaped by our eye.
+          from scratch; it is borrowed from a
+          <br />
+          history that has been ever present.
         </p>
       </div>
 
@@ -593,7 +598,7 @@ function AboutMobile() {
         >
           AJC is a creative consultancy
           <br />
-          shaped by stories, spaces, cultures,
+          shaped by human stories, cultures,
           <br />
           and the subtle art of observation.
         </p>
@@ -620,23 +625,25 @@ function AboutMobile() {
             letterSpacing: "0.005em",
           }}
         >
-          It is where the past and
+          It is where we believe
           <br />
-          the present cross over in
+          luxury is nothing but a
           <br />
-          a modern-day India-Asia,
+          life well lived. In this
           <br />
-          where our lens turns
+          world, brand equity works
           <br />
-          toward the overlooked..
+          like a circular economy:
           <br />
-          the quiet details, the
+          the same people who
           <br />
-          folklore of regions, the
+          travel also book hotels,
           <br />
-          threads where history
+          they dine, they dress, and
           <br />
-          and heritage meet.
+          they seek discretion across
+          <br />
+          their living and being.
         </p>
         <p
           className="font-helvetica-regular absolute tracking-[0.02em] text-[#8b7f73] opacity-[0.79]"
@@ -649,13 +656,13 @@ function AboutMobile() {
             letterSpacing: "0.005em",
           }}
         >
-          &ldquo;In each project, we linger on the silhouettes that
+          So our practice is multidisciplinary. We build brands
           <br />
-          define a brand, the stories etched in its people,
+          in lifestyle, fashion, F&amp;B, hospitality, and more,
           <br />
-          and the alchemy that happens when creativity
+          with strategy, story, and every identity shaped by
           <br />
-          meets cultural depth.&rdquo;
+          our intentional eye.
         </p>
         <p
           className="font-helvetica-regular absolute tracking-[0.02em] text-[#8b7f73] opacity-[0.79]"
@@ -668,11 +675,13 @@ function AboutMobile() {
             letterSpacing: "0.005em",
           }}
         >
-          The result is more than design…it is an invitation
+          Our ground is the past and present of India, the rich
           <br />
-          into a world where strategy is steeped in story, and
+          culture and folklore of Asia. Nothing we build is
           <br />
-          every identity is shaped by our eye.
+          invented from scratch; it is borrowed from a history
+          <br />
+          that has been ever present.
         </p>
       </div>
       {/* Band track: the stage pins while scrolling drives the dots into a row, then

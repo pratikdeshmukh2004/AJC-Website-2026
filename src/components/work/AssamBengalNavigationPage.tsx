@@ -37,13 +37,16 @@ import { assetPath, cn, place, u, type FrameBox } from "@/lib/utils";
 const IMG = assetPath("/images/projects/assam-bengal-navigation");
 const VID = assetPath("/videos/assam-bengal-navigation");
 
-// Project films (from the AJC asset drop). Each has a poster frame so the
-// carousel visibly changes as you step through with the arrows. 8-1 plays in
-// the portrait panel only; the carousel leaves it out so the same film is not
-// shown in two panels.
+// Project films (from the AJC asset drop). Each has a cover so the carousel
+// visibly changes as you step through with the arrows. The client's fourth
+// film (8-3) was not in the drop: add it to FILMS when it arrives.
 type Film = { src: string; poster: string };
-const PORTRAIT_FILM: Film = { src: `${VID}/8-1.mp4`, poster: `${VID}/poster-8-1.jpg` };
+/** After the opening text: life on the river, with the client's cover photo. */
+const RIVER_FILM: Film = { src: `${VID}/8-4.mp4`, poster: `${VID}/poster-river.jpg` };
+/** In The River Cruise Spaces: life aboard, the film this barman photo is from. */
+const ABOARD_FILM: Film = { src: `${VID}/8-1.mp4`, poster: `${VID}/poster-bar.jpg` };
 const FILMS: Film[] = [
+  { src: `${VID}/8-1.mp4`, poster: `${VID}/poster-8-1.jpg` },
   { src: `${VID}/8-2.mp4`, poster: `${VID}/poster-8-2.jpg` },
   { src: `${VID}/8-4.mp4`, poster: `${VID}/poster-8-4.jpg` },
 ];
@@ -269,25 +272,21 @@ export function AssamBengalNavigationPage() {
           } as CSSProperties
         }
       >
-        {/* ============ HERO ============
-            Desktop stacks two fills; the second (the storks) covers the first
-            completely, so it is the hero on both layouts and the first is
-            drawn on desktop only. */}
+        {/* ============ HERO ============ (its own crop of the photo in each frame) */}
         <Pic
-          src="img461Ff345C41Bffd3Be4D10F9926B9Eff1.png"
-          alt=""
-          d={{ x: -21, y: -22, w: 1941, h: 1086 }}
-          m={{ x: 0, y: -22, w: 390, h: 722 }}
-          imgClassName="xl:top-[-16.29%] xl:left-[-0.01%] xl:h-[143%] xl:w-[100.01%] xl:object-fill"
+          src="cover.jpg"
+          alt="A man bathing in the river at sunrise, seen from behind"
+          d={{ x: 0, y: 0, w: 1920, h: 1064 }}
+          m={{ x: 0, y: 0, w: 390, h: 700 }}
           className="max-xl:hidden"
           priority
         />
         <Pic
-          src="img461Ff345C41Bffd3Be4D10F9926B9Eff2.png"
-          alt="A flock of storks on a grassy bank of the river"
-          d={{ x: -21, y: -22, w: 1941, h: 1086 }}
-          m={{ x: 0, y: -22, w: 390, h: 722 }}
-          imgClassName="xl:top-[-14.83%] xl:left-0 xl:h-[119.02%] xl:w-full xl:object-fill"
+          src="cover-mobile.jpg"
+          alt="A man bathing in the river at sunrise, seen from behind"
+          d={{ x: 0, y: 0, w: 1920, h: 1064 }}
+          m={{ x: 0, y: 0, w: 390, h: 700 }}
+          className="xl:hidden"
           priority
         />
         <p className="font-helvetica absolute top-[calc(526*var(--u))] left-[calc(75*var(--u))] hidden w-[calc(348*var(--u))] text-[length:calc(28*var(--u))] font-bold tracking-[calc(0.56*var(--u))] text-white uppercase opacity-80 xl:block">
@@ -302,7 +301,7 @@ export function AssamBengalNavigationPage() {
           Assam Bengal Navigation
         </Heading>
         <div
-          className="font-helvetica-regular text-taupe absolute top-(--my) left-(--mx) w-(--mw) text-[length:calc(12*var(--u))] leading-[calc(14*var(--u))] tracking-[0.02em] uppercase opacity-80 xl:top-(--y) xl:left-(--x) xl:w-(--w) xl:text-[length:calc(28*var(--u))] xl:leading-[0.9976] xl:tracking-[calc(0.56*var(--u))]"
+          className="font-helvetica-regular text-taupe absolute top-(--my) left-(--mx) w-(--mw) text-[length:calc(12*var(--u))] leading-[calc(19*var(--u))] tracking-[0.02em] uppercase opacity-80 xl:top-(--y) xl:left-(--x) xl:w-(--w) xl:text-[length:calc(28*var(--u))] xl:leading-[calc(32*var(--u))] xl:tracking-[calc(0.56*var(--u))]"
           style={place({ x: 108, y: 1438, w: 523 }, { x: 55, y: 896, w: 227 })}
         >
           <p>Creative Direction</p>
@@ -328,7 +327,7 @@ export function AssamBengalNavigationPage() {
         >
           {/* Portrait film — plays inline. */}
           <InlineFilm
-            film={PORTRAIT_FILM}
+            film={RIVER_FILM}
             className="top-[calc(1271*var(--u))] left-[calc(127*var(--u))] h-[calc(245*var(--u))] w-[calc(137*var(--u))] xl:top-[calc(1937*var(--u))] xl:left-[calc(719*var(--u))] xl:h-[calc(859*var(--u))] xl:w-[calc(481*var(--u))]"
             label="Play the Assam Bengal Navigation film"
           />
@@ -602,12 +601,10 @@ export function AssamBengalNavigationPage() {
               d={{ x: 269, y: 19044, w: 1376, h: 917 }}
               m={{ x: -7, y: 6532, w: 401, h: 268 }}
             />
-            <Pic
-              src="imgA7R084861.png"
-              alt="Cruise space"
-              d={{ x: 711, y: 20236, w: 494, h: 841 }}
-              m={{ x: 107, y: 6917, w: 176, h: 263 }}
-              imgClassName="xl:top-0 xl:left-[-0.01%] xl:h-[108.01%] xl:w-[122.69%] xl:object-fill"
+            <InlineFilm
+              film={ABOARD_FILM}
+              className="top-[calc(6917*var(--u))] left-[calc(107*var(--u))] h-[calc(263*var(--u))] w-[calc(176*var(--u))] xl:top-[calc(20236*var(--u))] xl:left-[calc(711*var(--u))] xl:h-[calc(841*var(--u))] xl:w-[calc(494*var(--u))]"
+              label="Play the film of life aboard the ABN Rajmahal"
             />
             <Pic
               src="imgA7R084482.png"

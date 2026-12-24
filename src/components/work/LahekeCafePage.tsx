@@ -20,8 +20,7 @@ import etHospitalityWorld from "../../../public/images/press/et-hospitality-worl
 
   Images are the Figma layer exports, already cropped to their Figma boxes.
   Not exported yet (so not drawn): the hornbill mark over the coasters (Vector
-  2823:1711) and the "vivek-kumar" photo of the closing band. The four swatch
-  colours are sampled from the brand artwork until the Figma fills are confirmed.
+  2823:1711). The four swatch colours are sampled from the brand artwork until the Figma fills are confirmed.
 */
 
 // String srcs are not basePath-prefixed by next/image, so prefix them here
@@ -94,8 +93,9 @@ export function LahekeCafePage() {
           <h1 className="font-cormorant text-taupe absolute top-[calc(1231*var(--u))] left-[calc(109*var(--u))] w-[calc(868*var(--u))] text-[length:calc(97*var(--u))] leading-[calc(76*var(--u))] tracking-[calc(-5.82*var(--u))]">
             Laheké Cafe
           </h1>
-          <div className="font-helvetica-regular text-taupe absolute top-[calc(1434*var(--u))] left-[calc(109*var(--u))] w-[calc(523*var(--u))] text-[length:calc(28*var(--u))] leading-[calc(42*var(--u))] tracking-[calc(0.56*var(--u))] uppercase opacity-80">
-            <p>Brand Identity Narrative</p>
+          <div className="font-helvetica-regular text-taupe absolute top-[calc(1434*var(--u))] left-[calc(109*var(--u))] w-[calc(523*var(--u))] text-[length:calc(28*var(--u))] leading-[calc(32*var(--u))] tracking-[calc(0.56*var(--u))] uppercase opacity-80">
+            <p>Brand Identity</p>
+            <p>Brand Narrative</p>
             <p>Communication Design</p>
             <p>Packaging design</p>
           </div>
@@ -261,14 +261,12 @@ export function LahekeCafePage() {
           />
 
           {/* ============ GENTLE . SLOW . ROOTED band ============ */}
-          {/* Figma "lane-gore ... 2" (same photo, 1080 tall); the "vivek-kumar" photo
-            layered over it is not exported yet. */}
           <Pic
-            src="hornbill.png"
-            alt=""
+            src="misty-hills.jpg"
+            alt="Mist drifting over a tea-covered hillside, in black and white"
             width={1920}
-            height={1377}
-            className="top-[calc(11165*var(--u))] left-0 h-[calc(1080*var(--u))] w-[calc(1920*var(--u))]"
+            height={1039}
+            className="top-[calc(11305*var(--u))] left-0 h-[calc(1039*var(--u))] w-[calc(1920*var(--u))]"
           />
           <p className="font-cormorant absolute top-[calc(11800*var(--u))] left-[calc(546*var(--u))] w-[calc(827*var(--u))] text-center text-[length:calc(80*var(--u))] leading-[calc(76*var(--u))] tracking-[calc(-4.8*var(--u))] text-white">
             Gentle . Slow . Rooted
@@ -340,9 +338,7 @@ export function LahekeCafePage() {
 
 /*
   Mobile frame (under md), Figma "laheke" 390 x 5946. `--u` = 1 mobile design px,
-  so every coordinate below is read off the 390px PNG. Not exported yet and so
-  not drawn: the misty-hills photo of the closing band (the hornbill photo
-  stands in, as on desktop).
+  so every coordinate below is read off the 390px PNG.
 */
 function LahekeMobile({ expanded, onToggle }: { expanded: boolean; onToggle: () => void }) {
   return (
@@ -370,8 +366,9 @@ function LahekeMobile({ expanded, onToggle }: { expanded: boolean; onToggle: () 
         <h1 className="font-cormorant text-taupe absolute top-[calc(787*var(--u))] left-[calc(49*var(--u))] w-[calc(300*var(--u))] text-[length:calc(45*var(--u))] leading-[calc(76*var(--u))] tracking-[-0.06em]">
           Laheké Cafe
         </h1>
-        <div className="font-helvetica-regular text-taupe absolute top-[calc(875*var(--u))] left-[calc(55*var(--u))] w-[calc(160*var(--u))] text-[length:calc(12*var(--u))] leading-[calc(14*var(--u))] tracking-[0.02em] uppercase opacity-80">
-          <p>Brand Identity Narrative</p>
+        <div className="font-helvetica-regular text-taupe absolute top-[calc(875*var(--u))] left-[calc(55*var(--u))] w-[calc(200*var(--u))] text-[length:calc(12*var(--u))] leading-[calc(19*var(--u))] tracking-[0.02em] uppercase opacity-80">
+          <p>Brand Identity</p>
+          <p>Brand Narrative</p>
           <p>Communication Design</p>
           <p>Packaging design</p>
         </div>
@@ -572,12 +569,14 @@ function LahekeMobile({ expanded, onToggle }: { expanded: boolean; onToggle: () 
 
         {/* ============ GENTLE . SLOW . ROOTED band ============ */}
         <Pic
-          src="hornbill.png"
-          alt=""
+          src="misty-hills.jpg"
+          alt="Mist drifting over a tea-covered hillside, in black and white"
           width={1920}
-          height={1377}
-          sizes="100vw"
+          height={1039}
+          // Shown at the band's 666px height, so far wider than the screen.
+          sizes="320vw"
           className="top-[calc(4608*var(--u))] left-0 h-[calc(666*var(--u))] w-full"
+          imgClassName="object-[57%_50%] brightness-[0.83]"
         />
         <p className="font-cormorant absolute top-[calc(4917*var(--u))] left-[calc(4*var(--u))] w-full text-center text-[length:calc(24*var(--u))] leading-[calc(76*var(--u))] tracking-[-0.06em] text-white">
           Gentle . Slow . Rooted

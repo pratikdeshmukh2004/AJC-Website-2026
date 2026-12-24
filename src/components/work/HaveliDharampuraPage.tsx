@@ -6,7 +6,7 @@ import Link from "next/link";
 import { ReadMoreCopy, useExpandReflow } from "@/components/work/ReadMoreCopy";
 import { VirsaFilmPlayer } from "@/components/work/VirsaFilmPlayer";
 import { VirsaSlideCarousel } from "@/components/work/VirsaSlideCarousel";
-import { assetPath, cn, place, u, type FrameBox } from "@/lib/utils";
+import { assetPath, at, cn, place, u, type FrameBox } from "@/lib/utils";
 
 /*
   Haveli Dharampura — project page for AJC-17, from two Figma frames:
@@ -219,7 +219,7 @@ export function HaveliDharampuraPage() {
           Dharampura
         </Heading>
         <div
-          className="font-helvetica-regular absolute top-(--my) left-(--mx) w-(--mw) text-[length:calc(12*var(--u))] leading-[1.56] tracking-[calc(0.24*var(--u))] text-[#7d7062] uppercase opacity-60 xl:top-(--y) xl:left-(--x) xl:w-(--w) xl:text-[length:calc(28*var(--u))] xl:leading-[0.9976] xl:tracking-[calc(0.56*var(--u))] xl:opacity-80"
+          className="font-helvetica-regular absolute top-(--my) left-(--mx) w-(--mw) text-[length:calc(12*var(--u))] leading-[1.56] tracking-[calc(0.24*var(--u))] text-[#7d7062] uppercase opacity-60 xl:top-(--y) xl:left-(--x) xl:w-(--w) xl:text-[length:calc(28*var(--u))] xl:leading-[calc(32*var(--u))] xl:tracking-[calc(0.56*var(--u))] xl:opacity-80"
           style={place({ x: 100, y: 1437, w: 523 }, { x: 55, y: 900, w: 227 })}
         >
           <p>Creative Direction</p>
@@ -378,48 +378,52 @@ export function HaveliDharampuraPage() {
               ]}
             />
 
-            {/* Shaam & Champagne — right-aligned beside the slider on mobile */}
-            <h3
-              className="font-cormorant absolute top-(--my) left-(--mx) w-(--mw) text-right text-[length:calc(25*var(--u))] leading-[calc(24*var(--u))] tracking-[calc(-1.5*var(--u))] text-[#7d7062] xl:top-(--y) xl:left-(--x) xl:w-(--w) xl:text-left xl:text-[length:calc(50*var(--u))] xl:leading-[calc(76*var(--u))] xl:tracking-[calc(-3*var(--u))]"
-              style={place({ x: 1000, y: 8690, w: 642 }, { x: 194, y: 3228, w: 159 })}
-            >
-              {cocktail === 0 && <>Shaam &amp; Champagne</>}
-              {cocktail === 1 && <>Lal Quila</>}
-              {cocktail === 2 && <>Journey Of A Drink In Old Delhi</>}
-              {cocktail === 3 && <>A City In Motion</>}
-              {cocktail === 4 && <>Kesari In The Courtyard</>}
-              {cocktail === 5 && <>Stir of the Gin</>}
-              {cocktail === 6 && <>The Haveli Wine</>}
-              {cocktail === 7 && <>Indian Summer</>}
-            </h3>
-            <p
-              className="font-helvetica-regular absolute top-(--my) left-(--mx) w-(--mw) text-right text-[length:calc(10*var(--u))] leading-[normal] tracking-[calc(0.2*var(--u))] text-[#9b9484] xl:top-(--y) xl:left-(--x) xl:w-(--w) xl:text-left xl:text-[length:calc(20*var(--u))] xl:leading-[1.25] xl:tracking-[calc(0.4*var(--u))]"
-              style={place({ x: 1000, y: 8788, w: 668 }, { x: 216, y: 3318, w: 137 })}
-            >
-              {cocktail === 0 && (
-                <>
-                  A bottle rests in its bucket, flanked by fluted glasses catching the last light of
-                  day. On the balcony of a 200-year-old haveli, champagne meets the stillness of Old
-                  Delhi&rsquo;s grey alleys, where it is now often poured. A solemn staff member
-                  stands by — upright, composed, embodying the quiet tension between heritage and
-                  hedonism, service and celebration.
-                </>
-              )}
-              {cocktail === 1 &&
-                "Captured under the warm Delhi sun, this image uses a mirror reflection to frame Lal Quila, a cocktail that channels the spirit of the Red Fort itself. The photography plays with light and symmetry, echoing the fort’s intricate architecture while highlighting the drink’s vibrant presence."}
-              {cocktail === 2 &&
-                "A glass of whisky stands quietly outside a breakfast shop that feels older than memory, its faded walls holding stories of countless mornings. In the background, a vintage-style menu board lingers in soft blur, hinting at decades of servings. This is a drink far from its expected setting, yet right at home, tracing the Old Delhi’s streets."}
-              {cocktail === 3 &&
-                "A smooth whisky rests firmly in hand, poised amid the vibrant pulse of the street. Behind, a rickshaw blurs past, capturing the relentless rhythm of Old Delhi’s ever-moving mosaic. This frame freezes a moment where calm indulgence meets the city’s ceaseless flow. It reflects a city that keeps moving and a haveli that feels paused in time."}
-              {cocktail === 4 &&
-                "A pour of saffron and sparkling wine, Kesari is served in a vintage glass, with a crisp cheese cracker resting on its side. Saffron, once prized in Mughal courts, returns not in a feast, but in a flute, reframed as an afternoon indulgence. Shot in the haveli’s inner courtyard, the drink becomes a quiet nod to the gatherings that once filled this space."}
-              {cocktail === 5 &&
-                "Styled with timeworn brass antiques and an elegant glass decanter, this gin and tonic comes to life in the quiet theatre of the haveli. Caught mid-stir, the drink captures a moment in motion, the liquid glinting as it swirls. Behind it, the haveli’s iconic green balcony and 3 arches stand in symmetry — framing the scene in history, and turning a simple pour into a portrait."}
-              {cocktail === 6 &&
-                "Framed by the haveli’s intricate jharokhas, the light danced softly across the glass, casting shadows. The top floor of the haveli stood proudly in the background, whispering stories of the past, while the sky above, though teasingly meant to catch pigeons — held only quiet stillness. The haveli wine, that smelled divine, was poured into a vintage Nick & Nora glass, repurposed elegantly as a flute."}
-              {cocktail === 7 &&
-                "Rimmed with Khari Baoli’s red chili and pink salt, Indian Summer is served in a sleek coupe glass, a bold reflection of the season’s heat. Nearby, small mango slices sprinkled with spice rest on a plate — a nostalgic nod to the simple pleasures of an Indian summer."}
-            </p>
+            {/* Cocktail name and copy. Mobile: right-aligned beside the slider, at the
+                frame's positions. Desktop: stacked so the last line always sits on
+                the photo's base (y8903), however long the slide's copy is. */}
+            <div className="contents xl:absolute xl:top-[calc(8903*var(--u))] xl:left-[calc(1000*var(--u))] xl:block xl:w-[calc(668*var(--u))] xl:-translate-y-full">
+              <h3
+                className="font-cormorant absolute top-(--y) left-(--x) w-(--w) text-right text-[length:calc(25*var(--u))] leading-[calc(24*var(--u))] tracking-[calc(-1.5*var(--u))] text-[#7d7062] xl:static xl:w-auto xl:text-left xl:text-[length:calc(50*var(--u))] xl:leading-[calc(76*var(--u))] xl:tracking-[calc(-3*var(--u))]"
+                style={at(194, 3228, 159)}
+              >
+                {cocktail === 0 && <>Shaam &amp; Champagne</>}
+                {cocktail === 1 && <>Lal Quila</>}
+                {cocktail === 2 && <>Journey Of A Drink In Old Delhi</>}
+                {cocktail === 3 && <>A City In Motion</>}
+                {cocktail === 4 && <>Kesari In The Courtyard</>}
+                {cocktail === 5 && <>Stir of the Gin</>}
+                {cocktail === 6 && <>The Haveli Wine</>}
+                {cocktail === 7 && <>Indian Summer</>}
+              </h3>
+              <p
+                className="font-helvetica-regular absolute top-(--y) left-(--x) w-(--w) text-right text-[length:calc(10*var(--u))] leading-[normal] tracking-[calc(0.2*var(--u))] text-[#9b9484] xl:static xl:mt-[calc(22*var(--u))] xl:w-auto xl:text-left xl:text-[length:calc(20*var(--u))] xl:leading-[1.15] xl:tracking-[calc(0.4*var(--u))]"
+                style={at(216, 3318, 137)}
+              >
+                {cocktail === 0 && (
+                  <>
+                    A bottle rests in its bucket, flanked by fluted glasses catching the last light
+                    of day. On the balcony of a 200-year-old haveli, champagne meets the stillness
+                    of Old Delhi&rsquo;s grey alleys, where it is now often poured. A solemn staff
+                    member stands by — upright, composed, embodying the quiet tension between
+                    heritage and hedonism, service and celebration.
+                  </>
+                )}
+                {cocktail === 1 &&
+                  "Captured under the warm Delhi sun, this image uses a mirror reflection to frame Lal Quila, a cocktail that channels the spirit of the Red Fort itself. The photography plays with light and symmetry, echoing the fort’s intricate architecture while highlighting the drink’s vibrant presence."}
+                {cocktail === 2 &&
+                  "A glass of whisky stands quietly outside a breakfast shop that feels older than memory, its faded walls holding stories of countless mornings. In the background, a vintage-style menu board lingers in soft blur, hinting at decades of servings. This is a drink far from its expected setting, yet right at home, tracing the Old Delhi’s streets."}
+                {cocktail === 3 &&
+                  "A smooth whisky rests firmly in hand, poised amid the vibrant pulse of the street. Behind, a rickshaw blurs past, capturing the relentless rhythm of Old Delhi’s ever-moving mosaic. This frame freezes a moment where calm indulgence meets the city’s ceaseless flow. It reflects a city that keeps moving and a haveli that feels paused in time."}
+                {cocktail === 4 &&
+                  "A pour of saffron and sparkling wine, Kesari is served in a vintage glass, with a crisp cheese cracker resting on its side. Saffron, once prized in Mughal courts, returns not in a feast, but in a flute, reframed as an afternoon indulgence. Shot in the haveli’s inner courtyard, the drink becomes a quiet nod to the gatherings that once filled this space."}
+                {cocktail === 5 &&
+                  "Styled with timeworn brass antiques and an elegant glass decanter, this gin and tonic comes to life in the quiet theatre of the haveli. Caught mid-stir, the drink captures a moment in motion, the liquid glinting as it swirls. Behind it, the haveli’s iconic green balcony and 3 arches stand in symmetry — framing the scene in history, and turning a simple pour into a portrait."}
+                {cocktail === 6 &&
+                  "Framed by the haveli’s intricate jharokhas, the light danced softly across the glass, casting shadows. The top floor of the haveli stood proudly in the background, whispering stories of the past, while the sky above, though teasingly meant to catch pigeons — held only quiet stillness. The haveli wine, that smelled divine, was poured into a vintage Nick & Nora glass, repurposed elegantly as a flute."}
+                {cocktail === 7 &&
+                  "Rimmed with Khari Baoli’s red chili and pink salt, Indian Summer is served in a sleek coupe glass, a bold reflection of the season’s heat. Nearby, small mango slices sprinkled with spice rest on a plate — a nostalgic nod to the simple pleasures of an Indian summer."}
+              </p>
+            </div>
             {/* Tinted plate behind the portrait (desktop frame only) */}
             <div
               className="absolute bg-[#d3cebf] max-xl:hidden"

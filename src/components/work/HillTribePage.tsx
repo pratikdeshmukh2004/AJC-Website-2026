@@ -119,7 +119,7 @@ export function HillTribePage() {
           <h1 className="font-cormorant text-taupe absolute top-[calc(1192*var(--u))] left-[calc(108*var(--u))] w-[calc(1088*var(--u))] text-[length:calc(97*var(--u))] leading-[calc(76*var(--u))] tracking-[calc(-5.82*var(--u))]">
             Hill Tribe
           </h1>
-          <div className="font-helvetica-regular absolute top-[calc(1381*var(--u))] left-[calc(109*var(--u))] w-[calc(575*var(--u))] text-[length:calc(28*var(--u))] leading-[normal] tracking-[calc(0.56*var(--u))] text-[#836b43] uppercase opacity-80">
+          <div className="font-helvetica-regular absolute top-[calc(1381*var(--u))] left-[calc(109*var(--u))] w-[calc(575*var(--u))] text-[length:calc(28*var(--u))] leading-[calc(32*var(--u))] tracking-[calc(0.56*var(--u))] text-[#836b43] uppercase opacity-80">
             <p>Brand Identity</p>
             <p>Narrative</p>
             <p>Packaging Design</p>
@@ -191,7 +191,7 @@ export function HillTribePage() {
 
             <ReadMoreCopy
               ref={identityRef}
-              className="top-[calc(4099*var(--u))] left-[calc(953*var(--u))] w-[calc(596*var(--u))]"
+              className="top-[calc(3868*var(--u))] left-[calc(953*var(--u))] w-[calc(596*var(--u))]"
               textClassName="text-[#a69576]"
               lead={[
                 "The branding brief for Hill Tribe, hence, was not manufactured; it was observed. It was formed from his personal narrative: a man, a mountain, and his donkey in search of Shilajit.",
@@ -265,9 +265,7 @@ export function HillTribePage() {
                 imgClassName="top-0 left-0 h-[103.32%] w-full"
               />
 
-              <h2 className="font-cormorant text-taupe absolute top-[calc(8393*var(--u))] left-[calc(108*var(--u))] w-[calc(1088*var(--u))] text-[length:calc(97*var(--u))] leading-[calc(102*var(--u))] tracking-[calc(-5.82*var(--u))]">
-                Photography &amp;
-                <br />
+              <h2 className="font-cormorant text-taupe absolute top-[calc(8426*var(--u))] left-[calc(108*var(--u))] w-[calc(1088*var(--u))] text-[length:calc(97*var(--u))] leading-[calc(76*var(--u))] tracking-[calc(-5.82*var(--u))]">
                 Creative Direction
               </h2>
               <Pic
@@ -396,7 +394,7 @@ function HillTribeMobile({
         <h1 className="font-cormorant text-taupe absolute top-[calc(787*var(--u))] left-[calc(49*var(--u))] w-[calc(330*var(--u))] text-[length:calc(45*var(--u))] leading-[calc(76*var(--u))] tracking-[-0.06em] whitespace-nowrap">
           Hill Tribe
         </h1>
-        <div className="font-helvetica-regular absolute top-[calc(876*var(--u))] left-[calc(55*var(--u))] w-[calc(200*var(--u))] text-[length:calc(12*var(--u))] leading-[calc(14*var(--u))] tracking-[0.02em] text-[#836b43] uppercase opacity-80">
+        <div className="font-helvetica-regular absolute top-[calc(876*var(--u))] left-[calc(55*var(--u))] w-[calc(200*var(--u))] text-[length:calc(12*var(--u))] leading-[calc(19*var(--u))] tracking-[0.02em] text-[#836b43] uppercase opacity-80">
           <p>Brand Identity</p>
           <p>Narrative</p>
           <p>Packaging Design</p>
@@ -577,9 +575,7 @@ function HillTribeMobile({
           className="top-[calc(809*var(--u))] left-[calc(194*var(--u))] h-[calc(239*var(--u))] w-[calc(196*var(--u))]"
           imgClassName="inset-0 h-full w-full object-cover object-[50%_55%]"
         />
-        <h2 className="font-cormorant text-taupe absolute top-[calc(1090*var(--u))] left-[calc(49*var(--u))] w-[calc(330*var(--u))] text-[length:calc(45*var(--u))] leading-[calc(45*var(--u))] tracking-[-0.06em] whitespace-nowrap">
-          Photography &amp;
-          <br />
+        <h2 className="font-cormorant text-taupe absolute top-[calc(1107*var(--u))] left-[calc(49*var(--u))] w-[calc(330*var(--u))] text-[length:calc(45*var(--u))] leading-[calc(45*var(--u))] tracking-[-0.06em] whitespace-nowrap">
           Creative Direction
         </h2>
         <Pic

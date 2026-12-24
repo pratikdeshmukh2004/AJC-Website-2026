@@ -4,9 +4,9 @@ import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from "rea
 import Link from "next/link";
 import { cn, tabKeyTarget, u } from "@/lib/utils";
 
-/** Final review: the section opens on Brand Strategy & Narrative. */
-const DEFAULT_SERVICE = 0;
-const SERVICE_COUNT = 5;
+/** The design shows Hospitality Consulting selected (its copy was the frame's note). */
+const DEFAULT_SERVICE = 4;
+const SERVICE_COUNT = 6;
 
 /*
   About "What We Do": each service title is a tab; the selected one's copy and
@@ -57,7 +57,7 @@ export function AboutWhatWeDo({ mobile = false }: { mobile?: boolean }) {
     </button>
   );
 
-  const more = (href: string) => (
+  const more = (href: string, label = "Discover More") => (
     <Link
       href={href}
       className={cn(
@@ -67,7 +67,7 @@ export function AboutWhatWeDo({ mobile = false }: { mobile?: boolean }) {
           : "mt-[calc(18*var(--u))] text-[length:calc(18*var(--u))] leading-[calc(26*var(--u))]",
       )}
     >
-      Discover More
+      {label}
     </Link>
   );
 
@@ -92,7 +92,7 @@ export function AboutWhatWeDo({ mobile = false }: { mobile?: boolean }) {
         aria-label="What we do"
         className="absolute"
         style={
-          mobile ? { left: u(56), top: u(2222) } : { left: u(209), top: u(1289), width: u(523) }
+          mobile ? { left: u(56), top: u(2222) } : { left: u(209), top: u(1271), width: u(523) }
         }
       >
         {tab(0, "Brand Strategy & Narrative")}
@@ -100,23 +100,26 @@ export function AboutWhatWeDo({ mobile = false }: { mobile?: boolean }) {
         {tab(2, "Creative Direction")}
         {tab(3, "Experience Design")}
         {tab(4, "Hospitality Consulting")}
+        {tab(5, "AJC Advisory")}
       </div>
 
       <div
         role="tabpanel"
         id={panelId}
         aria-labelledby={tabId(active)}
-        className="absolute"
+        // Desktop: the box spans the picture (y1211, 322 tall) and the note sits at its
+        // foot, so the link always ends level with the picture's base.
+        className={cn("absolute", !mobile && "flex flex-col items-start justify-end")}
         style={
           mobile
             ? { left: u(49), top: u(2596), width: u(245) }
-            : { left: u(1195), top: u(1327), width: u(523) }
+            : { left: u(1195), top: u(1211), width: u(523), height: u(322) }
         }
       >
         {active === 0 && (
           <>
             {copy(
-              "The fabric of a brand is built to outlive itself. Furbished only once in the journey, this is where we imagine, or reimagine, the narrative or story you hold, the vision that you believe in, and the smallest fiber that brings your world to the world. We then create an identity and narrative that is visual, sensory, and elemental – kind of like birthing life to a winter tree.",
+              "The narrative of a brand is built to outlive itself. Shaped only once in a journey, this is where we imagine, or reimagine, the story you hold, the vision you believe in, and the smallest fiber that brings your world into the open. Where narrative gives the brand its story, strategy sets its direction. At AJC, these are prerequisites for a strong identity.",
             )}
             {more("/our-work")}
           </>
@@ -124,7 +127,7 @@ export function AboutWhatWeDo({ mobile = false }: { mobile?: boolean }) {
         {active === 1 && (
           <>
             {copy(
-              "The bridge between stories and visuals is design, which we weave reciprocally; websites, menus, communication assets, printables, packaging, and all that you require to put a tangible face to the brand.",
+              "Design is where a story takes physical form. Far beyond logos, our studio builds complete visual worlds: brand identities, websites, menus, print collateral, packaging, and every digital touchpoint a brand lives through. This is our most commissioned service.",
             )}
             {more("/our-work#identity-design")}
           </>
@@ -132,7 +135,7 @@ export function AboutWhatWeDo({ mobile = false }: { mobile?: boolean }) {
         {active === 2 && (
           <>
             {copy(
-              "It is interconnected – the space, the stories, and the sights. With great focus, we photograph and create films that translate into visual journeys. Campaigns, Architecture, Food, Concepts, Textile – all fibers of a vast universe, that are captured as much to be seen, as to be felt, through photos and videos.",
+              "Everything visual is interconnected: through photography and film, we create lasting visual archives that bring together a brand. From concepts and campaigns to architecture, food, fashion, and more, we conceptualise and direct shoots that are meant to be felt as much as to be seen.",
             )}
             {more("/our-work#creative-direction")}
           </>
@@ -140,7 +143,7 @@ export function AboutWhatWeDo({ mobile = false }: { mobile?: boolean }) {
         {active === 3 && (
           <>
             {copy(
-              "When you enter a brand, you enter a world. Formed by our lived-in residencies, we create a brand’s experience; the guest journeys, the rituals, the experience programs, and the fabric that changes a transaction to an immersion.",
+              "Beyond the screen and the page, we design how a brand is experienced in the room. From tasting menus to F&B and cafe programs, we conceptualise the gatherings that turn a world, or a space, into an extension of the brand.",
             )}
             {more("/our-work#experiences")}
           </>
@@ -148,9 +151,17 @@ export function AboutWhatWeDo({ mobile = false }: { mobile?: boolean }) {
         {active === 4 && (
           <>
             {copy(
-              "For small luxury hotels, we step in for the re-brand or into the critical launch window, after physical construction ends and before operational launch begins. AJC defines the brand narrative, digital identity, visual design direction, global perception, and guest journey to ensure a luxury hospitality standard while maximizing long-term asset valuation.",
+              "For small luxury hotels, we step in for a rebrand or during the critical pre-launch window, after construction ends and before the doors open. AJC sets the narrative, digital identity, visual direction, and guest journey so the property launches at a lasting standard, built to hold its cultural and commercial value over time.",
             )}
             {more("/hospitality")}
+          </>
+        )}
+        {active === 5 && (
+          <>
+            {copy(
+              "We take on a limited number of projects each year. For founders who don’t need full studio execution, we offer direct advisory across hospitality, brand positioning, and creative direction – bringing our eye to the room before decisions harden.",
+            )}
+            {more("/contact", "Contact Us")}
           </>
         )}
       </div>

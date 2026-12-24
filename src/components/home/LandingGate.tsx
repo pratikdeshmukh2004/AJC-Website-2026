@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { assetPath, cn } from "@/lib/utils";
 import { AjcLogo, ApekshaJainWordmark } from "@/components/brand";
 
@@ -32,8 +32,8 @@ export function LandingGate({
     return () => clearTimeout(t);
   }, [leaving, onExited]);
 
-  const buttonClass =
-    "h-9 w-full cursor-pointer bg-cream text-xs tracking-[0.02em] text-taupe uppercase transition-colors duration-300 hover:bg-taupe hover:text-white focus-visible:outline-white md:h-auto md:bg-white md:px-6 md:py-5 md:text-lg md:tracking-[0.04em]";
+  // The highlighted choice is bold (final review); "with audio" leads, as in Figma.
+  const [withAudio, setWithAudio] = useState(true);
 
   return (
     <div
@@ -62,25 +62,41 @@ export function LandingGate({
       <div className="relative flex h-full flex-col items-center justify-between px-6 pt-[74px] pb-[70px] md:pt-[14vh] md:pb-[14vh]">
         {/* "Apeksha Jain  AJC" lock-up, sized like the site header. Takes the text
             colour — change `text-white` to recolour. */}
-        <div className="flex items-center gap-5 text-white md:gap-8">
+        <div className="flex items-center gap-5 text-white md:gap-[4.5rem]">
           <ApekshaJainWordmark title="Apeksha Jain" className="h-[11px] md:h-[22px]" />
           <AjcLogo className="h-[20px] md:h-[22px]" />
         </div>
 
-        <div className="font-helvetica flex w-full max-w-[206px] flex-col gap-4 md:max-w-[38rem] md:gap-7">
+        <div className="flex flex-col items-center gap-1 md:gap-1.5">
           <button
             type="button"
-            onClick={() => onEnter(true)}
+            onClick={() => {
+              setWithAudio(true);
+              onEnter(true);
+            }}
+            onPointerEnter={() => setWithAudio(true)}
+            onFocus={() => setWithAudio(true)}
             disabled={leaving}
-            className={buttonClass}
+            className={cn(
+              "cursor-pointer py-1 text-[11px] tracking-[0.04em] text-white uppercase underline-offset-[0.5em] focus-visible:underline focus-visible:outline-none md:text-sm",
+              withAudio ? "font-helvetica font-bold" : "font-helvetica-regular",
+            )}
           >
             Continue with audio
           </button>
           <button
             type="button"
-            onClick={() => onEnter(false)}
+            onClick={() => {
+              setWithAudio(false);
+              onEnter(false);
+            }}
+            onPointerEnter={() => setWithAudio(false)}
+            onFocus={() => setWithAudio(false)}
             disabled={leaving}
-            className={buttonClass}
+            className={cn(
+              "cursor-pointer py-1 text-[11px] tracking-[0.04em] text-white uppercase underline-offset-[0.5em] focus-visible:underline focus-visible:outline-none md:text-sm",
+              !withAudio ? "font-helvetica font-bold" : "font-helvetica-regular",
+            )}
           >
             Continue without audio
           </button>

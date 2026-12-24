@@ -216,7 +216,7 @@ function BaltiKitchenMobile() {
             Balti Kitchen
           </h1>
           <p
-            className="font-helvetica-regular absolute top-(--y) left-(--x) w-(--w) text-[length:calc(12*var(--u))] leading-[calc(14*var(--u))] tracking-[0.02em] text-[#836b43] uppercase"
+            className="font-helvetica-regular absolute top-(--y) left-(--x) w-(--w) text-[length:calc(12*var(--u))] leading-[calc(19*var(--u))] tracking-[0.02em] text-[#836b43] uppercase"
             style={at(55, 875, 200)}
           >
             Brand Identity

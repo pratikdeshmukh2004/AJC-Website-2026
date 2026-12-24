@@ -277,7 +277,7 @@ export function EnquiryForm({ mobile = false }: { mobile?: boolean }) {
         aria-label="Full name"
         placeholder="Full name"
         className="font-helvetica-ui box-border block w-full border-0 border-b-2 border-solid border-[#c2b7a2] bg-transparent py-2 text-center text-[0.875rem] leading-[1.5] tracking-[0.04em] text-[#8b7f73] uppercase outline-none placeholder:text-[#9b9484]/80 focus:border-[#8b7f73] xl:absolute xl:top-(--y) xl:left-(--x) xl:m-0 xl:h-[calc(41*var(--u))] xl:w-(--w) xl:border-b-[length:calc(4*var(--u))] xl:pt-0 xl:pb-[calc(10*var(--u))] xl:text-[length:calc(22*var(--u))] xl:leading-[calc(27*var(--u))]"
-        style={at(146, 7739, 647)}
+        style={at(146, 7690, 647)}
       />
       <input
         name="email"
@@ -287,7 +287,7 @@ export function EnquiryForm({ mobile = false }: { mobile?: boolean }) {
         aria-label="Email address"
         placeholder="Email address"
         className="font-helvetica-ui box-border block w-full border-0 border-b-2 border-solid border-[#c2b7a2] bg-transparent py-2 text-center text-[0.875rem] leading-[1.5] tracking-[0.04em] text-[#8b7f73] uppercase outline-none placeholder:text-[#9b9484]/80 focus:border-[#8b7f73] xl:absolute xl:top-(--y) xl:left-(--x) xl:m-0 xl:h-[calc(41*var(--u))] xl:w-(--w) xl:border-b-[length:calc(4*var(--u))] xl:pt-0 xl:pb-[calc(10*var(--u))] xl:text-[length:calc(22*var(--u))] xl:leading-[calc(27*var(--u))]"
-        style={at(146, 7835, 647)}
+        style={at(146, 7786, 647)}
       />
       <input
         name="hotel"
@@ -296,15 +296,15 @@ export function EnquiryForm({ mobile = false }: { mobile?: boolean }) {
         aria-label="Hotel name and location"
         placeholder="Hotel name & location"
         className="font-helvetica-ui box-border block w-full border-0 border-b-2 border-solid border-[#c2b7a2] bg-transparent py-2 text-center text-[0.875rem] leading-[1.5] tracking-[0.04em] text-[#8b7f73] uppercase outline-none placeholder:text-[#9b9484]/80 focus:border-[#8b7f73] xl:absolute xl:top-(--y) xl:left-(--x) xl:m-0 xl:h-[calc(41*var(--u))] xl:w-(--w) xl:border-b-[length:calc(4*var(--u))] xl:pt-0 xl:pb-[calc(10*var(--u))] xl:text-[length:calc(22*var(--u))] xl:leading-[calc(27*var(--u))]"
-        style={at(146, 7931, 647)}
+        style={at(146, 7882, 647)}
       />
 
       <PhaseSelect
         key={status === "sent" ? "sent" : "form"}
         value={phase}
         onChange={setPhase}
-        className="font-helvetica-ui box-border block w-full cursor-pointer border-0 border-b-2 border-solid border-[#c2b7a2] bg-transparent py-2 text-center text-[0.875rem] leading-[1.5] tracking-[0.04em] text-[#8b7f73] uppercase outline-none focus:border-[#8b7f73] xl:absolute xl:top-(--y) xl:left-(--x) xl:m-0 xl:h-[calc(41*var(--u))] xl:w-(--w) xl:border-b-[length:calc(4*var(--u))] xl:pt-0 xl:pb-[calc(10*var(--u))] xl:text-[length:calc(22*var(--u))] xl:leading-[calc(27*var(--u))]"
-        style={at(146, 8027, 647)}
+        className="font-helvetica-ui box-border block w-full cursor-pointer border-0 border-b-2 border-solid border-[#c2b7a2] bg-transparent py-2 text-center text-[0.875rem] leading-[1.5] tracking-[0.04em] text-[#8b7f73] uppercase outline-none [text-align-last:center] focus:border-[#8b7f73] xl:absolute xl:top-(--y) xl:left-(--x) xl:m-0 xl:h-[calc(41*var(--u))] xl:w-(--w) xl:border-b-[length:calc(4*var(--u))] xl:pt-0 xl:pb-[calc(10*var(--u))] xl:text-[length:calc(22*var(--u))] xl:leading-[calc(27*var(--u))]"
+        style={at(146, 7978, 647)}
       />
 
       <textarea
@@ -313,7 +313,7 @@ export function EnquiryForm({ mobile = false }: { mobile?: boolean }) {
         aria-label="Your message"
         placeholder="Please write a message"
         className="font-helvetica-ui box-border block [field-sizing:content] w-full resize-none overflow-hidden border-0 border-b-2 border-solid border-[#c2b7a2] bg-transparent py-2 text-center text-[0.875rem] leading-[1.5] tracking-[0.04em] text-[#8b7f73] uppercase outline-none placeholder:text-[#9b9484]/80 focus:border-[#8b7f73] xl:absolute xl:top-(--y) xl:left-(--x) xl:m-0 xl:min-h-[calc(41*var(--u))] xl:w-(--w) xl:border-b-[length:calc(4*var(--u))] xl:pt-0 xl:pb-[calc(10*var(--u))] xl:text-[length:calc(22*var(--u))] xl:leading-[calc(27*var(--u))]"
-        style={at(146, 8123, 647)}
+        style={at(146, 8074, 647)}
       />
 
       {/* Honeypot, hidden from people and assistive tech */}
@@ -328,17 +328,17 @@ export function EnquiryForm({ mobile = false }: { mobile?: boolean }) {
         type="submit"
         disabled={!ready || status === "sending"}
         className="font-helvetica-ui mt-4 cursor-pointer self-center rounded-full border-0 bg-[#836b43] px-12 py-3 text-center text-[0.875rem] tracking-[0.02em] text-[#fdfbf4] uppercase transition-opacity hover:opacity-90 disabled:cursor-wait disabled:opacity-70 xl:absolute xl:top-(--y) xl:left-(--x) xl:m-0 xl:h-[calc(55*var(--u))] xl:w-(--w) xl:p-0 xl:text-[length:calc(22*var(--u))]"
-        style={at(345, 8228, 249)}
+        style={at(345, 8179, 249)}
       >
         {status === "sending" ? "Sending…" : "Submit"}
       </button>
 
-      {/* Between the button (ends y8283) and "or write to us at" (y8348). */}
+      {/* Between the button (ends y8234) and "or write to us at" (y8299). */}
       <p
         role="status"
         aria-live="polite"
         className="font-helvetica-ui mt-4 text-center text-[0.875rem] leading-[1.5] text-[#7d7062] empty:hidden xl:absolute xl:top-(--y) xl:left-(--x) xl:m-0 xl:w-(--w) xl:text-[length:calc(20*var(--u))] xl:leading-[calc(28*var(--u))]"
-        style={at(75, 8298, 789)}
+        style={at(75, 8249, 789)}
       >
         {status === "sent"
           ? "Thank you, your enquiry has been sent. We'll be in touch soon."
@@ -356,7 +356,7 @@ export function EnquiryForm({ mobile = false }: { mobile?: boolean }) {
 
       <p
         className="font-helvetica-ui mt-4 text-center text-[0.875rem] leading-[1.7] tracking-[0.04em] uppercase xl:absolute xl:top-(--y) xl:left-(--x) xl:m-0 xl:w-(--w) xl:text-[length:calc(22*var(--u))] xl:leading-[calc(29*var(--u))] xl:whitespace-nowrap"
-        style={at(75, 8348, 789)}
+        style={at(75, 8299, 789)}
       >
         <span className="block text-[#9b9484]">or write to us at</span>
         <a href={`mailto:${email}`} className="block text-[#836b43] normal-case hover:underline">
@@ -414,13 +414,18 @@ function PhaseSelect({
       name="phase"
       aria-label="Current phase"
       value={value}
-      onChange={(e) => {
-        if (e.target.value === OTHER_PHASE) {
-          onChange("");
-          setTyping(true);
-        } else {
-          onChange(e.target.value);
-        }
+      onChange={(e) => onChange(e.target.value)}
+      className={className}
+      style={{
+        ...style,
+        textAlignLast: "center",
+        // The design's own chevron (31 x 16 at the field's right edge), not the browser's.
+        appearance: "none",
+        backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 31 16' fill='none' stroke='%239b9484' stroke-width='2'%3E%3Cpath d='M1 1l14.5 14L30 1'/%3E%3C/svg%3E")`,
+        backgroundRepeat: "no-repeat",
+        backgroundPosition: "right 5% top 35%",
+        backgroundSize: "4.8% auto",
+        ...(value ? null : { color: "rgb(155 148 132 / 0.8)" }),
       }}
       className={cn(className, "[text-align-last:center]", !value && "text-[#9b9484]/80")}
       style={style}

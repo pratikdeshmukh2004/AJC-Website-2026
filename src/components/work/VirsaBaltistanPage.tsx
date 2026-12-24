@@ -1,12 +1,12 @@
 import type { CSSProperties, ReactNode } from "react";
 import Link from "next/link";
 import OptimizedImage from "@/components/ui/OptimizedImage";
+import { AwardBanner } from "@/components/work/AwardBanner";
 import { VirsaExpandableIntro } from "@/components/work/VirsaExpandableIntro";
 import {
   VirsaExperienceCarousel,
   type Experience,
 } from "@/components/work/VirsaExperienceCarousel";
-import { VirsaFilmPlayer } from "@/components/work/VirsaFilmPlayer";
 import { VirsaSlideCarousel } from "@/components/work/VirsaSlideCarousel";
 import { assetPath, at, cn, u } from "@/lib/utils";
 
@@ -41,7 +41,7 @@ const ARCHIVE_HREF = "/work/virsa-archive";
 const SPLIT = 1966;
 /**
  * The designer tightened the Figma frame after review (node 4441:2410): below
- * the ibex film everything sits 139 px higher, the Instagram carousel and the
+ * the mascot photo everything sits 139 px higher, the Instagram carousel and the
  * Creative Direction block close up further, and the press logos sit 80 px
  * closer to the award banner. Desktop only: every element at or below `from`
  * (old frame y) moves up by `by` (mobile is flow layout and unaffected).
@@ -59,7 +59,7 @@ const r = (y: number) =>
   y - SPLIT - GAP_CUTS.reduce((sum, cut) => sum + (y >= cut.from ? cut.by : 0), 0);
 
 const WEBSITE = Array.from({ length: 9 }, (_, i) => ({
-  src: `${IMG}/website-${i + 1}.png`,
+  src: `${IMG}/website-${i + 1}.jpg`,
   alt: `The Virsa Baltistan website, page ${i + 1} of 9`,
 }));
 
@@ -332,7 +332,7 @@ export function VirsaBaltistanPage() {
           Virsa Baltistan
         </Heading>
         <ul
-          className="font-helvetica-regular mt-[36px] ml-[56px] text-[12px] leading-[19px] tracking-[0.02em] text-[#7d7062] uppercase opacity-60 max-md:mt-[42px] xl:absolute xl:top-(--y) xl:left-(--x) xl:m-0 xl:w-(--w) xl:text-[length:calc(28*var(--u))] xl:leading-[0.9976] xl:tracking-[calc(0.56*var(--u))] xl:opacity-80"
+          className="font-helvetica-regular mt-[36px] ml-[56px] text-[12px] leading-[19px] tracking-[0.02em] text-[#7d7062] uppercase opacity-60 max-md:mt-[42px] xl:absolute xl:top-(--y) xl:left-(--x) xl:m-0 xl:w-(--w) xl:text-[length:calc(28*var(--u))] xl:leading-[calc(32*var(--u))] xl:tracking-[calc(0.56*var(--u))] xl:opacity-80"
           style={at(117, 1437, 523)}
         >
           <li>Strategy</li>
@@ -506,7 +506,7 @@ export function VirsaBaltistanPage() {
           <br />
           Mountains
         </Heading>
-        {/* Mobile: the ibex and its copy on the left, the film on the right. */}
+        {/* Mobile: the ibex and its copy on the left, the photo on the right. */}
         <div className="mt-[36px] ml-[49px] grid grid-cols-[111px_197px] gap-x-[23px] max-md:mt-[34px] xl:contents">
           <div className="flex flex-col xl:contents">
             <div className="mt-[61px] ml-[6px] w-[84px] xl:contents">
@@ -521,24 +521,22 @@ export function VirsaBaltistanPage() {
             </div>
             <p
               className="font-helvetica-regular mt-[50px] text-[9px] leading-[1.2] tracking-[0.02em] text-[#9b9484] opacity-80 xl:absolute xl:top-(--y) xl:left-(--x) xl:mt-0 xl:w-(--w) xl:text-[length:calc(20*var(--u))] xl:leading-[calc(23*var(--u))] xl:tracking-[calc(0.4*var(--u))] xl:opacity-100"
-              style={at(130, r(10096), 679)}
+              style={at(130, r(10022), 679)}
             >
               Rugged terrains &amp; craggy mountains, the shadow of Ibex leering in motion &amp; the
               wind gushing by. Mirroring the strength of the poised navigator of our mountains,
               Virsa stands tall &amp; untamed in the wild.
             </p>
           </div>
-          <div className="max-md:*:aspect-[197/309]! xl:contents">
-            <VirsaFilmPlayer
-              responsive
-              src={assetPath("/videos/virsa-ibex.mp4")}
-              poster={`${IMG}/ibex-film-poster.jpg`}
-              title="the Virsa ibex film"
-              box={{ x: 980, y: r(9316), w: 913, h: 855 }}
-              // Figma: the triangle is centred on the film (x1404 y9814, 65px).
-              triangle={{ x: 424, y: 498, size: 65 }}
-            />
-          </div>
+          <Pic
+            file="mascot.jpg"
+            alt="A hand placing a cushion embroidered with the Virsa ibex on a bed"
+            x={933}
+            top={r(9231)}
+            w={913}
+            h={855}
+            ar="197 / 309"
+          />
         </div>
 
         {/* ---- Website Design ---- */}
@@ -550,10 +548,9 @@ export function VirsaBaltistanPage() {
             responsive
             label="Website pages"
             slides={WEBSITE}
-            box={{ x: 261, y: r(10753), w: 1414, h: 884 }}
+            box={{ x: 261, y: r(10772), w: 1414, h: 865 }}
             arrows={{ y: r(11094), left: 90, right: 1773 }}
             fit="contain"
-            // Final review: the pages run in the Drive order, from website-1.
           />
         </div>
 
@@ -583,8 +580,8 @@ export function VirsaBaltistanPage() {
               ar="202 / 226"
             />
             <Pic
-              file="assets-2.png"
-              alt="The Virsa Baltistan guest information card"
+              file="assets-2.jpg"
+              alt="The Virsa Baltistan sustainability card on a woven table in the sun"
               x={1148}
               top={r(11977)}
               w={522}
@@ -820,22 +817,10 @@ export function VirsaBaltistanPage() {
         <Heading x={129} y={r(23017)} className="mt-[57px]">
           PR &amp; Media
         </Heading>
-        <a
-          href="https://www.travelandleisureasia.com/in/news/best-domestic-hotels-iba-2025/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-[42px] block transition-opacity duration-300 hover:opacity-90 xl:contents"
-        >
-          <Pic
-            file="award-banner.png"
-            alt="Travel + Leisure India’s Best Awards 2025: Best Boutique Stay"
-            x={0}
-            top={r(23189)}
-            w={1920}
-            h={1080}
-            ar="390 / 619"
-          />
-        </a>
+        <AwardBanner
+          className="relative mt-[42px] md:aspect-[1920/1103] xl:absolute xl:top-(--y) xl:left-0 xl:mt-0 xl:w-full"
+          style={at(0, r(23189))}
+        />
 
         {/* ---- Features (press logos) ---- */}
         <h2 className="font-cormorant mt-[57px] px-[49px] text-[45px] leading-[42px] tracking-[-0.06em] text-[#8b7f73] xl:hidden">

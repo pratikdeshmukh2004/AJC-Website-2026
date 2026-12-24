@@ -9,6 +9,8 @@ export type Stage = {
   image: StaticImageData;
   content: ReactNode;
   mobile: { x: number; w: number };
+  /** Share of the image's height that hangs below the box's base (the key). */
+  overhang?: number;
 };
 
 /**
@@ -100,19 +102,25 @@ export function StagedPanel({ stages }: { stages: Stage[] }) {
           className="grid w-full place-items-center md:h-full"
           style={{ paddingRight: fig(174, "0px") }}
         >
-          {stages.map((s, i) => (
-            <Image
-              key={s.image.src}
-              src={s.image}
-              alt=""
-              priority={i === 0}
-              className={cn(
-                "ease-editorial col-start-1 row-start-1 h-auto max-w-[70vw] transition-opacity duration-700",
-                i === stage ? "opacity-100" : "opacity-0",
-              )}
-              style={{ width: fig(s.image.width / 2, "11rem") }}
-            />
-          ))}
+          {/* Every box stands on the same base line, so it opens without moving. */}
+          <div className="grid items-end justify-items-center">
+            {stages.map((s, i) => (
+              <Image
+                key={s.image.src}
+                src={s.image}
+                alt=""
+                priority={i === 0}
+                className={cn(
+                  "ease-editorial col-start-1 row-start-1 h-auto max-w-[70vw] transition-opacity duration-700",
+                  i === stage ? "opacity-100" : "opacity-0",
+                )}
+                style={{
+                  width: fig(s.image.width / 2, "11rem"),
+                  translate: `0 ${(s.overhang ?? 0) * 100}%`,
+                }}
+              />
+            ))}
+          </div>
         </div>
 
         {/* Copy + progress dots */}
@@ -204,14 +212,19 @@ export function StagedPanelMobile({ stages }: { stages: Stage[] }) {
                 "ease-editorial col-start-1 row-start-1 h-auto max-w-none transition-opacity duration-700",
                 i === stage ? "opacity-100" : "opacity-0",
               )}
-              style={{ width: u(s.mobile.w), marginLeft: u(s.mobile.x - 61) }}
+              style={{
+                width: u(s.mobile.w),
+                marginLeft: u(s.mobile.x - 61),
+                translate: `0 ${(s.overhang ?? 0) * 100}%`,
+              }}
             />
           ))}
         </div>
         <div
           aria-hidden
           className="grid [&_h2]:text-[length:calc(35.3*var(--u))]! [&_h2]:leading-[calc(37*var(--u))]! [&_h2]:whitespace-nowrap [&_h2+p]:mt-[calc(18*var(--u))]! [&_h2+p]:text-[length:calc(13.4*var(--u))]! [&_h2+p]:leading-[calc(17*var(--u))]! [&_p+p]:mt-[calc(14*var(--u))]! [&>div>div]:text-[length:calc(12*var(--u))]! [&>div>div]:leading-[calc(14*var(--u))]! [&>div>div]:tracking-[0.02em]!"
-          style={{ marginTop: u(40), width: u(270) }}
+          // 74px clears the key that hangs below the second box.
+          style={{ marginTop: u(74), width: u(270) }}
         >
           {stages.map((s, i) => (
             <div

@@ -7,7 +7,7 @@ import { at, cn, u } from "@/lib/utils";
 
 export type ProcessStageProps = {
   title: string;
-  /** The stage's full copy. */
+  /** The stage's full copy, as paragraphs. */
   children: ReactNode;
   /** Lines shown while collapsed, as in the design. */
   lines: number;
@@ -36,9 +36,6 @@ const vars = (v: Record<string, string>) => v as CSSProperties;
  * One "Our Process" stage. Collapsed, it shows the first lines of its copy with
  * the last lines fading out; READ MORE slides the rest open and turns
  * into READ LESS.
- *
- * Body widths are chosen so the full copy wraps exactly where the design breaks
- * its lines, so the collapsed state matches Figma at 1920px.
  */
 export function ProcessStage({
   title,
@@ -62,7 +59,7 @@ export function ProcessStage({
           id={bodyId}
           expanded={open}
           collapsedHeight={u(14 * lines)}
-          className="font-helvetica-ui text-sage tracking-[0.02em] opacity-[0.79]"
+          className="font-helvetica-ui text-sage tracking-[0.02em] opacity-85 [&_p+p]:mt-[0.5lh]"
           style={
             {
               marginTop: u(m.bodyGap),
@@ -73,7 +70,7 @@ export function ProcessStage({
             } as CSSProperties
           }
         >
-          <p>{children}</p>
+          {children}
         </Expandable>
         <button
           type="button"
@@ -104,14 +101,14 @@ export function ProcessStage({
         id={bodyId}
         expanded={open}
         collapsedHeight={`${lines}lh`}
-        className="font-helvetica-ui text-sage mt-3 text-[0.9375rem] leading-[1.6] tracking-[0.02em] opacity-[0.79] xl:mt-(--gap) xl:ml-(--dx) xl:w-(--bw) xl:text-[length:calc(22*var(--u))] xl:leading-[calc(25*var(--u))]"
+        className="font-helvetica-ui text-sage mt-3 text-[0.9375rem] leading-[1.6] tracking-[0.02em] opacity-85 xl:mt-(--gap) xl:ml-(--dx) xl:w-(--bw) xl:text-[length:calc(22*var(--u))] xl:leading-[calc(25*var(--u))] [&_p+p]:mt-[0.5lh]"
         style={vars({
           "--gap": u(g.body.gap),
           "--dx": u(g.body.dx),
           "--bw": u(g.body.width),
         })}
       >
-        <p>{children}</p>
+        {children}
       </Expandable>
 
       <button

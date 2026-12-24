@@ -15,10 +15,10 @@ export const metadata: Metadata = {
 };
 
 /*
-  Figma: CONTACT US (node 2823:3089), 1920 x 2159.
+  Figma: CONTACT US (updated node 4371:645), 1920 x 2391.
   Sizes use fig(px): exact at 1920px wide, scaled down below it.
     - background #f8f7f2; headings Cormorant #7d7062; body Helvetica
-    - rocking chair 235 wide at y325, rocks continuously (comment: "Rocking
+    - rocking chair 364 x 416 at y220, rocks continuously (comment: "Rocking
       chair will be in motion")
     - lower band: form column (981) | photo (939 x 1080) with the script and
       the Apeksha Jain / AJC marks over it
@@ -31,7 +31,7 @@ export default function ContactPage() {
         {/* Intro: chair, headline, eyebrow */}
         <section
           className="flex flex-col items-center px-6 text-center"
-          style={{ paddingTop: fig(325, "8rem") }}
+          style={{ paddingTop: fig(220, "7rem") }}
         >
           <Image
             src={rockingChair}
@@ -39,12 +39,13 @@ export default function ContactPage() {
             aria-hidden
             priority
             className="ajc-rock h-auto"
-            // 268px tall in Figma; the exported SVG is 225x261, so 231 wide.
-            style={{ width: fig(231, "7rem") }}
+            // 416px tall in Figma; the exported SVG is 225x261, so 359 wide.
+            style={{ width: fig(359, "10rem") }}
           />
           <h1
             className="font-cormorant text-taupe"
             style={{
+              marginTop: fig(66, "1.5rem"),
               fontSize: fig(97, "2.6rem"),
               lineHeight: 0.784,
               letterSpacing: "-0.06em",
@@ -58,7 +59,7 @@ export default function ContactPage() {
           <p
             className="font-helvetica-regular text-[#a2988e] uppercase"
             style={{
-              marginTop: fig(175, "3rem"),
+              marginTop: fig(66, "1.5rem"),
               fontSize: fig(20, "0.8rem"),
               letterSpacing: "0.02em",
             }}
@@ -70,7 +71,7 @@ export default function ContactPage() {
         {/* Lower band: form | photo */}
         <section
           className="grid grid-cols-1 md:grid-cols-[981fr_939fr]"
-          style={{ marginTop: fig(106, "3.5rem") }}
+          style={{ marginTop: fig(338, "5rem") }}
         >
           <div className="flex flex-col items-center px-6 pb-16 text-center md:pb-0">
             <h2
@@ -139,8 +140,9 @@ export default function ContactPage() {
 }
 
 /*
-  Figma: CONTACT US mobile frame, 390 x 1379. Flow layout measured from the PNG
-  (1 design px = var(--u)); the photo is 390 x 449, the same ratio as the asset.
+  Figma: CONTACT US mobile frame (updated node 4380:1353), 390 wide. Flow layout,
+  1 design px = var(--u). The first screen is the chair and headline alone; the
+  photo (390 x 315, marks only) now sits between it and the form.
 */
 function ContactMobile() {
   return (
@@ -152,11 +154,11 @@ function ContactMobile() {
           aria-hidden
           priority
           className="ajc-rock h-auto"
-          style={{ marginTop: u(123), width: u(115.5) }}
+          style={{ marginTop: u(234), width: u(196.6) }}
         />
         <h1
           className="font-cormorant text-taupe tracking-[-0.06em]"
-          style={{ marginTop: u(25), fontSize: u(35), lineHeight: u(38) }}
+          style={{ marginTop: u(33), fontSize: u(35), lineHeight: u(38) }}
         >
           You’re in our
           <br />
@@ -165,7 +167,7 @@ function ContactMobile() {
         <p
           className="font-helvetica-regular text-[#a2988e] uppercase"
           style={{
-            marginTop: u(53),
+            marginTop: u(162),
             width: u(200),
             fontSize: u(12.4),
             lineHeight: u(21),
@@ -174,9 +176,27 @@ function ContactMobile() {
         >
           This is where we begin conversations
         </p>
+      </div>
+      <div
+        className="relative w-full overflow-hidden"
+        style={{ marginTop: u(110), height: u(315) }}
+      >
+        <Image
+          src={sittingRoom}
+          alt="A pine tree on a hillside above misty mountain ridges, in sepia."
+          fill
+          sizes="100vw"
+          className="object-cover"
+        />
+        <div aria-hidden className="absolute inset-x-0 top-[53%] h-[3.57%] text-[#f8f7f2]">
+          <ApekshaJainWordmark className="absolute left-[23.3%] h-full" />
+          <AjcLogo className="absolute left-[65.8%] h-full" />
+        </div>
+      </div>
+      <div className="flex flex-col items-center" style={{ paddingBottom: u(72) }}>
         <h2
           className="font-cormorant text-taupe tracking-[-0.06em]"
-          style={{ marginTop: u(58), fontSize: u(35), lineHeight: u(40) }}
+          style={{ marginTop: u(69), fontSize: u(35), lineHeight: u(40) }}
         >
           Say Hello!
         </h2>
@@ -199,20 +219,6 @@ function ContactMobile() {
             {siteConfig.contactEmail}
           </a>
         </p>
-      </div>
-      <div className="relative w-full overflow-hidden" style={{ marginTop: u(72), height: u(449) }}>
-        <Image
-          src={sittingRoom}
-          alt="A pine tree on a hillside above misty mountain ridges, in sepia."
-          fill
-          sizes="100vw"
-          className="object-cover"
-        />
-        <ScriptCycle className="absolute top-1/2 left-1/2 w-[52.4%] -translate-x-1/2 -translate-y-1/2" />
-        <div aria-hidden className="absolute inset-x-0 top-[86.4%] h-[1.95%] text-[#f8f7f2]">
-          <ApekshaJainWordmark className="absolute left-[30.5%] h-full" />
-          <AjcLogo className="absolute left-[63.6%] h-full" />
-        </div>
       </div>
     </main>
   );

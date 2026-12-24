@@ -1,7 +1,10 @@
 import type { CSSProperties, ReactNode } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import OptimizedImage from "@/components/ui/OptimizedImage";
 import { AlchiIllustrationCycle } from "@/components/work/AlchiIllustrationCycle";
+import ladakhTibetan from "../../../public/images/projects/alchi-kitchen/ladakh-tibetan.svg";
+import yearTibetan from "../../../public/images/projects/alchi-kitchen/year-tibetan.svg";
 import { VirsaExpandableIntro } from "@/components/work/VirsaExpandableIntro";
 import { assetPath, at, cn, u } from "@/lib/utils";
 
@@ -33,30 +36,25 @@ const B_TOP = 1962;
 const D_TOP = 10196;
 const b = (y: number) => y - B_TOP;
 const d = (y: number) => y - D_TOP;
+/** Client review: a little less space between the Iconography copy and the house photo; all below it in B moves up. */
+const ICONOGRAPHY_TRIM = 140;
 
-/** Section title (Cormorant 97 / 76, tracking -6%) at a Figma coordinate; `small` = 76 / 60. */
+/** Section title (Cormorant 97 / 76, tracking -6%) at a Figma coordinate. */
 function Heading({
   children,
   x,
   y,
   level = 2,
-  small,
 }: {
   children: ReactNode;
   x: number;
   y: number;
   level?: 1 | 2;
-  small?: boolean;
 }) {
   const Tag = level === 1 ? "h1" : "h2";
   return (
     <Tag
-      className={cn(
-        "font-cormorant px-6 text-5xl leading-none tracking-[-0.06em] text-[#7d7062] xl:absolute xl:top-(--y) xl:left-(--x) xl:w-(--w) xl:p-0",
-        small
-          ? "xl:text-[length:calc(76*var(--u))] xl:leading-[calc(60*var(--u))] xl:tracking-[calc(-4.56*var(--u))]"
-          : "xl:text-[length:calc(97*var(--u))] xl:leading-[calc(76*var(--u))] xl:tracking-[calc(-5.82*var(--u))]",
-      )}
+      className="font-cormorant px-6 text-5xl leading-none tracking-[-0.06em] text-[#7d7062] xl:absolute xl:top-(--y) xl:left-(--x) xl:w-(--w) xl:p-0 xl:text-[length:calc(97*var(--u))] xl:leading-[calc(76*var(--u))] xl:tracking-[calc(-5.82*var(--u))]"
       style={at(x, y, 1088)}
     >
       {children}
@@ -215,8 +213,6 @@ const renderAbout = (sections: typeof ABOUT_SECTIONS) => (
     ))}
   </div>
 );
-/** Always visible: the story. "Read more" opens the rest (Identity, Iconography, The Menu). */
-const aboutPreview = renderAbout(ABOUT_SECTIONS.slice(0, 1));
 const aboutFull = renderAbout(ABOUT_SECTIONS);
 const MENU_PARAGRAPHS = [
   "The Menu for Alchi Kitchen draws inspiration from a modern storybook, each page telling the story of Ladakhi cuisine through hand-painted illustrations, evocative descriptions, and dishes that carry the legacy of the mountains.",
@@ -295,8 +291,8 @@ const FEATURES = [
     file: "and-beyond.png",
     alt: "Read about Alchi Kitchen in &Beyond",
     href: "https://www.andbeyond.com/magazine/unmissable-meals-in-ladakh/",
-    x: 1660,
-    y: 16307,
+    x: 1708,
+    y: 16328,
     w: 145,
     h: 110,
   },
@@ -420,7 +416,7 @@ function MobilePic({
     A. Hero, title and intro          mobile y 0–1415 (intro in flow)
     B. Brass card … The Menu title    mobile y 1415–4787
     C. The Menu intro                 mobile y 4787–5029 (flow)
-    D. Menu photos … Next Project     mobile y 5029–8594
+    D. Menu photos … Next Project     mobile y 5029–8393
   Coordinates inside B and D are rebased by mb() / md().
 */
 const MB_TOP = 1415;
@@ -444,10 +440,20 @@ function AlchiKitchenMobile() {
             priority
           />
           <p className="font-helvetica absolute top-[calc(138*var(--u))] w-full text-center text-[length:calc(15*var(--u))] leading-[calc(18*var(--u))] font-bold tracking-[0.02em] whitespace-pre text-white uppercase opacity-80">
-            AJC in Ladakh{"  /  "}لداخ
+            AJC in Ladakh{"  /  "}
+            <Image
+              src={ladakhTibetan}
+              alt="ལ་དྭགས"
+              className="inline-block h-[1.27em] w-auto align-[-0.64em]"
+            />
           </p>
           <p className="font-helvetica absolute top-[calc(664*var(--u))] w-full text-center text-[length:calc(15*var(--u))] leading-[calc(18*var(--u))] font-bold tracking-[0.02em] text-white uppercase opacity-80">
-            2025 / ۲۰۲۵
+            2025 /{" "}
+            <Image
+              src={yearTibetan}
+              alt="༢༠༢༥"
+              className="inline-block h-[0.72em] w-auto align-[-0.14em]"
+            />
           </p>
           <MobileHeading level={1} x={47} y={838}>
             Alchi Kitchen
@@ -470,9 +476,8 @@ function AlchiKitchenMobile() {
               y={1350}
               width={677}
               full={aboutFull}
-              preview={aboutPreview}
-              toggle={{ x: 0, y: 310 }}
-              gapBelow={279}
+              toggle={{ x: 0, y: 279 }}
+              gapBelow={310}
             />
           </div>
         </section>
@@ -647,7 +652,7 @@ function AlchiKitchenMobile() {
         </div>
 
         {/* ============ D. MENU PHOTOS … NEXT PROJECT ============ */}
-        <section className="relative h-[calc(3565*var(--u))]">
+        <section className="relative h-[calc(3364*var(--u))]">
           <MobilePic
             file="9-1.png"
             alt="Menu cards with illustrated dishes among autumn leaves"
@@ -689,15 +694,15 @@ function AlchiKitchenMobile() {
             </p>
           </MobileCopy>
           <MobilePic
-            file="10.png"
+            file="10-mobile.jpg"
             alt="An archival black-and-white photograph of a Ladakhi kitchen"
-            box={[95, md(5956), 200, 245]}
-            img={[200]}
-            intrinsic={[913, 1120]}
+            box={[0, md(5939), 390, 303]}
+            img={[390]}
+            intrinsic={[1170, 909]}
           />
           <p
             className="font-cormorant absolute top-(--y) left-(--x) w-(--w) text-center text-[length:calc(12*var(--u))] leading-[calc(17*var(--u))] tracking-[-0.01em] text-[#7d7062]"
-            style={at(72, md(6214), 246)}
+            style={at(72, md(6266), 246)}
           >
             Inspired from the
             <br />
@@ -707,28 +712,28 @@ function AlchiKitchenMobile() {
           <MobilePic
             file="11-1.png"
             alt="The Alchi Kitchen digital menu cover"
-            box={[77, md(6345), 114, 161]}
+            box={[77, md(6354), 114, 161]}
             img={[118, -2]}
             intrinsic={[330, 451]}
           />
           <MobilePic
             file="11-2.png"
             alt="A digital menu page of soups"
-            box={[197, md(6346), 114, 160]}
+            box={[197, md(6355), 114, 160]}
             img={[118, -2]}
             intrinsic={[330, 451]}
           />
           <MobilePic
             file="11-3.png"
             alt="A digital menu page with Thukpa"
-            box={[78, md(6510), 113, 161]}
+            box={[78, md(6519), 113, 161]}
             img={[118, -2]}
             intrinsic={[330, 451]}
           />
           <MobilePic
             file="11-4.png"
             alt="A digital menu page with Tain Tain and Khambir"
-            box={[199, md(6510), 113, 161]}
+            box={[199, md(6519), 113, 161]}
             img={[118, -2]}
             intrinsic={[330, 451]}
           />
@@ -736,14 +741,14 @@ function AlchiKitchenMobile() {
           <MobilePic
             file="12-1.png"
             alt="A hand holding the printed Alchi Kitchen menu in an autumn orchard"
-            box={[4, md(6791), 194, 225]}
+            box={[4, md(6762), 194, 225]}
             img={[194]}
             intrinsic={[913, 1061]}
           />
           <MobilePic
             file="12-2.png"
             alt="An open Alchi Kitchen menu showing Mok Mok, Skyu, Chutagi and O-Skyu"
-            box={[197, md(6791), 193, 224]}
+            box={[197, md(6762), 193, 224]}
             img={[193]}
             intrinsic={[913, 1061]}
           />
@@ -754,7 +759,7 @@ function AlchiKitchenMobile() {
             height={518}
             sizes="150px"
             className="absolute top-(--y) left-(--x) h-auto w-(--w)"
-            style={at(62, md(7153), 150)}
+            style={at(66, md(7030), 144)}
           />
           <OptimizedImage
             src={`${IMG}/13-2.png`}
@@ -763,28 +768,28 @@ function AlchiKitchenMobile() {
             height={528}
             sizes="160px"
             className="absolute top-(--y) left-(--x) h-auto w-(--w)"
-            style={at(169, md(7213), 160)}
+            style={at(178, md(7090), 145)}
           />
           <MobilePic
             file="14.png"
             alt="The Alchi Kitchen placard standing on a stone ledge"
-            box={[0, md(7546), 390, 453]}
+            box={[0, md(7371), 390, 453]}
             img={[390]}
             intrinsic={[913, 1061]}
           />
 
-          <MobileHeading x={50} y={md(8079)} large>
+          <MobileHeading x={50} y={md(7878)} large>
             Features
           </MobileHeading>
           {FEATURES.map(({ file, alt, href }, i) => {
             // Mobile frame logo boxes (x, y, w, h), in FEATURES order.
             const [x, y, w, h] = (
               [
-                [49, 8143, 67, 38],
-                [155, 8151, 60, 21],
-                [254, 8151, 69, 20],
-                [49, 8201, 71, 16],
-                [159, 8190, 42, 32],
+                [49, 7941, 67, 38],
+                [155, 7949, 60, 21],
+                [254, 7949, 69, 20],
+                [49, 7999, 71, 16],
+                [159, 7988, 42, 32],
               ] as const
             )[i];
             return (
@@ -808,14 +813,14 @@ function AlchiKitchenMobile() {
             );
           })}
 
-          <MobileHeading x={50} y={md(8275)} large>
+          <MobileHeading x={50} y={md(8074)} large>
             Team
           </MobileHeading>
           {TEAM.map(([role, name], i) => (
             <p
               key={role}
               className="absolute top-(--y) left-(--x) text-[length:calc(12*var(--u))] leading-[calc(13.8*var(--u))] tracking-[0.02em] whitespace-nowrap text-[#9b9484] uppercase"
-              style={at(49, md(8339) + i * 19)}
+              style={at(49, md(8138) + i * 19)}
             >
               <span className="font-helvetica inline-block w-[calc(129*var(--u))] font-bold">
                 {role}
@@ -826,17 +831,17 @@ function AlchiKitchenMobile() {
 
           <p
             aria-hidden
-            className="font-cormorant absolute top-[calc(3386*var(--u))] w-full pr-[calc(10*var(--u))] text-center text-[length:calc(40*var(--u))] leading-[calc(40*var(--u))] text-[#7d7062]"
+            className="font-cormorant absolute top-[calc(3185*var(--u))] w-full pr-[calc(10*var(--u))] text-center text-[length:calc(40*var(--u))] leading-[calc(40*var(--u))] text-[#7d7062]"
           >
             &gt;
           </p>
           <Link
             href="/work/silk-route-atelier"
-            className="font-cormorant absolute top-[calc(3435*var(--u))] w-full text-center text-[length:calc(40*var(--u))] leading-[calc(40*var(--u))] tracking-[-0.06em] text-[#7d7062]"
+            className="font-cormorant absolute top-[calc(3234*var(--u))] w-full text-center text-[length:calc(40*var(--u))] leading-[calc(40*var(--u))] tracking-[-0.06em] text-[#7d7062]"
           >
             Next Project
           </Link>
-          <p className="font-helvetica-regular absolute top-[calc(3492*var(--u))] w-full text-center text-[length:calc(11.5*var(--u))] leading-[calc(12.65*var(--u))] tracking-[0.02em] text-[#9b9484] uppercase">
+          <p className="font-helvetica-regular absolute top-[calc(3291*var(--u))] w-full text-center text-[length:calc(11.5*var(--u))] leading-[calc(12.65*var(--u))] tracking-[0.02em] text-[#9b9484] uppercase">
             The Silk Route Atelier
           </p>
         </section>
@@ -868,13 +873,23 @@ export function AlchiKitchenPage() {
               className="font-helvetica absolute bottom-6 left-6 text-sm font-bold tracking-[0.04em] text-white uppercase opacity-80 xl:top-(--y) xl:bottom-auto xl:left-(--x) xl:w-(--w) xl:text-[length:calc(28*var(--u))] xl:tracking-[calc(0.56*var(--u))]"
               style={at(103, 507, 348)}
             >
-              2025 / ۲۰۲۵
+              2025 /{" "}
+              <Image
+                src={yearTibetan}
+                alt="༢༠༢༥"
+                className="inline-block h-[0.72em] w-auto align-[-0.14em]"
+              />
             </p>
             <p
               className="font-helvetica absolute right-6 bottom-6 text-right text-sm font-bold tracking-[0.04em] text-white uppercase opacity-80 xl:top-(--y) xl:right-auto xl:bottom-auto xl:left-(--x) xl:w-(--w) xl:text-[length:calc(28*var(--u))] xl:tracking-[calc(0.56*var(--u))]"
               style={at(1469, 507, 348)}
             >
-              AJC in Ladakh / لداخ
+              AJC in Ladakh /{" "}
+              <Image
+                src={ladakhTibetan}
+                alt="ལ་དྭགས"
+                className="inline-block h-[1.27em] w-auto align-[-0.64em]"
+              />
             </p>
           </div>
 
@@ -896,14 +911,13 @@ export function AlchiKitchenPage() {
             y={1350}
             width={677}
             full={aboutFull}
-            preview={aboutPreview}
-            toggle={{ x: 0, y: 310 }}
-            gapBelow={279}
+            toggle={{ x: 0, y: 279 }}
+            gapBelow={310}
           />
         </section>
 
         {/* ============ B. IDENTITY … THE MENU (Figma y 1962–9611) ============ */}
-        <div className="relative flex flex-col gap-10 pb-10 xl:block xl:h-[calc(7649*var(--u))] xl:gap-0 xl:pb-0">
+        <div className="relative flex flex-col gap-10 pb-10 xl:block xl:h-[calc(7509*var(--u))] xl:gap-0 xl:pb-0">
           <Pic
             file="2.png"
             alt="An Alchi Kitchen brass-toned card resting on tree bark"
@@ -929,23 +943,22 @@ export function AlchiKitchenPage() {
           <Pic
             file="4.png"
             alt="Hand-lettered Tibetan calligraphy on aged paper"
-            x={38}
-            top={b(4200)}
+            x={109}
+            top={b(4014)}
             w={917}
             h={926}
           />
           <Pic
             file="4-1.png"
             alt="The Alchi Kitchen wordmark in Tibetan script"
-            x={981}
-            top={b(4859)}
+            x={1090}
+            top={b(4673)}
             w={492}
             h={82}
             contain
             className="mx-auto max-w-xs px-6 xl:max-w-none xl:px-0"
           />
-          {/* Final review: lifted so the last line ends on the image base (y 5126). */}
-          <Copy x={981} y={b(4958)} w={584}>
+          <Copy x={1090} y={b(4807)} w={633}>
             The Alchi wordmark is crafted in a custom ink-pen script, directly inspired by the lines
             and curves found in the calligraphy of ancient regional literature and Buddhist
             manuscripts. In contrast, Kitchen is typeset in a structured, locally adapted script.
@@ -999,7 +1012,7 @@ export function AlchiKitchenPage() {
               file="6-1.png"
               alt="The flat rooftops of Ladakhi homes in sepia"
               x={0}
-              top={b(7106)}
+              top={b(7106 - ICONOGRAPHY_TRIM)}
               w={1920}
               h={1073}
             />
@@ -1007,7 +1020,7 @@ export function AlchiKitchenPage() {
               file="6-Layer.png"
               alt="The Alchi Kitchen logo: a Ladakhi house with the morning sun above it"
               x={816}
-              top={b(7508)}
+              top={b(7508 - ICONOGRAPHY_TRIM)}
               w={326}
               h={269}
               contain
@@ -1019,7 +1032,7 @@ export function AlchiKitchenPage() {
           {/* ---- The Menu: illustrations (0.5s cycle) beside the card spread ---- */}
           <div
             className="relative mx-6 aspect-[600/520] xl:absolute xl:top-(--y) xl:left-(--x) xl:m-0 xl:aspect-auto xl:h-(--h) xl:w-(--w)"
-            style={{ ...at(170, b(8420), 600), "--h": u(520) } as CSSProperties}
+            style={{ ...at(170, b(8420 - ICONOGRAPHY_TRIM), 600), "--h": u(520) } as CSSProperties}
           >
             <AlchiIllustrationCycle images={ILLUSTRATIONS} />
           </div>
@@ -1027,11 +1040,11 @@ export function AlchiKitchenPage() {
             file="8.png"
             alt="Alchi Kitchen menu cards scattered among dry leaves"
             x={981}
-            top={b(8176)}
+            top={b(8176 - ICONOGRAPHY_TRIM)}
             w={939}
             h={1075}
           />
-          <Heading x={109} y={b(9397)}>
+          <Heading x={109} y={b(9397 - ICONOGRAPHY_TRIM)}>
             The Menu
           </Heading>
         </div>
@@ -1161,10 +1174,10 @@ export function AlchiKitchenPage() {
           </Heading>
           <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-6 px-6 xl:contents">
             {FEATURES.map(({ file, alt, href, x: fx, y: fy, w: fw, h: fh }) => {
-              // Shown smaller than the Figma size, kept centred on the same spot.
+              // Shown smaller than the Figma size, keeping its left edge so the row starts under the heading.
               const w = Math.round(fw * FEATURE_SCALE);
               const h = Math.round(fh * FEATURE_SCALE);
-              const x = Math.round(fx + (fw - w) / 2);
+              const x = fx;
               const y = Math.round(fy + (fh - h) / 2);
               return (
                 <a
@@ -1189,15 +1202,15 @@ export function AlchiKitchenPage() {
           </div>
 
           {/* ---- Team ---- */}
-          <Heading x={109} y={d(16552)} small>
+          <Heading x={109} y={d(16546)}>
             Team
           </Heading>
           <div className="flex flex-col gap-2 px-6 xl:contents">
             {TEAM.map(([role, name], i) => (
               <p
                 key={role}
-                className="text-sm tracking-[0.02em] text-[#9b9484] uppercase xl:absolute xl:top-(--y) xl:left-(--x) xl:text-[length:calc(16*var(--u))] xl:leading-[calc(20*var(--u))] xl:tracking-[calc(0.32*var(--u))] xl:whitespace-nowrap"
-                style={at(499, d(16561) + i * 30, 241)}
+                className="text-sm tracking-[0.02em] text-[#9b9484] uppercase xl:absolute xl:top-(--y) xl:left-(--x) xl:text-[length:calc(20*var(--u))] xl:leading-[calc(23*var(--u))] xl:tracking-[calc(0.4*var(--u))] xl:whitespace-nowrap"
+                style={at(499, d(16561) + i * 36, 253)}
               >
                 <span className="font-helvetica mr-3 font-bold xl:mr-0 xl:inline-block xl:w-(--w)">
                   {role}

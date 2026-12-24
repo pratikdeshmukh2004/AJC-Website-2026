@@ -10,6 +10,7 @@ import {
   Row,
   TeamRow,
 } from "@/components/work/ExperienceCanvas";
+import { AwardBanner } from "@/components/work/AwardBanner";
 import { VirsaExpandableIntro } from "@/components/work/VirsaExpandableIntro";
 import { VirsaFilmPlayer } from "@/components/work/VirsaFilmPlayer";
 import { assetPath, at, u } from "@/lib/utils";
@@ -122,11 +123,11 @@ export function VirsaExperiencesPage() {
                   living theater of history, culture, and lineage.
                 </p>
                 <p>
-                  Our strategy was to architect an unexpected epitome of luxury and culinary
-                  excellence, set precisely where you’d least expect it. By designing a multi-tiered
-                  ecosystem of sensory guest rituals—spanning dramatic frontier dining, royal
-                  heritage, and indigenous craftsmanship—we transformed heritage preservation into
-                  an active, breathing luxury experience.
+                  Our approach was to build an unexpected sense of place and culinary weight,
+                  precisely where you would least expect it. Through a sequence of rituals shaped by
+                  dramatic tables, the frontier landscape, and Baltistan’s craft, we designed an
+                  experience program where heritage revival becomes a living, breathing expression
+                  of community.
                 </p>
               </div>
             }
@@ -721,23 +722,10 @@ export function VirsaExperiencesPage() {
             PR &amp; Media
           </h2>
           {/* Award banner (Figma y27322), linked to the Travel + Leisure award story. */}
-          <a
-            href="https://www.travelandleisureasia.com/in/news/best-domestic-hotels-iba-2025/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="-mx-6 block transition-opacity duration-300 hover:opacity-90 max-md:mx-0 max-md:mt-[60px] xl:contents"
-          >
-            <Pic
-              src={`${IMG}/award.png`}
-              alt="Travel + Leisure India’s Best Awards 2025: Best Boutique Stay"
-              x={0}
-              top={d(27322)}
-              w={1920}
-              h={1080}
-              mobileAspect="3 / 5"
-              m="390 / 627"
-            />
-          </a>
+          <AwardBanner
+            className="relative -mx-6 max-md:mx-0 max-md:mt-[60px] md:aspect-[1920/1080] xl:absolute xl:top-(--y) xl:left-0 xl:mx-0 xl:w-full"
+            style={at(0, d(27322))}
+          />
           <h2 className="font-cormorant text-3xl leading-none tracking-[-0.06em] text-[#7d7062] max-md:mt-[34px] max-md:pl-[49px] max-md:text-[45px] max-md:leading-[42px] xl:hidden">
             Features
           </h2>

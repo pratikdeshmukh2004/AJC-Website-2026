@@ -63,7 +63,7 @@ test("headings use Cormorant, body uses Helvetica, text color is #8B7F73", async
   await expect(heading).toHaveCSS("font-family", /Cormorant Garamond/);
   await expect(heading).toHaveCSS("color", RGB);
 
-  const body = page.getByText("It is where the past and the present");
+  const body = page.getByText("It is where we believe luxury");
   await expect(body).toHaveCSS("font-family", /Helvetica Neue AJC/);
   await expect(body).toHaveCSS("color", RGB);
 });

@@ -71,20 +71,17 @@ export function ProjectCard({
 }
 
 /**
- * Figma: ~52px gap below the images, then a top-aligned two-column row —
- * title on the left, narrative on the right — collapsing to one column on
- * mobile.
+ * Figma (node 3306:69): ~51px under the photos, a two-column row lined up with
+ * them, title 80/65 and narrative 30/30, scaled with the viewport. Phone frame
+ * (4380:1189): title 30, narrative 12/12 in one 252px column.
  */
 function CardText({ project }: { project: Project }) {
   return (
-    <div className="mt-8 grid grid-cols-1 gap-y-3 md:mt-[44px] md:grid-cols-2 md:items-center md:gap-x-3 md:px-[clamp(1rem,2vw,2.5rem)]">
-      {/* Client review: Figma 80px read as too big and crowded, so the title scales 36-60px */}
-      <h2 className="font-cormorant text-ink text-3xl leading-[1.05] tracking-[-0.05em] md:text-[clamp(2.25rem,3.4vw,3.75rem)] md:leading-[1.05]">
+    <div className="mt-6 grid grid-cols-1 gap-y-3 md:mt-[clamp(1.5rem,2.65vw,51px)] md:grid-cols-2 md:items-start md:gap-x-3">
+      <h2 className="font-cormorant text-ink text-[30px] leading-none tracking-[-0.06em] md:text-[clamp(2rem,4.1667vw,80px)] md:leading-[0.8125]">
         {project.title}
       </h2>
-      {/* Figma: Cormorant Garamond 30px, line-height 30px, tracking -1.8px (-0.06em), taupe.
-          Block width ~849px in the design. */}
-      <p className="font-cormorant text-ink-soft max-w-[640px] text-lg leading-[1.2] tracking-[-0.04em] md:text-[clamp(1rem,1.25vw,1.375rem)] md:leading-[1.25]">
+      <p className="font-cormorant text-ink-soft max-w-[252px] text-[12px] leading-none tracking-[-0.06em] md:max-w-none md:text-[clamp(0.875rem,1.5625vw,30px)]">
         {project.description}
       </p>
     </div>

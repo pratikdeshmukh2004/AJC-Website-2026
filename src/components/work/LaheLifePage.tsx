@@ -262,7 +262,7 @@ function LaheLifeMobile() {
             Lahé Life
           </h1>
           <p
-            className="font-helvetica-regular text-taupe absolute top-(--y) left-(--x) w-(--w) text-[length:calc(12*var(--u))] leading-[calc(14*var(--u))] tracking-[0.02em] uppercase opacity-80"
+            className="font-helvetica-regular text-taupe absolute top-(--y) left-(--x) w-(--w) text-[length:calc(12*var(--u))] leading-[calc(19*var(--u))] tracking-[0.02em] uppercase opacity-80"
             style={at(55, 864, 150)}
           >
             Brand Identity
@@ -367,7 +367,7 @@ function LaheLifeMobile() {
               width={1920}
               height={1080}
               sizes="100vw"
-              className="absolute inset-0 h-full w-full object-cover"
+              className="absolute inset-y-0 -left-[1%] h-full w-[101%] max-w-none object-cover"
             />
           </div>
           <div className="absolute top-[calc(1198*var(--u))] left-[calc(33*var(--u))] grid w-[calc(324*var(--u))] grid-cols-6">
@@ -479,7 +479,7 @@ export function LaheLifePage() {
           Lahé Life
         </h1>
         <p
-          className="font-helvetica-regular text-taupe px-6 text-lg tracking-[0.02em] uppercase opacity-80 xl:absolute xl:top-(--y) xl:left-(--x) xl:w-(--w) xl:p-0 xl:text-[length:calc(28*var(--u))] xl:leading-[0.9976] xl:tracking-[calc(0.56*var(--u))]"
+          className="font-helvetica-regular text-taupe px-6 text-lg tracking-[0.02em] uppercase opacity-80 xl:absolute xl:top-(--y) xl:left-(--x) xl:w-(--w) xl:p-0 xl:text-[length:calc(28*var(--u))] xl:leading-[calc(32*var(--u))] xl:tracking-[calc(0.56*var(--u))]"
           style={at(109, 1435, 523)}
         >
           Brand Identity
@@ -571,14 +571,15 @@ export function LaheLifePage() {
         </Copy>
 
         {/* ============ COLOUR PALETTE: sea band with swatches (Figma y4023, 1080 tall) ============ */}
-        <section className="relative mt-10 w-full py-16 xl:absolute xl:top-[calc(4023*var(--u))] xl:left-0 xl:m-0 xl:h-[calc(1080*var(--u))] xl:p-0">
+        <section className="relative mt-10 w-full py-16 xl:absolute xl:top-[calc(4023*var(--u))] xl:left-0 xl:m-0 xl:h-[calc(1080*var(--u))] xl:overflow-hidden xl:p-0">
           <OptimizedImage
             src={`${IMG}/4.png`}
             alt="Dark, rippling water"
             width={1920}
             height={1080}
             sizes="(min-width: 1920px) 1920px, 100vw"
-            className="absolute inset-0 h-full w-full object-cover"
+            // The file has a 10px empty strip on its left edge: shifted out of view.
+            className="absolute inset-y-0 -left-[1%] h-full w-[101%] max-w-none object-cover"
           />
           {/* Figma "Group 50": 992 wide, 6-column grid so the three rows line up */}
           <div className="relative mx-6 grid grid-cols-6 xl:absolute xl:top-[calc(364*var(--u))] xl:left-[calc(464*var(--u))] xl:m-0 xl:w-[calc(992*var(--u))]">

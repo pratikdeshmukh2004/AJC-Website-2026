@@ -4,25 +4,36 @@ import { useEffect, useState, type CSSProperties } from "react";
 import Image, { type StaticImageData } from "next/image";
 import { cn, fig, u } from "@/lib/utils";
 // Static imports: Next fingerprints the files and applies the basePath itself.
-import mountain from "../../../public/images/philosophy/carousel-mountain.png";
-import firstLetter from "../../../public/images/philosophy/carousel-first-letter.jpg";
-import leh from "../../../public/images/philosophy/carousel-leh.png";
-import typewriter from "../../../public/images/philosophy/carousel-typewriter.png";
-import birthday from "../../../public/images/philosophy/carousel-birthday.png";
-import child from "../../../public/images/philosophy/carousel-child.png";
-import forest from "../../../public/images/philosophy/carousel-forest.png";
+import mountain from "../../../public/images/philosophy/carousel-2-mountain.jpg";
+import firstLetter from "../../../public/images/philosophy/carousel-3-1-first-letter.jpg";
+import leh from "../../../public/images/philosophy/carousel-3-2-leh.jpg";
+import typewriter from "../../../public/images/philosophy/carousel-1-typewriter.jpg";
+import birthday from "../../../public/images/philosophy/carousel-5-birthday.jpg";
+import child from "../../../public/images/philosophy/carousel-4-child.jpg";
+import forest from "../../../public/images/philosophy/carousel-6-forest.jpg";
 
 /*
   Photo carousel — Figma: PHILOSOPHY, y3777 (1920 frame).
-  Six slides in a loop, three on screen at a time (one on phones), 138px apart and centred. The first three are: a portrait mountain (297 x 383), a
-  stacked pair (375 wide: 107 card, 34 gap, 251 photo) and a typewriter
-  (389 x 383). The arrows (x149 / x1743) rotate the slides in a loop.
+  Six slides in a loop, three on screen at a time (one on phones), 138px apart and centred. The first three are: a typewriter (389 wide), a portrait
+  mountain (297) and a stacked pair (375: typed card, 34 gap, photo). The arrows (x149 / x1743) rotate the slides in a loop.
   On phones one slide shows at a time. Clicking a photo opens it enlarged.
 */
 type Photo = { src: StaticImageData; alt: string };
 type Zoom = (photo: Photo) => void;
 
+// Same order as the client's Drive folder: 1, 2, 3-1 with 3-2, 4, 5, 6.
 const SLIDES = [
+  {
+    key: "typewriter",
+    width: 389,
+    body: (zoom: Zoom) => (
+      <ZoomablePhoto
+        src={typewriter}
+        alt="A vintage typewriter with a sheet of paper in it."
+        zoom={zoom}
+      />
+    ),
+  },
   {
     key: "mountain",
     width: 297,
@@ -53,12 +64,12 @@ const SLIDES = [
     ),
   },
   {
-    key: "typewriter",
-    width: 389,
+    key: "child",
+    width: 420,
     body: (zoom: Zoom) => (
       <ZoomablePhoto
-        src={typewriter}
-        alt="A vintage typewriter with a sheet of paper in it."
+        src={child}
+        alt="A small child in a white dress on a clear inflatable chair, in black and white."
         zoom={zoom}
       />
     ),
@@ -70,17 +81,6 @@ const SLIDES = [
       <ZoomablePhoto
         src={birthday}
         alt="A family at a birthday under a Happy Birthday banner: a woman, a man and three children on a bed, in black and white."
-        zoom={zoom}
-      />
-    ),
-  },
-  {
-    key: "child",
-    width: 420,
-    body: (zoom: Zoom) => (
-      <ZoomablePhoto
-        src={child}
-        alt="A small child in a white dress on a clear inflatable chair, in black and white."
         zoom={zoom}
       />
     ),
@@ -100,10 +100,10 @@ const SLIDES = [
 
 /**
  * `mobile` sizes it from the 390px frame (needs `--u` from the page): one slide
- * at a time, starting on the letter + Leh pair.
+ * at a time.
  */
 export function PhotoCarousel({ mobile = false }: { mobile?: boolean }) {
-  const [offset, setOffset] = useState(mobile ? 1 : 0);
+  const [offset, setOffset] = useState(0);
   // Slide width: Figma 1920 px scaled, or the mobile frame (218px for the 375px pair).
   const slideW = (w: number) => (mobile ? u((w * 218) / 375) : fig(w, "14rem"));
   // Which way the last step went (0 until the first click), so photos slide in from that side.
