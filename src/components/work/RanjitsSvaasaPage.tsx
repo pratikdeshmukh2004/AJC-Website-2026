@@ -11,6 +11,7 @@ import {
 } from "react";
 import Link from "next/link";
 import OptimizedImage from "@/components/ui/OptimizedImage";
+import { PhoneCover } from "@/components/work/PhoneCover";
 import { AudioToggle } from "@/components/work/AudioToggle";
 import { Expandable } from "@/components/ui/Expandable";
 import { ReadMoreCopy, useFollowsSlide } from "@/components/work/ReadMoreCopy";
@@ -27,7 +28,7 @@ import { assetPath, at, cn, u } from "@/lib/utils";
   the 1920 x 26040 frame. Colours: cream #fdfbf4 (page), taupe #7d7062
   (headings), sage #9b9484 (body).
 
-  Interactions (Figma comments): the POST list stays in view and
+  Interactions (Figma comments): the POST list follows the reader and
   scrolls to that post; each
   post's flourish is a music toggle (dim = muted, bright = playing).
 */
@@ -145,11 +146,12 @@ export function RanjitsSvaasaPage() {
                   The Archival
                 </h2>
 
-                {/* Post index: sticks beside the posts down to the last one. */}
+                {/* Post index: sticks beside the posts down to the last one. It spans the whole
+                    left margin, so hovering anywhere there brings it back. */}
                 <div className="absolute top-[calc(3971*var(--u))] left-[calc(109*var(--u))] h-[calc(10440*var(--u))]">
                   <PostTimeline
                     prefix="post-"
-                    className="sticky top-[calc(120*var(--u))] flex flex-col text-[length:calc(25*var(--u))] leading-[calc(54*var(--u))] tracking-[calc(0.5*var(--u))]"
+                    className="sticky top-[calc(120*var(--u))] -ml-[calc(109*var(--u))] flex w-[calc(270*var(--u))] flex-col items-start pl-[calc(109*var(--u))] text-[length:calc(25*var(--u))] leading-[calc(54*var(--u))] tracking-[calc(0.5*var(--u))]"
                   />
                 </div>
 
@@ -986,10 +988,14 @@ const SOCIAL_TOP = 8100;
 const GRID_COL_X = [185, 444, 704, 966, 1225, 1485];
 const GRID_ROW_Y = [89, 544];
 const GRID_SCALE = 150 / 447;
+/** How long the stuck POST list stays once scrolling stops, in ms. */
+const POST_LIST_LINGER = 2000;
 
 /**
  * The POST 01–11 list. Follows the reader down the posts (its parent sets how
- * far it sticks) and marks the post on screen. `bar`: the phone's one-line
+ * far it sticks) and marks the post on screen. While stuck it shows during a
+ * scroll, fades once the reader stops, and returns on hover over the left side
+ * (client review: "sticky but disappearing"). `bar`: the phone's one-line
  * version, shown only once it is stuck to the top of the screen.
  */
 function PostTimeline({
@@ -1005,8 +1011,10 @@ function PostTimeline({
   const navRef = useRef<HTMLElement>(null);
   const [active, setActive] = useState(1);
   const [stuck, setStuck] = useState(false);
+  const [resting, setResting] = useState(false);
 
   useEffect(() => {
+    let rest: number | undefined;
     const update = () => {
       const nav = navRef.current;
       // The layout for the other screen size is display:none.
@@ -1017,33 +1025,35 @@ function PostTimeline({
         if (photo && photo.getBoundingClientRect().top < window.innerHeight * 0.35) current = post;
       }
       setActive(current);
-      setStuck((nav.parentElement?.getBoundingClientRect().top ?? 1) < 0);
+      const { position, top } = getComputedStyle(nav);
+      const stickTop = parseFloat(top) || 0;
+      const parentTop = nav.parentElement?.getBoundingClientRect().top ?? stickTop;
+      // The phone's full list is not sticky: it simply scrolls away, never fades.
+      setStuck(position === "sticky" && parentTop < stickTop);
+      setResting(false);
+      window.clearTimeout(rest);
+      rest = window.setTimeout(() => setResting(true), POST_LIST_LINGER);
     };
     update();
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
     return () => {
+      window.clearTimeout(rest);
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
     };
   }, [prefix]);
-
-  // Keep the current post in view in the phone bar.
-  useEffect(() => {
-    const nav = navRef.current;
-    const link = nav?.children[active - 1];
-    if (!bar || !nav || !(link instanceof HTMLElement)) return;
-    nav.scrollTo({ left: link.offsetLeft - nav.clientWidth / 3, behavior: "smooth" });
-  }, [bar, active]);
 
   return (
     <nav
       ref={navRef}
       aria-label="Archival posts"
       className={cn(
-        "font-helvetica text-sage font-bold",
-        bar && "transition-opacity duration-300",
-        bar && (stuck ? "pointer-events-auto" : "invisible opacity-0"),
+        "font-helvetica text-sage font-bold transition-opacity duration-300 focus-within:opacity-100 hover:opacity-100",
+        bar && (stuck ? "pointer-events-auto" : "invisible"),
+        ((bar && !stuck) || (stuck && resting)) && "opacity-0",
+        // Without a mouse nothing can reveal it first, so a tap must not hit a hidden link.
+        stuck && resting && "[@media(hover:none)]:pointer-events-none",
         className,
       )}
     >
@@ -1051,13 +1061,15 @@ function PostTimeline({
         <a
           key={post}
           href={`#${prefix}${post}`}
+          aria-label={`Post ${post}`}
           aria-current={active === i + 1 ? "true" : undefined}
           className={cn(
             "transition-[color,opacity] duration-300 hover:opacity-100",
             active === i + 1 ? "text-taupe opacity-100" : "opacity-63",
           )}
         >
-          POST {post}
+          {/* The bar shows numbers only, so all 11 fit without sideways scrolling. */}
+          {bar ? post : `POST ${post}`}
         </a>
       ))}
     </nav>
@@ -1214,29 +1226,17 @@ function RanjitsSvaasaMobile() {
       )}
 
       {/* ============ HERO + TITLE + CREDITS ============ */}
-      <section className="relative" style={{ height: u(HERO_HEIGHT) }}>
-        <OptimizedImage
-          src={`${IMG}/1.png`}
-          alt="Sunlit red-brick facade of Ranjit’s Svaasa with white columns"
-          width={1920}
-          height={1080}
-          priority
-          sizes="100vw"
-          // Left-weighted crop: the portrait frame shows the dome bay, which sits at the left of the landscape asset.
-          className="absolute top-0 left-0 h-[calc(700*var(--u))] w-full object-cover object-[6%_50%]"
-        />
-        <p
-          className="font-helvetica absolute top-(--y) left-0 w-full text-center text-[length:calc(15*var(--u))] leading-none font-bold tracking-[0.02em] whitespace-nowrap text-white uppercase opacity-80"
-          style={at(126, 94)}
-        >
-          AJC in Punjab / ਪੰਜਾਬ
-        </p>
-        <p
-          className="font-helvetica absolute top-(--y) left-0 w-full text-center text-[length:calc(15*var(--u))] leading-none font-bold tracking-[0.02em] whitespace-nowrap text-white uppercase opacity-80"
-          style={at(152, 617)}
-        >
-          2025 / २०२५
-        </p>
+      {/* Left-weighted crop: the portrait frame shows the dome bay, which sits at the left of the landscape asset. */}
+      <PhoneCover
+        src={`${IMG}/1.png`}
+        alt="Sunlit red-brick facade of Ranjit’s Svaasa with white columns"
+        width={1920}
+        height={1080}
+        place="AJC in Punjab / ਪੰਜਾਬ"
+        year="2025 / २०२५"
+        imgClassName="object-[6%_50%]"
+      />
+      <section className="relative -mt-[calc(700*var(--u))]" style={{ height: u(HERO_HEIGHT) }}>
         <h1
           className="font-cormorant text-taupe absolute top-(--y) left-(--x) text-[length:calc(44*var(--u))] leading-none tracking-[-0.06em] whitespace-nowrap"
           style={at(49, 759)}
@@ -1357,7 +1357,7 @@ function RanjitsSvaasaMobile() {
           <PostTimeline
             bar
             prefix="m-post-"
-            className="bg-cream sticky top-0 flex [scrollbar-width:none] gap-[calc(18*var(--u))] overflow-x-auto pr-[calc(64*var(--u))] pl-[calc(20*var(--u))] text-[length:calc(12*var(--u))] leading-[calc(62*var(--u))] tracking-[0.02em] whitespace-nowrap"
+            className="bg-cream sticky top-0 flex justify-between pr-[calc(76*var(--u))] pl-[calc(20*var(--u))] text-[length:calc(12*var(--u))] leading-[calc(62*var(--u))] tracking-[0.02em] whitespace-nowrap"
           />
         </div>
 

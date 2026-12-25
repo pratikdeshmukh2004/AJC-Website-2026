@@ -123,6 +123,17 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-helvetica);
+    /* Client review: text should not be copyable, and a long press on a phone
+       should not offer to save a photo. */
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  input,
+  textarea {
+    -webkit-user-select: text;
+    user-select: text;
   }
 
   h1,

@@ -141,20 +141,21 @@ export default function ContactPage() {
 
 /*
   Figma: CONTACT US mobile frame (updated node 4380:1353), 390 wide. Flow layout,
-  1 design px = var(--u). The first screen is the chair and headline alone; the
-  photo (390 x 315, marks only) now sits between it and the form.
+  1 design px = var(--u). The first screen holds the chair, the headline and the
+  "conversations" line whatever the phone's height (final review); the photo
+  (390 x 315, marks only) sits between it and the form.
 */
 function ContactMobile() {
   return (
     <main className="@container text-center [--u:calc(100cqw/390)] md:hidden">
-      <div className="flex flex-col items-center">
+      <div className="flex h-[min(calc(885*var(--u)),100svh)] min-h-[calc(560*var(--u))] flex-col items-center">
         <Image
           src={rockingChair}
           alt=""
           aria-hidden
           priority
           className="ajc-rock h-auto"
-          style={{ marginTop: u(234), width: u(196.6) }}
+          style={{ marginTop: `min(${u(234)}, 24svh)`, width: u(196.6) }}
         />
         <h1
           className="font-cormorant text-taupe tracking-[-0.06em]"
@@ -167,7 +168,8 @@ function ContactMobile() {
         <p
           className="font-helvetica-regular text-[#a2988e] uppercase"
           style={{
-            marginTop: u(162),
+            marginTop: "auto",
+            marginBottom: `min(${u(110)}, 9svh)`,
             width: u(200),
             fontSize: u(12.4),
             lineHeight: u(21),
@@ -177,10 +179,7 @@ function ContactMobile() {
           This is where we begin conversations
         </p>
       </div>
-      <div
-        className="relative w-full overflow-hidden"
-        style={{ marginTop: u(110), height: u(315) }}
-      >
+      <div className="relative w-full overflow-hidden" style={{ height: u(315) }}>
         <Image
           src={sittingRoom}
           alt="A pine tree on a hillside above misty mountain ridges, in sepia."

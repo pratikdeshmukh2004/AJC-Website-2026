@@ -18,7 +18,9 @@ test("renders the headline, eyebrow and contact details", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     /You’re in our\s*sitting room now\./,
   );
-  await expect(page.getByText("This is where we begin conversations")).toBeVisible();
+  await expect(
+    page.getByText("This is where we begin conversations").filter({ visible: true }),
+  ).toBeVisible();
   await expect(page.getByRole("heading", { name: "Say Hello!" })).toBeVisible();
   await expect(page.getByText("New Delhi, India")).toBeVisible();
 
@@ -78,13 +80,16 @@ test("stacks the photo above the form on phones", async ({ page }) => {
 });
 
 test("the rocking chair rocks, unless reduced motion is on", async ({ page, browser }) => {
-  const chair = page.locator("img.ajc-rock");
+  const chair = page.locator("img.ajc-rock").filter({ visible: true }).filter({ visible: true });
   await expect(chair).toHaveCSS("animation-name", "ajc-rock");
   await expect(chair).toHaveCSS("animation-iteration-count", "infinite");
 
   const calm = await browser.newPage({ reducedMotion: "reduce" });
   await calm.goto("/contact/");
-  await expect(calm.locator("img.ajc-rock")).toHaveCSS("animation-iteration-count", "1");
+  await expect(calm.locator("img.ajc-rock").filter({ visible: true })).toHaveCSS(
+    "animation-iteration-count",
+    "1",
+  );
   await calm.close();
 });
 
@@ -127,7 +132,7 @@ test("the photo, chair and script load without errors", async ({ page }) => {
     }
   });
   await page.reload();
-  for (const img of await page.locator("main img").all()) {
+  for (const img of await page.locator("main img").filter({ visible: true }).all()) {
     await expect
       .poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0))
       .toBe(true);

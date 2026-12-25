@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
+import { PhoneCover } from "@/components/work/PhoneCover";
 import {
   Copy,
   ExperienceSection,
@@ -32,7 +33,6 @@ import { assetPath, at, u } from "@/lib/utils";
 */
 
 const IMG = assetPath("/images/projects/haveli-experiences/experiences");
-const POSTER = assetPath("/images/projects/haveli-experiences/imgScreenshot20260618At61204Pm1.png");
 
 const D_TOP = 3900;
 /** Bottom of the frame's content: the Next Project label (y 20908) plus breathing room. */
@@ -44,7 +44,17 @@ export function HaveliExperiencesPage() {
     <div className="@container relative mx-auto w-full max-w-[1920px] overflow-hidden bg-[#fdfbf4] [--u:calc(100cqw/1920)]">
       {/* ============ A. HERO + INTRO (Figma y 0–1965) ============ */}
       <section className="relative flex flex-col gap-8 max-md:gap-0 xl:block xl:min-h-[calc(1965*var(--u))] xl:gap-0">
-        <div className="relative xl:contents">
+        <PhoneCover
+          src={`${IMG}/0d3a8946-2-1.jpg`}
+          alt="A Kathak dancer in white, seen through the carved balustrade of the haveli"
+          width={1939}
+          height={1086}
+          place="AJC in Old Delhi / दिल्ली"
+          year="2025 / २०२५"
+          imgClassName="object-[50%_50%]"
+          className="xl:hidden"
+        />
+        <div className="hidden xl:contents">
           <Pic
             src={`${IMG}/0d3a8946-2-1.jpg`}
             alt="A Kathak dancer in white, seen through the carved balustrade of the haveli"
@@ -63,7 +73,7 @@ export function HaveliExperiencesPage() {
             2025 / २०२५
           </p>
           <p
-            className="font-helvetica absolute top-24 left-0 w-full text-center text-sm font-bold tracking-[0.04em] text-white uppercase opacity-80 max-md:top-[88px] max-md:text-[15px] xl:top-(--y) xl:right-auto xl:bottom-auto xl:left-(--x) xl:w-(--w) xl:text-right xl:text-[length:calc(28*var(--u))] xl:tracking-[calc(0.56*var(--u))]"
+            className="font-helvetica absolute top-1/2 left-0 w-full -translate-y-1/2 text-center text-sm font-bold tracking-[0.04em] text-white uppercase opacity-80 max-md:text-[15px] xl:top-(--y) xl:right-auto xl:bottom-auto xl:left-(--x) xl:w-(--w) xl:translate-y-0 xl:text-right xl:text-[length:calc(28*var(--u))] xl:tracking-[calc(0.56*var(--u))]"
             style={at(1429, 520, 388)}
           >
             AJC in Old Delhi / दिल्ली
@@ -250,7 +260,7 @@ export function HaveliExperiencesPage() {
             w={458}
             h={712}
           />
-          <Row cols={[896, 458]} className="max-md:mt-[73px]">
+          <Row cols={[896, 458]} className="max-md:mt-[37px] max-md:px-[16px]">
             <Pic
               src={`${IMG}/dsc00715-1.jpg`}
               m="256 / 205"
@@ -281,8 +291,10 @@ export function HaveliExperiencesPage() {
             x={267}
             y={d(5550)}
             w={827}
+            className="max-md:max-w-none"
           >
-            The Dharampura Dinner
+            The Dharampura <br className="xl:hidden" />
+            Dinner
           </Heading>
           <Copy x={267} y={d(6193)} w={480}>
             A rare evening of fine-dining and culture hosted within the 200-year-old UNESCO-awarded
@@ -422,7 +434,8 @@ export function HaveliExperiencesPage() {
             y={d(10833)}
             w={827}
           >
-            Tea Making in India
+            Tea Making <br className="xl:hidden" />
+            in India
           </Heading>
           <Copy x={267} y={d(11515)} w={501}>
             For the global traveler, India begins with chai. On a slow afternoon, we invite guests
@@ -490,9 +503,10 @@ export function HaveliExperiencesPage() {
             x={267}
             y={d(13536)}
             w={827}
+            className="max-md:max-w-none"
           >
-            The Purani Dilli
-            <br />
+            The Purani <br className="xl:hidden" />
+            Dilli <br className="max-xl:hidden" />
             Lunch
           </Heading>
           <Copy x={267} y={d(14176)} w={501}>
@@ -642,15 +656,20 @@ export function HaveliExperiencesPage() {
                 video: assetPath("/videos/haveli-experiences/9-2-Video.mp4"),
               },
               {
-                src: POSTER,
-                alt: "the Haveli Dharampura film",
-                video: assetPath("/images/projects/haveli-experiences/videos/2%20-%20Video.mp4"),
+                src: `${IMG}/film-9-3.jpg`,
+                alt: "the courtyard table film",
+                video: assetPath("/videos/haveli-experiences/9-3-Video.mp4"),
+              },
+              {
+                src: `${IMG}/film-9-4.jpg`,
+                alt: "the dance and dinner film",
+                video: assetPath("/videos/haveli-experiences/9-4-Video.mp4"),
               },
             ]}
           />
         </div>
 
-        {/* ---- Listed On ---- */}
+        {/* ---- Listed On ---- (logos at 70% of the frame, final review) */}
         <section className="flex flex-col gap-8 max-md:mt-[54px] max-md:gap-0 xl:contents">
           <Heading x={112} y={d(20017)} w={612} mobile="text-3xl leading-none">
             Listed On
@@ -660,35 +679,35 @@ export function HaveliExperiencesPage() {
               src={`${IMG}/image-53.png`}
               alt="Book a table at Haveli Dharampura on District by Zomato"
               href="https://www.district.in/dining/ncr/haveli-dharampura-chandni-chowk-new-delhi"
-              x={128}
-              y={d(20236)}
-              w={220}
-              h={88}
+              x={118}
+              y={d(20249)}
+              w={154}
+              h={62}
             />
             <PressLogo
               src={`${IMG}/image-38.png`}
               alt="Haveli Dharampura on Airbnb"
               href="https://www.airbnb.co.in/users/profile/1473020612257271223?previous_page_name=PdpHomeMarketplace"
-              x={473}
-              y={d(20236)}
-              w={252}
-              h={78}
+              x={413}
+              y={d(20252)}
+              w={176}
+              h={55}
             />
             <PressLogo
               src={`${IMG}/image-39.png`}
               alt="Dineout"
-              x={849}
-              y={d(20239)}
-              w={257}
-              h={75}
+              x={730}
+              y={d(20253)}
+              w={180}
+              h={53}
             />
             <PressLogo
               src={`${IMG}/image-40.png`}
               alt="BookMyShow"
-              x={1230}
-              y={d(20219)}
-              w={306}
-              h={115}
+              x={1051}
+              y={d(20239)}
+              w={214}
+              h={81}
             />
           </div>
         </section>

@@ -63,7 +63,7 @@ export function AboutWhatWeDo({ mobile = false }: { mobile?: boolean }) {
       className={cn(
         "font-helvetica-regular inline-block border-b-[length:calc(2*var(--u))] border-[#7d7062] tracking-[0.02em] text-[#7d7062] uppercase transition-opacity hover:opacity-70",
         mobile
-          ? "mt-[calc(20*var(--u))] text-[length:calc(13.4*var(--u))] leading-[calc(22*var(--u))]"
+          ? "mt-[calc(20*var(--u))] border-b-[length:var(--u)] text-[length:calc(10.5*var(--u))] leading-[calc(17*var(--u))]"
           : "mt-[calc(18*var(--u))] text-[length:calc(18*var(--u))] leading-[calc(26*var(--u))]",
       )}
     >

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Image, { type StaticImageData } from "next/image";
 import { cn } from "@/lib/utils";
 // Static imports: Next fingerprints the files and applies the basePath itself.
+import english from "../../../public/images/brand/scripts/english.svg";
 import gurmukhi from "../../../public/images/brand/scripts/gurmukhi.svg";
 import bengali from "../../../public/images/brand/scripts/bengali.svg";
 import devanagari from "../../../public/images/brand/scripts/devanagari.svg";
@@ -27,6 +28,12 @@ export const BRAND_SCRIPTS: BrandScript[] = [
   { src: devanagari, inkWidth: 133 },
   { src: tibetan, inkWidth: 223 },
   { src: urdu, inkWidth: 141 },
+];
+
+/** Phone footer only: there the cycling mark is the only name shown, so English leads it. */
+export const BRAND_SCRIPTS_WITH_ENGLISH: BrandScript[] = [
+  { src: english, inkWidth: 200 },
+  ...BRAND_SCRIPTS,
 ];
 
 /**

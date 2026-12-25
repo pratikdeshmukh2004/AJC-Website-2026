@@ -41,6 +41,7 @@ export function VirsaSlideCarousel({
   fit = "cover",
   mobile,
   responsive = false,
+  phoneArrows = "on-image",
   start = 0,
   onChange,
 }: {
@@ -64,6 +65,12 @@ export function VirsaSlideCarousel({
    * From xl up: the Figma canvas geometry. Off by default.
    */
   responsive?: boolean;
+  /**
+   * Where `responsive` puts the arrows on a phone: white over the photo, or
+   * `beside` it in the page margin, which the caller's side padding provides.
+   * `scroller` drops them: the slides glide by hand and a line below follows.
+   */
+  phoneArrows?: "on-image" | "beside" | "scroller";
   /** Index of the slide shown first. */
   start?: number;
   /** Called with the new slide index after each step, so a page can swap captions. */
@@ -73,6 +80,8 @@ export function VirsaSlideCarousel({
   // Which way the last step went, and the slide that is still sliding out.
   const [direction, setDirection] = useState(1);
   const [leaving, setLeaving] = useState<number | null>(null);
+  // How far the phone's hand-glided strip has scrolled, 0 to 1 (`scroller`).
+  const [glide, setGlide] = useState(0);
   const n = slides.length;
   const step = (delta: number) => {
     setDirection(delta);
@@ -89,19 +98,17 @@ export function VirsaSlideCarousel({
       ? sizesForBoth(box.w, 390)
       : sizesFor(box.w);
 
-  return (
+  const slider = (
     <section
       aria-roledescription="carousel"
       aria-label={label}
-      {...swipe(
-        () => step(-1),
-        () => step(1),
-      )}
+      {...swipe(step)}
       className={cn(
         responsive
           ? "relative aspect-(--ar) w-full md:aspect-auto md:h-(--h) xl:absolute xl:top-(--y) xl:left-0"
           : "absolute left-0 w-full",
         mobile && "top-(--my) h-(--mh) xl:top-(--y) xl:h-(--h)",
+        phoneArrows === "scroller" && "max-md:hidden",
       )}
       style={
         responsive
@@ -203,6 +210,8 @@ export function VirsaSlideCarousel({
           }
         }
         responsive={responsive && "left"}
+        light={responsive && phoneArrows === "on-image"}
+        beside={responsive && phoneArrows === "beside"}
         onClick={() => step(-1)}
       >
         &lt;
@@ -219,11 +228,53 @@ export function VirsaSlideCarousel({
           }
         }
         responsive={responsive && "right"}
+        light={responsive && phoneArrows === "on-image"}
+        beside={responsive && phoneArrows === "beside"}
         onClick={() => step(1)}
       >
         &gt;
       </ArrowButton>
     </section>
+  );
+
+  if (phoneArrows !== "scroller") return slider;
+
+  return (
+    <>
+      {slider}
+      <div className="md:hidden">
+        <div
+          role="group"
+          aria-roledescription="carousel"
+          aria-label={label}
+          tabIndex={0}
+          onScroll={({ currentTarget: strip }) =>
+            setGlide(strip.scrollLeft / Math.max(1, strip.scrollWidth - strip.clientWidth))
+          }
+          className="flex snap-x snap-mandatory [scrollbar-width:none] gap-[8px] overflow-x-auto [&::-webkit-scrollbar]:hidden"
+        >
+          {slides.map((item) => (
+            <OptimizedImage
+              key={item.src}
+              src={item.src}
+              alt={item.alt}
+              width={Math.round(box.w)}
+              height={Math.round(box.h)}
+              sizes="100vw"
+              style={{ aspectRatio: `${box.w} / ${box.h}` }}
+              className={cn("w-full shrink-0 snap-center", fitClass)}
+            />
+          ))}
+        </div>
+        <div aria-hidden className="mt-[18px] h-[2px] w-full bg-[#d9d9d9]">
+          {/* The thumb is a quarter of the line, so it has three of its own widths to travel. */}
+          <div
+            className="h-full w-1/4 bg-black/49"
+            style={{ transform: `translateX(${glide * 300}%)` }}
+          />
+        </div>
+      </div>
+    </>
   );
 }
 
@@ -238,6 +289,7 @@ export function ArrowButton({
   mobile,
   responsive = false,
   light = false,
+  beside = false,
   onClick,
   children,
 }: {
@@ -247,10 +299,12 @@ export function ArrowButton({
   mobile?: { x: number; y: number; onImage?: boolean };
   /**
    * Below md: over that side of its carousel, vertically centred (Virsa
-   * Baltistan). `light` makes it white there, for arrows over a photo.
+   * Baltistan). `light` makes it white there, for arrows over a photo;
+   * `beside` moves it off the photo into the page margin.
    */
   responsive?: false | "left" | "right";
   light?: boolean;
+  beside?: boolean;
   onClick: () => void;
   children: React.ReactNode;
 }) {
@@ -265,11 +319,14 @@ export function ArrowButton({
           ? cn(
               "top-1/2 h-[63px] w-[73px] -translate-y-1/2 text-[20px] leading-[63px] md:top-(--ay) md:right-auto md:left-(--ax) md:h-[calc(63*var(--u))] md:w-[calc(73*var(--u))] md:translate-y-0 md:text-[length:calc(46*var(--u))] md:leading-[calc(63*var(--u))]",
               responsive === "left" ? "left-0" : "right-0",
+              beside && (responsive === "left" ? "max-md:-left-[69px]" : "max-md:-right-[69px]"),
             )
           : mobile
             ? "top-(--my) left-(--mx) size-[calc(28*var(--u))] text-[length:calc(12*var(--u))] leading-[calc(28*var(--u))] xl:top-(--y) xl:left-(--x) xl:h-[calc(63*var(--u))] xl:w-[calc(73*var(--u))] xl:text-[length:calc(46*var(--u))] xl:leading-[calc(63*var(--u))]"
             : "text-[length:calc(46*var(--u))] leading-[calc(63*var(--u))]",
         (mobile?.onImage || (responsive && light)) && "max-md:text-white max-md:hover:text-white",
+        // White alone disappears on the pale parts of a website screenshot.
+        responsive && light && "max-md:[text-shadow:0_0_6px_rgb(0_0_0/0.55)]",
       )}
       style={
         responsive

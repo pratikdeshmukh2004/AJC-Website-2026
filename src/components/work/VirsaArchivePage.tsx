@@ -1,5 +1,6 @@
 import Link from "next/link";
 import OptimizedImage from "@/components/ui/OptimizedImage";
+import { PhoneCover } from "@/components/work/PhoneCover";
 import { AwardBanner } from "@/components/work/AwardBanner";
 import { VirsaExpandableIntro } from "@/components/work/VirsaExpandableIntro";
 import {
@@ -247,22 +248,15 @@ function VirsaArchiveMobile() {
   return (
     <div className="@container relative w-full overflow-hidden bg-[#fdfbf4] [--u:calc(100cqw/390)] md:hidden">
       {/* ---- Hero ---- */}
-      <div className="relative h-[700px] overflow-hidden [&_img]:absolute [&_img]:inset-0 [&_img]:h-full [&_img]:w-full [&_img]:object-cover [&_img]:object-[44%_50%]">
-        <OptimizedImage
-          src={`${IMG}/hero.png`}
-          alt="Hands clasped behind the back of a man in a traditional Balti wool robe"
-          width={1920}
-          height={1077}
-          priority
-          sizes="100vw"
-        />
-        <p className="font-helvetica absolute inset-x-0 top-[88px] text-center text-[15px] font-bold tracking-[0.02em] text-white uppercase opacity-80">
-          AJC in Ladakh / لداخ
-        </p>
-        <p className="font-helvetica absolute inset-x-0 bottom-[64px] text-center text-[15px] font-bold tracking-[0.02em] text-white uppercase opacity-80">
-          2025 / ۲۰۲۵
-        </p>
-      </div>
+      <PhoneCover
+        src={`${IMG}/hero.png`}
+        alt="Hands clasped behind the back of a man in a traditional Balti wool robe"
+        width={1920}
+        height={1077}
+        place="AJC in Ladakh / لداخ"
+        year="2025 / ۲۰۲۵"
+        imgClassName="object-[44%_50%]"
+      />
       <h1 className="font-cormorant pt-[62px] pl-[49px] text-[45px] leading-[46px] tracking-[-0.06em] text-[#7d7062]">
         Archive of
         <br />
@@ -374,25 +368,25 @@ function VirsaArchiveMobile() {
 
       {/* ---- Features: the award, then the press logos ---- */}
       <h2 className="font-cormorant mt-[62px] pl-[57px] text-[45px] leading-[50px] tracking-[-0.06em] text-[#7d7062]">
-        Features
+        PR &amp; Media
       </h2>
       <AwardBanner className="relative mt-[42px]" />
       <h2 className="font-cormorant mt-[65px] pl-[51px] text-[45px] leading-[50px] tracking-[-0.06em] text-[#7d7062]">
         Features
       </h2>
-      <div className="relative mt-[36px] h-[90px]">
+      <div className="relative mt-[27px] ml-[49px] h-[64px] w-[290px]">
         <a
           href="https://www.architecturaldigest.in/story/a-well-curated-regional-meal-awaits-you-in-ladakhs-prettiest-village-turtuk-best-restaurants-leh-where-to-eat/"
           target="_blank"
           rel="noopener noreferrer"
-          className="absolute top-0 left-[22px] block h-[29px] w-[45px] transition-opacity duration-300 hover:opacity-70"
+          className="absolute top-[5px] left-0 block h-[19px] w-[30px] transition-opacity duration-300 hover:opacity-70"
         >
           <OptimizedImage
             src={`${VIRSA_IMG}/press/architectural-digest.png`}
             alt="Read about Virsa Baltistan in Architectural Digest"
             width={116}
             height={75}
-            sizes="45px"
+            sizes="30px"
             className="h-full w-full object-contain"
           />
         </a>
@@ -400,14 +394,14 @@ function VirsaArchiveMobile() {
           href="https://www.robbreportindia.com/travel/india/best-of-the-best-hotels-india-raffles-ran-baas-fairmont-lotus-palace"
           target="_blank"
           rel="noopener noreferrer"
-          className="absolute top-[10px] left-[125px] block h-[25px] w-[117px] transition-opacity duration-300 hover:opacity-70"
+          className="absolute top-0 left-[66px] block h-[29px] w-[137px] transition-opacity duration-300 hover:opacity-70"
         >
           <OptimizedImage
             src={assetPath("/images/projects/ranjits-svaasa/press-robb.png")}
             alt="Read about Virsa Baltistan in Robb Report"
             width={278}
             height={59}
-            sizes="117px"
+            sizes="137px"
             className="h-full w-full object-cover"
           />
         </a>
@@ -415,14 +409,14 @@ function VirsaArchiveMobile() {
           href="https://www.cntraveller.in/story/the-best-hotels-in-ladakh/"
           target="_blank"
           rel="noopener noreferrer"
-          className="absolute top-[5px] left-[291px] block h-[28px] w-[79px] transition-opacity duration-300 hover:opacity-70"
+          className="absolute top-[5px] left-[236px] block h-[19px] w-[54px] transition-opacity duration-300 hover:opacity-70"
         >
           <OptimizedImage
             src={`${VIRSA_IMG}/press/conde-nast-traveller.png`}
             alt="Read about Virsa Baltistan in Condé Nast Traveller"
             width={193}
             height={69}
-            sizes="79px"
+            sizes="54px"
             className="h-full w-full object-contain"
           />
         </a>
@@ -430,14 +424,14 @@ function VirsaArchiveMobile() {
           href="https://www.virsaladakh.com/_files/ugd/6168af_d99bffa269a54f488bb2da2d01a9aa50.pdf"
           target="_blank"
           rel="noopener noreferrer"
-          className="absolute top-[61px] left-[66px] block h-[23px] w-[99px] transition-opacity duration-300 hover:opacity-70"
+          className="absolute top-[45px] left-0 block h-[19px] w-[82px] transition-opacity duration-300 hover:opacity-70"
         >
           <OptimizedImage
             src={`${VIRSA_IMG}/press/travel-leisure.png`}
             alt="Read the Travel + Leisure feature on Turtuk and Virsa"
             width={246}
             height={57}
-            sizes="99px"
+            sizes="82px"
             className="h-full w-full object-contain"
           />
         </a>
@@ -446,14 +440,14 @@ function VirsaArchiveMobile() {
           href="https://www.instagram.com/p/DRczqw0AU6L/"
           target="_blank"
           rel="noopener noreferrer"
-          className="font-helvetica absolute top-[65px] left-[236px] w-[82px] text-center text-[11px] font-bold tracking-[-0.02em] text-black transition-opacity duration-300 hover:opacity-70"
+          className="font-helvetica absolute top-[49px] left-[118px] w-[82px] text-center text-[11px] font-bold tracking-[-0.02em] text-black transition-opacity duration-300 hover:opacity-70"
         >
           Brown History
         </a>
       </div>
 
       {/* ---- Team ---- */}
-      <h2 className="font-cormorant mt-[100px] pl-[51px] text-[45px] leading-[50px] tracking-[-0.06em] text-[#7d7062]">
+      <h2 className="font-cormorant mt-[54px] pl-[49px] text-[45px] leading-[50px] tracking-[-0.06em] text-[#7d7062]">
         Team
       </h2>
       <dl className="font-helvetica-regular mt-[29px] ml-[62px] grid grid-cols-[139px_1fr] grid-rows-[36px_78px_auto] text-[12px] leading-[14px] tracking-[0.02em] text-[#9b9484] uppercase">
@@ -468,7 +462,11 @@ function VirsaArchiveMobile() {
           Ansen Antony
         </dd>
         <dt className="font-helvetica font-bold">Cinematography</dt>
-        <dd>Shivanshu Negi</dd>
+        <dd>
+          Shivanshu Negi
+          <br />
+          Ansen Antony
+        </dd>
       </dl>
 
       {/* ---- Next project ---- */}

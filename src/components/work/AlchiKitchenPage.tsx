@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import OptimizedImage from "@/components/ui/OptimizedImage";
+import { PhoneCover } from "@/components/work/PhoneCover";
 import { AlchiIllustrationCycle } from "@/components/work/AlchiIllustrationCycle";
 import ladakhTibetan from "../../../public/images/projects/alchi-kitchen/ladakh-tibetan.svg";
 import yearTibetan from "../../../public/images/projects/alchi-kitchen/year-tibetan.svg";
@@ -427,34 +428,37 @@ const md = (y: number) => y - MD_TOP;
 function AlchiKitchenMobile() {
   return (
     <div className="@container md:hidden">
-      <div className="relative [--u:calc(100cqw/390)]">
-        {/* ============ A. HERO + INTRO ============ */}
-        <section className="relative pt-[calc(1082*var(--u))] pb-[calc(93*var(--u))]">
-          {/* The frame draws a white header bar over y0–60; the site header is transparent, so the photo runs up under it. */}
-          <MobilePic
-            file="1.png"
-            alt="A hand holding an Alchi Kitchen menu card, ‘Ladakhi through cuisine’, over a spread of cards"
-            box={[0, 0, 390, 759]}
-            img={[1351, -553, 0]}
-            intrinsic={[1920, 1080]}
-            priority
-          />
-          <p className="font-helvetica absolute top-[calc(138*var(--u))] w-full text-center text-[length:calc(15*var(--u))] leading-[calc(18*var(--u))] font-bold tracking-[0.02em] whitespace-pre text-white uppercase opacity-80">
-            AJC in Ladakh{"  /  "}
+      <PhoneCover
+        src={`${IMG}/1.png`}
+        alt="A hand holding an Alchi Kitchen menu card, ‘Ladakhi through cuisine’, over a spread of cards"
+        width={1920}
+        height={1080}
+        place={
+          <>
+            AJC in Ladakh{" / "}
             <Image
               src={ladakhTibetan}
               alt="ལ་དྭགས"
               className="inline-block h-[1.27em] w-auto align-[-0.64em]"
             />
-          </p>
-          <p className="font-helvetica absolute top-[calc(664*var(--u))] w-full text-center text-[length:calc(15*var(--u))] leading-[calc(18*var(--u))] font-bold tracking-[0.02em] text-white uppercase opacity-80">
+          </>
+        }
+        year={
+          <>
             2025 /{" "}
             <Image
               src={yearTibetan}
               alt="༢༠༢༥"
               className="inline-block h-[0.72em] w-auto align-[-0.14em]"
             />
-          </p>
+          </>
+        }
+        imgClassName="object-[57%_50%]"
+      />
+      {/* 759: the cover height this canvas was drawn with. */}
+      <div className="relative -mt-[calc(759*var(--u))] [--u:calc(100cqw/390)]">
+        {/* ============ A. HERO + INTRO ============ */}
+        <section className="relative pt-[calc(1082*var(--u))] pb-[calc(93*var(--u))]">
           <MobileHeading level={1} x={47} y={838}>
             Alchi Kitchen
           </MobileHeading>

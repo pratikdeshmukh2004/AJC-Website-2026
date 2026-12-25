@@ -4,6 +4,7 @@ import { useState, type CSSProperties, type ReactNode } from "react";
 import Link from "next/link";
 import { Expandable } from "@/components/ui/Expandable";
 import OptimizedImage from "@/components/ui/OptimizedImage";
+import { PhoneCover } from "@/components/work/PhoneCover";
 import { ReadMoreLabel } from "@/components/ui/ReadMoreLabel";
 import { assetPath, at, cn } from "@/lib/utils";
 
@@ -234,27 +235,18 @@ function LaheLifeMobile() {
 
   return (
     <div className="@container md:hidden">
-      <div className="relative [--u:calc(100cqw/390)]">
+      <PhoneCover
+        src={`${IMG}/1.png`}
+        alt="A cargo ship crossing the water, seen through a ship's window"
+        width={1920}
+        height={1104}
+        place="AJC in Assam / অসম"
+        year="2026 / ২০২৬"
+        imgClassName="object-[55%_50%]"
+      />
+      <div className="relative -mt-[calc(700*var(--u))] [--u:calc(100cqw/390)]">
         {/* ============ HERO + INTRO (mobile y 0 - 1200) ============ */}
         <section className="relative pt-[calc(929*var(--u))] pb-[calc(36*var(--u))]">
-          <div className="absolute top-0 left-0 h-[calc(700*var(--u))] w-full overflow-hidden bg-black">
-            {/* The mobile hero is taller than the landscape asset: it keeps the asset's scale and the black frame fills the rest. */}
-            <OptimizedImage
-              src={`${IMG}/1.png`}
-              alt="A cargo ship crossing the water, seen through a ship's window"
-              width={1920}
-              height={1104}
-              priority
-              sizes="100vw"
-              className="absolute top-[calc(17*var(--u))] left-[calc(-336*var(--u))] h-auto w-[calc(985*var(--u))] max-w-none"
-            />
-            <p className="font-helvetica absolute top-[calc(91*var(--u))] w-full text-center text-[length:calc(15*var(--u))] leading-[calc(18*var(--u))] font-bold tracking-[0.02em] text-white uppercase opacity-80">
-              AJC in Assam / অসম
-            </p>
-            <p className="font-helvetica absolute top-[calc(616*var(--u))] w-full text-center text-[length:calc(15*var(--u))] leading-[calc(18*var(--u))] font-bold tracking-[0.05em] text-white uppercase opacity-80">
-              2026 / ২০২৬
-            </p>
-          </div>
           <h1
             className="font-cormorant text-taupe absolute top-(--y) left-(--x) text-[length:calc(45*var(--u))] leading-[calc(45*var(--u))] tracking-[-0.06em] whitespace-nowrap"
             style={at(47, 778)}

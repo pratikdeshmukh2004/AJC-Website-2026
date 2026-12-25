@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import OptimizedImage from "@/components/ui/OptimizedImage";
 import { AjcHospitalityLogo, AjcLogo, ApekshaJainWordmark, ScriptCycle } from "@/components/brand";
 import { EnquiryForm } from "@/components/hospitality/EnquiryForm";
+import { ProcessSlide, ProcessSlider } from "@/components/hospitality/ProcessSlider";
 import { ProcessStage } from "@/components/hospitality/ProcessStage";
 import { WhatWeDo } from "@/components/hospitality/WhatWeDo";
 import { WorkCarousel, WorkTile } from "@/components/hospitality/WorkCarousel";
@@ -335,7 +336,7 @@ function HospitalityDesktop() {
             style={at(0, 5832, 1920)}
           >
             <WorkCarousel>
-              {/* Virsa's label is baked into its export. */}
+              {/* The Virsa, Zhiwaling and Lahé labels are baked into their exports. */}
               <WorkTile href="/work/virsa-baltistan" label="Virsa Baltistan">
                 <OptimizedImage
                   src={`${IMG}/4.png`}
@@ -358,19 +359,12 @@ function HospitalityDesktop() {
               </WorkTile>
               <WorkTile href="/work/lahe-life" label="Lahé Life">
                 <OptimizedImage
-                  src={`${IMG}/5.png`}
+                  src={`${IMG}/lahe-tile.jpg`}
                   alt="A cargo ship on grey water, seen through a dark window frame"
-                  width={493}
-                  height={741}
+                  width={843}
+                  height={1061}
                   sizes="(min-width: 640px) 44vw, 100vw"
                 />
-                <span
-                  aria-hidden
-                  className="font-cormorant absolute top-[64.64%] left-[46.25%] w-[17.04%] text-center text-[10.14cqw] leading-[8.32cqw] font-normal tracking-[-0.06em] text-[#f8f7f2]"
-                >
-                  <span className="block">Lahé</span>
-                  <span className="block">Life</span>
-                </span>
               </WorkTile>
               <WorkTile href="/work/haveli-dharampura" label="Haveli Dharampura">
                 <OptimizedImage
@@ -461,7 +455,7 @@ function HospitalityDesktop() {
 function HospitalityMobile() {
   return (
     <main className="@container w-full bg-[#f8f7f2] pb-[calc(20*var(--u))] [--u:calc(100cqw/390)] md:hidden">
-      <section className="relative w-full overflow-hidden bg-[#1c1c1c]" style={{ height: u(859) }}>
+      <section className="relative w-full overflow-hidden bg-[#1c1c1c]" style={{ height: u(704) }}>
         <OptimizedImage
           src={`${IMG}/1.png`}
           alt="Hands holding a curved stick beside a brass bowl, next to a carved wooden post"
@@ -469,18 +463,18 @@ function HospitalityMobile() {
           height={905}
           priority
           sizes="100vw"
-          className="h-full w-full object-cover object-[36%_50%]"
+          className="h-full w-full object-cover object-[47%_50%]"
         />
         <h1
           className="absolute m-0 text-[#f8f7f2]"
-          style={{ left: u(90), top: u(581), width: u(214) }}
+          style={{ left: u(90), top: u(484), width: u(217) }}
         >
           <span className="sr-only">AJC Hospitality</span>
           <AjcHospitalityLogo className="block w-full" />
         </h1>
         <p
           className="font-helvetica-ui absolute inset-x-0 text-center tracking-[0.04em] text-[#f8f7f2] uppercase"
-          style={{ top: u(646), fontSize: u(11.5), lineHeight: u(17) }}
+          style={{ top: u(549), fontSize: u(11.5), lineHeight: u(17) }}
         >
           A consultancy &amp; advisory
           <br />
@@ -488,7 +482,7 @@ function HospitalityMobile() {
         </p>
         <p
           className="font-helvetica-ui absolute inset-x-0 flex items-center justify-center text-[#f8f7f2] uppercase"
-          style={{ top: u(714), fontSize: u(11.5), lineHeight: u(15), gap: u(14) }}
+          style={{ top: u(617), fontSize: u(11.5), lineHeight: u(15), gap: u(14) }}
         >
           <span>India</span>
           <span aria-hidden>I</span>
@@ -500,7 +494,7 @@ function HospitalityMobile() {
       {/* Who We Are (updated mobile frame): copy, picture beside copy, copy. */}
       <h2
         className="font-cormorant text-taupe font-normal tracking-[-0.06em]"
-        style={{ marginTop: u(52), marginLeft: u(50), fontSize: u(40), lineHeight: u(48) }}
+        style={{ marginTop: u(62), marginLeft: u(50), fontSize: u(40), lineHeight: u(48) }}
       >
         Who We Are
       </h2>
@@ -527,10 +521,10 @@ function HospitalityMobile() {
             style={{ width: u(116), height: u(151), marginTop: u(2) }}
           >
             <OptimizedImage
-              src={`${IMG}/what-we-do-1.jpg`}
-              alt="Boat crossing still water at dusk"
+              src={`${IMG}/process-2.jpg`}
+              alt="Two monks beside a large ceremonial drum"
               width={1100}
-              height={1100}
+              height={1142}
               sizes="33vw"
               className="h-full w-full object-cover"
             />
@@ -545,7 +539,8 @@ function HospitalityMobile() {
           </div>
         </div>
         <p>
-          We believe small luxury hotels around the world deserve a crucial level of intentionality.
+          We believe small luxury hotels around the world deserve that crucial level of
+          intentionality.
         </p>
         <p>
           When you invest deeply in your narrative rather than selling generic room nights, guests
@@ -563,26 +558,10 @@ function HospitalityMobile() {
         What We Do
       </h2>
       <WhatWeDo mobile />
-      <p
-        className="font-cormorant text-taupe mx-auto text-center font-normal tracking-[-0.01em]"
-        style={{ marginTop: u(71), fontSize: u(20), lineHeight: u(21) }}
-      >
-        Strategic Brand &amp; Storytelling
-        <br />
-        is not just a creative layer; it is
-        <br />
-        the commercial engine that
-        <br />
-        defines the Average Daily
-        <br />
-        Rate (ADR) and long-term
-        <br />
-        asset valuation of hotels.
-      </p>
       {/* How We Do It */}
       <section
         className="relative w-full overflow-hidden"
-        style={{ marginTop: u(46), height: u(370) }}
+        style={{ marginTop: u(75), height: u(370) }}
       >
         <OptimizedImage
           src={`${IMG}/2.png`}
@@ -590,7 +569,7 @@ function HospitalityMobile() {
           width={1920}
           height={905}
           sizes="100vw"
-          className="h-full w-full object-cover"
+          className="h-full w-full object-cover object-[20%_50%]"
         />
         <h2
           className="font-cormorant absolute inset-x-0 text-center font-normal tracking-[-0.08em] text-[#f8f7f2]"
@@ -605,19 +584,18 @@ function HospitalityMobile() {
           New Launches <span style={{ padding: `0 ${u(4)}` }}>|</span> Hotel Re-brands
         </p>
       </section>
-      {/* Our Process */}
+      {/* Our Process: swiped one step at a time */}
       <h2
         className="font-cormorant text-taupe font-normal tracking-[-0.06em]"
-        style={{ marginTop: u(52), marginLeft: u(52), fontSize: u(40), lineHeight: u(48) }}
+        style={{ marginTop: u(53), marginLeft: u(50), fontSize: u(40), lineHeight: u(48) }}
       >
         Our Process
       </h2>
       <p
         className="font-cormorant font-normal tracking-[-0.01em] text-[#7d7062]"
         style={{
-          marginTop: u(15),
-          marginLeft: u(65),
-          fontSize: u(12),
+          margin: `${u(7)} 0 ${u(25)} ${u(50)}`,
+          fontSize: u(14.5),
           lineHeight: u(15),
         }}
       >
@@ -625,101 +603,105 @@ function HospitalityMobile() {
         <br />
         and operations - and sometimes years later.
       </p>
-      <ProcessStage
-        title="De-briefing with Core Stories"
-        lines={4}
-        geometry={{
-          x: 209,
-          y: 4627,
-          body: { dx: 5, gap: 15, width: 522 },
-          more: { dx: 7, gap: 19 },
-        }}
-        mobile={{ x: 128, mt: 44, dx: 7, bodyGap: 7, moreGap: 2 }}
+      <ProcessSlider>
+        <ProcessSlide
+          image={`${IMG}/process-1.jpg`}
+          alt="Hands shaping the arms of a clay figure"
+          title="De-briefing with Core Stories"
+        >
+          <p>
+            Before any branding or experiential work begins, we uncover the foundational narrative
+            of a hotel.
+          </p>
+          <p>
+            Through our 4-stage <em>Steel Box</em> debriefing process, we understand the founder’s
+            original vision, the architectural intent, and the deeper cultural roots of the region
+            to create a singular, defensible story.
+          </p>
+        </ProcessSlide>
+        <ProcessSlide
+          image={`${IMG}/process-2.jpg`}
+          alt="Two monks beside a large ceremonial drum"
+          title="Living Residency & Audit"
+        >
+          <p>We do not believe in designing luxury from a distance.</p>
+          <p>
+            To truly know a hotel, we live inside its world. Staying on shared land with your team
+            and community lets us discover the small details that go on to shape an irreplaceable
+            hotel, and where the true guest experience begins.
+          </p>
+        </ProcessSlide>
+        <ProcessSlide
+          image={`${IMG}/process-3.jpg`}
+          alt="A craftsman writing at a low wooden desk"
+          title="Identity & Experience Design"
+        >
+          <p>
+            With the residency insights established and our discovery complete, we build the core
+            brand identity, narrative, visual language, experience framework, and guest journey
+            rituals.
+          </p>
+          <p>
+            We bring together photographers, filmmakers, local artisans, and creative partners to
+            shape a brand directly from its land.
+          </p>
+        </ProcessSlide>
+        <ProcessSlide
+          image={`${IMG}/process-4.jpg`}
+          alt="A pencil sketch of a mountain ridge with handwritten notes"
+          title="Digital Development"
+        >
+          <p>
+            We translate the physical atmosphere of the hotel into its flagship website and digital
+            presence.
+          </p>
+          <p>
+            Finally, we set up the PR guidelines, social media foundation, and launch strategy
+            needed to introduce the hotel to the right guests and media around the world.
+          </p>
+        </ProcessSlide>
+      </ProcessSlider>
+      {/* Quote on the hills */}
+      <section
+        className="relative w-full overflow-hidden"
+        style={{ marginTop: u(58), height: u(241) }}
       >
-        <p>
-          Before any branding or experiential work begins, we uncover the foundational narrative of
-          a hotel.
+        <OptimizedImage
+          src={`${IMG}/what-we-do-3.jpg`}
+          alt="Layered hills fading into mist"
+          width={620}
+          height={1103}
+          sizes="100vw"
+          className="h-full w-full object-cover object-[50%_89%]"
+        />
+        <p
+          className="font-cormorant absolute inset-x-0 text-center font-normal tracking-[-0.01em] text-[#f8f7f2]"
+          style={{ top: u(93), fontSize: u(14.5), lineHeight: u(16) }}
+        >
+          Strategic Brand &amp; Storytelling is not just
+          <br />
+          a creative layer; it is the commercial engine
+          <br />
+          that defines the Average Daily Rate (ADR)
+          <br />
+          and long-term asset valuation of hotels.
         </p>
-        <p>
-          Through our 4-stage <em>Steel Box</em> debriefing process, we understand the founder’s
-          original vision, the architectural intent, and the deeper cultural roots of the region to
-          create a singular, defensible story.
-        </p>
-      </ProcessStage>
-      <ProcessStage
-        title="Identity & Experience Design"
-        lines={4}
-        geometry={{
-          x: 214,
-          y: 4942,
-          body: { dx: 0, gap: 15, width: 500 },
-          more: { dx: 2, gap: 24 },
-        }}
-        mobile={{ x: 50, mt: 37, dx: 7, bodyGap: 7, moreGap: 8 }}
-      >
-        <p>
-          With the residency insights established and our discovery complete, we build the core
-          brand identity, narrative, visual language, experience framework, and guest journey
-          rituals.
-        </p>
-        <p>
-          We bring together photographers, filmmakers, local artisans, and creative partners to
-          shape a brand directly from its land.
-        </p>
-      </ProcessStage>
-      <ProcessStage
-        title="Living Residency & Audit"
-        lines={4}
-        geometry={{
-          x: 1202,
-          y: 4631,
-          body: { dx: 0, gap: 11, width: 522 },
-          more: { dx: 7, gap: 19 },
-        }}
-        mobile={{ x: 128, mt: 45, dx: 7, bodyGap: 7, moreGap: 4 }}
-      >
-        <p>We do not believe in designing luxury from a distance.</p>
-        <p>
-          To truly know a hotel, we live inside its world. Staying on shared land with your team and
-          community lets us discover the small details that go on to shape an irreplaceable hotel,
-          and where the true guest experience begins.
-        </p>
-      </ProcessStage>
-      <ProcessStage
-        title="Digital Development"
-        lines={4}
-        geometry={{
-          x: 1202,
-          y: 4940,
-          body: { dx: 0, gap: 16, width: 513 },
-          more: { dx: 7, gap: 25 },
-        }}
-        mobile={{ x: 50, mt: 63, dx: 7, bodyGap: 7, moreGap: 7 }}
-      >
-        <p>
-          We translate the physical atmosphere of the hotel into its flagship website and digital
-          presence.
-        </p>
-        <p>
-          Finally, we set up the PR guidelines, social media foundation, and launch strategy needed
-          to introduce the hotel to the right guests and media around the world.
-        </p>
-      </ProcessStage>
+      </section>
       {/* Our Work */}
       <h2
         className="font-cormorant text-taupe font-normal tracking-[-0.06em]"
-        style={{ marginTop: u(52), marginLeft: u(52), fontSize: u(40), lineHeight: u(48) }}
+        style={{ marginTop: u(65), marginLeft: u(50), fontSize: u(40), lineHeight: u(48) }}
       >
         Our Work
       </h2>
       <p
         className="font-cormorant text-taupe font-normal tracking-[-0.01em]"
-        style={{ marginTop: u(9), marginLeft: u(65), fontSize: u(12), lineHeight: u(15) }}
+        style={{ marginTop: u(7), marginLeft: u(53), fontSize: u(14.5), lineHeight: u(15) }}
       >
         These are all living archives of our life, in our brands.
       </p>
       {/* The outer tiles overhang the frame, as in the design. */}
-      <div style={{ marginTop: u(47) }}>
+      <div style={{ marginTop: u(62) }}>
         <WorkCarousel mobile>
           <WorkTile href="/work/virsa-baltistan" label="Virsa Baltistan">
             <OptimizedImage
@@ -743,10 +725,10 @@ function HospitalityMobile() {
           </WorkTile>
           <WorkTile href="/work/lahe-life" label="Lahé Life">
             <OptimizedImage
-              src={`${IMG}/5.png`}
+              src={`${IMG}/lahe-tile.jpg`}
               alt="A cargo ship on grey water, seen through a dark window frame"
-              width={493}
-              height={741}
+              width={843}
+              height={1061}
               sizes="30vw"
             />
           </WorkTile>
@@ -756,53 +738,70 @@ function HospitalityMobile() {
               alt="Multi-storey courtyard with carved wooden arches and stained-glass doors"
               width={494}
               height={741}
-              sizes="30vw"
+              sizes="50vw"
             />
+            <span
+              aria-hidden
+              className="font-cormorant absolute top-[66.8%] left-1/2 -translate-x-1/2 text-center text-[10.12cqw] leading-[8.3cqw] font-normal tracking-[-0.06em] text-[#f8f7f2]"
+            >
+              <span className="block">Haveli</span>
+              <span className="block">Dharampura</span>
+            </span>
           </WorkTile>
         </WorkCarousel>
       </div>
       <p
         className="font-helvetica-ui text-sage mx-auto text-center tracking-[0.02em] opacity-85"
-        style={{ marginTop: u(47), fontSize: u(11), lineHeight: u(13) }}
+        style={{ marginTop: u(61), fontSize: u(11), lineHeight: u(13) }}
       >
-        A key insight that drives our approach at AJC is the
+        A key insight that drives our approach at AJC
         <br />
-        profound impact of human experience on brand
+        is the profound impact of human experience
         <br />
-        interactions. We do not look to alter the soul of
+        on brand interactions. We do not look to alter
         <br />
-        your hotel; we look to unearth it, to protect it from
+        the soul of your hotel; we look to unearth it, to
         <br />
-        the frantic global noise, and to present it to the
+        protect it from the frantic global noise, and to
         <br />
-        world as a living masterpiece.
+        present it to the world as a living masterpiece.
       </p>
-      {/* Write to Us */}
-      <h2
-        className="font-cormorant text-center font-normal tracking-[-0.06em] text-[#7d7062]"
-        style={{ marginTop: u(54), fontSize: u(40), lineHeight: u(48) }}
+      {/* Coffee picture, now ahead of the form */}
+      <section
+        className="relative w-full overflow-hidden text-[#f8f7f2]"
+        style={{ marginTop: u(81), height: u(414) }}
       >
-        Write to Us
-      </h2>
-      <div style={{ marginTop: u(18) }}>
-        <EnquiryForm mobile />
-      </div>
-      <div className="relative w-full overflow-hidden" style={{ marginTop: u(6), height: u(558) }}>
         <OptimizedImage
           src={`${IMG}/6.png`}
           alt="A cup of coffee on a saucer beside an open book"
           width={959}
           height={1378}
           sizes="100vw"
-          className="h-full w-full object-cover"
+          className="h-full w-full object-cover object-[50%_100%]"
         />
-        <div className="absolute top-[46%] left-1/2 w-[53%] -translate-x-1/2 -translate-y-1/2">
-          <ScriptCycle />
-        </div>
-        <div aria-hidden className="absolute inset-x-0 top-[89.6%] h-[1.9%] text-[#f8f7f2]">
-          <ApekshaJainWordmark className="absolute left-[29.6%] h-full" />
-          <AjcLogo className="absolute left-[63%] h-full" />
-        </div>
+        <p
+          className="font-cormorant absolute inset-x-0 text-center font-normal"
+          style={{ top: u(82), fontSize: u(15.5), lineHeight: u(15) }}
+        >
+          Our world is formed from
+          <br />
+          the worlds around us.
+        </p>
+        <ApekshaJainWordmark
+          className="absolute"
+          style={{ left: u(116), top: u(352), height: u(9) }}
+        />
+        <AjcLogo className="absolute" style={{ left: u(245), top: u(352), height: u(9) }} />
+      </section>
+      {/* Write to Us */}
+      <h2
+        className="font-cormorant text-center font-normal tracking-[-0.06em] text-[#7d7062]"
+        style={{ marginTop: u(91), fontSize: u(40), lineHeight: u(48) }}
+      >
+        Write to Us
+      </h2>
+      <div style={{ marginTop: u(26) }}>
+        <EnquiryForm mobile />
       </div>
     </main>
   );

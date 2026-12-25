@@ -148,31 +148,27 @@ export function tabKeyTarget(key: string, index: number, count: number): number 
   return null;
 }
 
-/** Horizontal travel (px) a touch must cover before it counts as a swipe. */
-const SWIPE_MIN_PX = 40;
-// Only one finger swipes at a time, so the start point can live at module level.
-let swipeStart: { x: number; y: number } | null = null;
+/** Sideways travel (px) that counts as a swipe rather than a tap. */
+const SWIPE_MIN = 40;
 
 /**
- * Touch handlers that turn a left / right hand glide into next / previous, for
- * every slider that also has arrows or dots (final review: "swipeable windows").
- * Spread onto the slider's wrapper: `<div {...swipe(prev, next)}>`. Mostly
- * vertical drags are ignored so the page still scrolls.
+ * Finger swipes for a carousel: spread on its element, `step` gets 1 for the next
+ * slide (swipe left) and -1 for the previous. Mostly vertical moves are left to the
+ * page's own scrolling. The start point is kept on the element, so no hook is needed.
+ *
+ * @example <section {...swipe(step)}>
  */
-export function swipe(onPrevious: () => void, onNext: () => void) {
+export function swipe(step: (delta: 1 | -1) => void) {
   return {
-    onTouchStart: (e: TouchEvent) => {
-      swipeStart =
-        e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+    onTouchStart: (e: TouchEvent<HTMLElement>) => {
+      const { clientX, clientY } = e.touches[0];
+      e.currentTarget.dataset.swipeFrom = `${clientX},${clientY}`;
     },
-    onTouchEnd: (e: TouchEvent) => {
-      if (!swipeStart) return;
-      const dx = e.changedTouches[0].clientX - swipeStart.x;
-      const dy = e.changedTouches[0].clientY - swipeStart.y;
-      swipeStart = null;
-      if (Math.abs(dx) < SWIPE_MIN_PX || Math.abs(dx) < Math.abs(dy)) return;
-      if (dx < 0) onNext();
-      else onPrevious();
+    onTouchEnd: (e: TouchEvent<HTMLElement>) => {
+      const [x, y] = (e.currentTarget.dataset.swipeFrom ?? "").split(",").map(Number);
+      const dx = e.changedTouches[0].clientX - x;
+      const dy = e.changedTouches[0].clientY - y;
+      if (Math.abs(dx) > SWIPE_MIN && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
     },
   };
 }

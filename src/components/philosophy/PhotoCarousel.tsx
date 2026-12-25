@@ -2,34 +2,40 @@
 
 import { useEffect, useState, type CSSProperties } from "react";
 import Image, { type StaticImageData } from "next/image";
-import { cn, fig, u } from "@/lib/utils";
+import { cn, fig, swipe, u } from "@/lib/utils";
 // Static imports: Next fingerprints the files and applies the basePath itself.
 import mountain from "../../../public/images/philosophy/carousel-2-mountain.jpg";
-import firstLetter from "../../../public/images/philosophy/carousel-3-1-first-letter.jpg";
-import leh from "../../../public/images/philosophy/carousel-3-2-leh.jpg";
-import typewriter from "../../../public/images/philosophy/carousel-1-typewriter.jpg";
-import birthday from "../../../public/images/philosophy/carousel-5-birthday.jpg";
-import child from "../../../public/images/philosophy/carousel-4-child.jpg";
-import forest from "../../../public/images/philosophy/carousel-6-forest.jpg";
+import firstLetter from "../../../public/images/philosophy/carousel-6-1-first-letter.jpg";
+import leh from "../../../public/images/philosophy/carousel-6-2-leh.jpg";
+import typewriter from "../../../public/images/philosophy/carousel-4-typewriter.jpg";
+import birthday from "../../../public/images/philosophy/carousel-1-birthday.jpg";
+import child from "../../../public/images/philosophy/carousel-3-child.jpg";
+import forest from "../../../public/images/philosophy/carousel-5-forest.jpg";
 
 /*
   Photo carousel — Figma: PHILOSOPHY, y3777 (1920 frame).
-  Six slides in a loop, three on screen at a time (one on phones), 138px apart and centred. The first three are: a typewriter (389 wide), a portrait
-  mountain (297) and a stacked pair (375: typed card, 34 gap, photo). The arrows (x149 / x1743) rotate the slides in a loop.
-  On phones one slide shows at a time. Clicking a photo opens it enlarged.
+  Six slides in a loop, three on screen at a time (one on phones), 138px
+  apart and centred. The last one is a stacked pair (375 wide: typed card, 34 gap,
+  photo). The arrows (x149 / x1743) rotate the slides in a loop.
+  On phones one slide shows at a time, as large as fits a fixed 250 x 290 frame
+  (`phone` is its width), so the page never moves when a portrait photo follows a
+  landscape one. Clicking a photo opens it enlarged.
 */
+const PHONE_FRAME_HEIGHT = 290;
+
 type Photo = { src: StaticImageData; alt: string };
 type Zoom = (photo: Photo) => void;
 
-// Same order as the client's Drive folder: 1, 2, 3-1 with 3-2, 4, 5, 6.
+// Same order as the client's Drive folder: 3.1 to 3.5, then the typed card with Leh.
 const SLIDES = [
   {
-    key: "typewriter",
-    width: 389,
+    key: "birthday",
+    width: 420,
+    phone: 250,
     body: (zoom: Zoom) => (
       <ZoomablePhoto
-        src={typewriter}
-        alt="A vintage typewriter with a sheet of paper in it."
+        src={birthday}
+        alt="A family at a birthday under a Happy Birthday banner: a woman, a man and three children on a bed, in black and white."
         zoom={zoom}
       />
     ),
@@ -37,6 +43,7 @@ const SLIDES = [
   {
     key: "mountain",
     width: 297,
+    phone: 217,
     body: (zoom: Zoom) => (
       <ZoomablePhoto
         src={mountain}
@@ -46,8 +53,45 @@ const SLIDES = [
     ),
   },
   {
+    key: "child",
+    width: 420,
+    phone: 250,
+    body: (zoom: Zoom) => (
+      <ZoomablePhoto
+        src={child}
+        alt="A small child in a white dress on a clear inflatable chair, in black and white."
+        zoom={zoom}
+      />
+    ),
+  },
+  {
+    key: "typewriter",
+    width: 389,
+    phone: 250,
+    body: (zoom: Zoom) => (
+      <ZoomablePhoto
+        src={typewriter}
+        alt="A vintage typewriter with a sheet of paper in it."
+        zoom={zoom}
+      />
+    ),
+  },
+  {
+    key: "forest",
+    width: 420,
+    phone: 250,
+    body: (zoom: Zoom) => (
+      <ZoomablePhoto
+        src={forest}
+        alt="A woman seen from behind among pine trees, with misty mountains beyond, in black and white."
+        zoom={zoom}
+      />
+    ),
+  },
+  {
     key: "letter",
     width: 375,
+    phone: 230,
     body: (zoom: Zoom) => (
       <div className="flex flex-col gap-(--stack-gap)">
         <ZoomablePhoto
@@ -63,39 +107,6 @@ const SLIDES = [
       </div>
     ),
   },
-  {
-    key: "child",
-    width: 420,
-    body: (zoom: Zoom) => (
-      <ZoomablePhoto
-        src={child}
-        alt="A small child in a white dress on a clear inflatable chair, in black and white."
-        zoom={zoom}
-      />
-    ),
-  },
-  {
-    key: "birthday",
-    width: 420,
-    body: (zoom: Zoom) => (
-      <ZoomablePhoto
-        src={birthday}
-        alt="A family at a birthday under a Happy Birthday banner: a woman, a man and three children on a bed, in black and white."
-        zoom={zoom}
-      />
-    ),
-  },
-  {
-    key: "forest",
-    width: 420,
-    body: (zoom: Zoom) => (
-      <ZoomablePhoto
-        src={forest}
-        alt="A woman seen from behind among pine trees, with misty mountains beyond, in black and white."
-        zoom={zoom}
-      />
-    ),
-  },
 ];
 
 /**
@@ -104,8 +115,7 @@ const SLIDES = [
  */
 export function PhotoCarousel({ mobile = false }: { mobile?: boolean }) {
   const [offset, setOffset] = useState(0);
-  // Slide width: Figma 1920 px scaled, or the mobile frame (218px for the 375px pair).
-  const slideW = (w: number) => (mobile ? u((w * 218) / 375) : fig(w, "14rem"));
+  const slideW = (s: (typeof SLIDES)[number]) => (mobile ? u(s.phone) : fig(s.width, "14rem"));
   // Which way the last step went (0 until the first click), so photos slide in from that side.
   const [direction, setDirection] = useState(0);
   const [zoomed, setZoomed] = useState<Photo | null>(null);
@@ -117,10 +127,18 @@ export function PhotoCarousel({ mobile = false }: { mobile?: boolean }) {
   };
 
   return (
-    <section aria-roledescription="carousel" aria-label="Photographs" className="relative">
+    <section
+      aria-roledescription="carousel"
+      aria-label="Photographs"
+      className="relative"
+      {...swipe(step)}
+    >
       <div
         className="flex items-center justify-center px-14 md:px-0"
-        style={{ gap: fig(138, "1rem"), ...(mobile && { paddingLeft: 0, paddingRight: u(6) }) }}
+        style={{
+          gap: fig(138, "1rem"),
+          ...(mobile && { paddingLeft: 0, paddingRight: 0, height: u(PHONE_FRAME_HEIGHT) }),
+        }}
       >
         {order.map((s, i) => (
           <figure
@@ -136,10 +154,10 @@ export function PhotoCarousel({ mobile = false }: { mobile?: boolean }) {
             )}
             style={
               {
-                width: slideW(s.width),
+                width: slideW(s),
                 "--stack-gap": mobile ? u(19) : fig(34, "1rem"),
                 // Each photo travels one place: its own width plus the gap.
-                "--slide-from": `calc(${direction} * (${slideW(s.width)} + ${fig(138, "1rem")}))`,
+                "--slide-from": `calc(${direction} * (${slideW(s)} + ${fig(138, "1rem")}))`,
               } as CSSProperties
             }
           >
@@ -197,7 +215,9 @@ function Lightbox({ photo, onClose }: { photo: Photo; onClose: () => void }) {
         src={photo.src}
         alt={photo.alt}
         sizes="92vw"
-        className="h-auto max-h-full w-auto max-w-full object-contain"
+        // Capped against the screen: a percentage height has nothing to resolve
+        // against in an auto grid row, so tall photos ran off the bottom.
+        className="h-auto max-h-[calc(100svh-2rem)] w-auto max-w-full object-contain md:max-h-[calc(100svh-5rem)]"
       />
       <button
         type="button"
@@ -230,7 +250,7 @@ function ArrowButton({
       className="group hover:text-taupe absolute top-1/2 -translate-y-1/2 cursor-pointer p-2 text-[#9b9484] transition-colors"
       // Mobile arrows are 9px wide, centred 49px from each edge (46 + 5 of padding).
       style={{
-        [side]: `calc(${mobile ? u(side === "left" ? 44.5 : 51) : fig(149, "0.75rem")} - 0.5rem)`,
+        [side]: `calc(${mobile ? u(40) : fig(149, "0.75rem")} - 0.5rem)`,
       }}
     >
       <svg

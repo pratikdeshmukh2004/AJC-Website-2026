@@ -1,4 +1,5 @@
 import OptimizedImage from "@/components/ui/OptimizedImage";
+import { PhoneCover } from "@/components/work/PhoneCover";
 import Link from "next/link";
 import { NeemranaFilm } from "@/components/work/NeemranaFilm";
 import { assetPath, u } from "@/lib/utils";
@@ -140,36 +141,15 @@ export function NeemranaHotelsPage() {
 function NeemranaMobile() {
   return (
     <div className="@container relative w-full overflow-hidden bg-[#fdfbf4] [--u:calc(100cqw/390)] md:hidden">
-      <div className="relative w-full" style={{ height: u(2599) }}>
-        {/* Hero is the same still, zoomed on the fresco arch. */}
-        <div
-          className="absolute overflow-hidden"
-          style={{ left: 0, top: 0, width: u(390), height: u(698) }}
-        >
-          <OptimizedImage
-            src={`${IMG}/hero.png`}
-            alt="Frescoed gateway at Neemrana Fort-Palace"
-            width={1310}
-            height={736}
-            priority
-            sizes="100vw"
-            className="absolute max-w-none"
-            style={{ left: u(-459), top: u(-40), width: u(1310), height: u(736) }}
-          />
-        </div>
-        <p
-          className="font-helvetica absolute text-center text-[length:calc(15*var(--u))] leading-[calc(17*var(--u))] font-bold tracking-[0.02em] text-white uppercase opacity-80"
-          style={{ left: 0, top: u(90), width: u(390) }}
-        >
-          AJC in Rajasthan / राजस्थान
-        </p>
-        <p
-          className="font-helvetica absolute text-center text-[length:calc(15*var(--u))] leading-[calc(17*var(--u))] font-bold tracking-[0.02em] text-white uppercase opacity-80"
-          style={{ left: 0, top: u(615), width: u(390) }}
-        >
-          2026 / ২০২৬
-        </p>
-
+      <PhoneCover
+        src={`${IMG}/hero.png`}
+        alt="Frescoed gateway at Neemrana Fort-Palace"
+        width={1310}
+        height={736}
+        place="AJC in Rajasthan / राजस्थान"
+        year="2026 / ২০২৬"
+      />
+      <div className="relative -mt-[calc(698*var(--u))] w-full" style={{ height: u(2599) }}>
         <h1
           className="font-cormorant text-taupe absolute text-[length:calc(44*var(--u))] leading-[calc(46*var(--u))] tracking-[-0.06em]"
           style={{ left: u(50), top: u(760), width: u(300) }}
@@ -502,8 +482,8 @@ function NeemranaDesktop() {
 
         {/* ============ FEATURES ============ */}
         <h2
-          className="font-cormorant absolute text-[length:calc(64*var(--u))] leading-[calc(64*var(--u))] tracking-[calc(-3.84*var(--u))] text-[#7d7062]"
-          style={{ left: u(109), top: u(4218), width: u(1088) }}
+          className="font-cormorant absolute text-[length:calc(97*var(--u))] leading-[calc(76*var(--u))] tracking-[calc(-5.82*var(--u))] text-[#7d7062]"
+          style={{ left: u(109), top: u(4200), width: u(1088) }}
         >
           Features
         </h2>
@@ -550,8 +530,8 @@ function NeemranaDesktop() {
 
         {/* ============ TEAM ============ */}
         <h2
-          className="font-cormorant absolute text-[length:calc(64*var(--u))] leading-[calc(64*var(--u))] tracking-[calc(-3.84*var(--u))] text-[#7d7062]"
-          style={{ left: u(109), top: u(4507), width: u(1088) }}
+          className="font-cormorant absolute text-[length:calc(97*var(--u))] leading-[calc(76*var(--u))] tracking-[calc(-5.82*var(--u))] text-[#7d7062]"
+          style={{ left: u(109), top: u(4495), width: u(1088) }}
         >
           Team
         </h2>

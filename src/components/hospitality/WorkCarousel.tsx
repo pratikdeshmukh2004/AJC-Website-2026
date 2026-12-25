@@ -2,7 +2,7 @@
 
 import { Children, useState, type ReactElement, type ReactNode } from "react";
 import Link from "next/link";
-import { cn, u } from "@/lib/utils";
+import { cn, swipe, u } from "@/lib/utils";
 
 /**
  * One tile of a {@link WorkCarousel}. It renders nothing itself: the carousel
@@ -58,6 +58,7 @@ export function WorkCarousel({
     <div
       aria-roledescription="carousel"
       aria-label="Our work"
+      {...swipe((d) => setActive((a) => a + d))}
       className="relative w-full overflow-hidden"
       style={{ height: u(BIG.h) }}
     >

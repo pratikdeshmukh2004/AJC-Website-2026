@@ -34,7 +34,12 @@ const STAGES: Stage[] = [
     label: "Launch Identity",
     description:
       "We shape the foundation of what a hotel is called, how it looks, and the story it carries into the world.",
-    services: ["Naming", "Hotel Visual Identity", "Storytelling & Narrative"],
+    services: [
+      "Positioning",
+      "Name & Nomenclature",
+      "Hotel Visual Identity",
+      "Storytelling & Narrative",
+    ],
     image: "/images/hospitality/what-we-do-2.jpg",
     alt: "A lone tree in a misty landscape",
   },
@@ -57,7 +62,7 @@ const STAGES: Stage[] = [
   {
     label: "Brand Assets",
     description:
-      "We design the digital and tactile touch points a guest encounters before and during a stay.",
+      "We design the digital and tactile touchpoints a guest encounters before and during a stay.",
     services: ["Flagship Website", "Communication Assets", "Print Collateral"],
     image: "/images/hospitality/what-we-do-5.jpg",
     alt: "A horse in black and white",
@@ -115,7 +120,7 @@ export function WhatWeDo({ mobile = false }: { mobile?: boolean }) {
     ));
 
   if (mobile) {
-    // Mobile frame (needs `--u` from the page): list, then the right-aligned
+    // Mobile frame (needs `--u` from the page): list, picture, then the
     // description and the services, all in flow so the page below follows
     // whichever stage is open.
     return (
@@ -151,27 +156,27 @@ export function WhatWeDo({ mobile = false }: { mobile?: boolean }) {
           ))}
         </div>
         <div
-          className="relative mx-auto overflow-hidden"
-          style={{ width: u(161), height: u(167), marginTop: u(37) }}
+          className="relative overflow-hidden"
+          style={{ width: u(161), height: u(167), marginTop: u(64), marginLeft: u(54) }}
         >
           {picture("41vw")}
         </div>
         <div role="tabpanel" id={panelId} aria-labelledby={tabId(active)} tabIndex={0}>
           <p
-            className="font-helvetica-ui text-sage ml-auto text-right tracking-[0.02em] opacity-90"
-            style={{ marginTop: u(44), width: u(170), fontSize: u(12), lineHeight: u(14) }}
+            className="font-helvetica-ui text-sage tracking-[0.02em] opacity-90"
+            style={{ marginTop: u(68), width: u(230), fontSize: u(12), lineHeight: u(14) }}
           >
             {stage.description}
           </p>
           {stage.detail && (
             <p
-              className="font-helvetica-ui text-sage ml-auto text-right tracking-[0.02em] opacity-90"
-              style={{ marginTop: u(14), width: u(170), fontSize: u(12), lineHeight: u(14) }}
+              className="font-helvetica-ui text-sage tracking-[0.02em] opacity-90"
+              style={{ marginTop: u(14), width: u(230), fontSize: u(12), lineHeight: u(14) }}
             >
               {stage.detail}
             </p>
           )}
-          <ul className="list-none p-0" style={{ marginTop: u(26) }}>
+          <ul className="list-none p-0" style={{ marginTop: u(6) }}>
             {stage.services.map((service) => (
               <li
                 key={service}

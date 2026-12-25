@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState, type CSSProperties } from "react";
 import OptimizedImage from "@/components/ui/OptimizedImage";
 import { ArrowButton } from "@/components/work/VirsaSlideCarousel";
-import { cn, u } from "@/lib/utils";
+import { cn, swipe, u } from "@/lib/utils";
 
 /*
   Experience tiles (AJC-16): two photo tiles at a time, each with a title,
@@ -84,6 +84,7 @@ export function VirsaExperienceCarousel({
     <section
       aria-roledescription="carousel"
       aria-label="Experiences"
+      {...swipe(step)}
       className={
         responsive
           ? cn(

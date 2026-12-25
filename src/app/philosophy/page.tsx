@@ -7,6 +7,7 @@ import { siteConfig } from "@/config/site";
 import { fig, u } from "@/lib/utils";
 // Static imports: Next fingerprints the files and applies the basePath itself.
 import heroValley from "../../../public/images/philosophy/hero-valley.jpg";
+import heroValleyPhone from "../../../public/images/philosophy/hero-valley-phone.jpg";
 import family from "../../../public/images/philosophy/family.jpg";
 import boxClosed from "../../../public/images/philosophy/box-1-closed.png";
 import boxKey from "../../../public/images/philosophy/box-2-key.png";
@@ -61,7 +62,7 @@ const STAGES: Stage[] = [
     image: boxKey,
     // The key hangs below the box: 333 of the image's 786px.
     overhang: 333 / 786,
-    mobile: { x: 97, w: 204 },
+    mobile: { x: 97, w: 193 },
     content: (
       <div
         className="font-helvetica-regular text-[#8b7f73] [&_p+p]:mt-[1.275em]"
@@ -115,7 +116,7 @@ const STAGES: Stage[] = [
   },
   {
     image: boxOverflowing,
-    mobile: { x: 71, w: 246 },
+    mobile: { x: 54, w: 243 },
     content: (
       <div
         className="font-helvetica-regular text-[#8b7f73] [&_p+p]:mt-[1.275em]"
@@ -127,20 +128,16 @@ const STAGES: Stage[] = [
         }}
       >
         <p>
-          AJC is all of us—
-          <br />
-          our team, their souls,
-          <br />
+          AJC is all of us— <br />
+          our team, their souls, <br />
           their deeply intentional eyes.
         </p>
         <p>
-          Our driving force is to create what doesn’t yet
-          <br />
+          Our driving force is to create what doesn’t yet <br />
           exist, and to tell stories that outlive all of us.
         </p>
         <p>
-          We give you a place to put your life’s pieces in,
-          <br />
+          We give you a place to put your life’s pieces in, <br />
           by slowing down enough to hear it.
         </p>
       </div>
@@ -268,32 +265,24 @@ function PhilosophyDesktop() {
 
 /*
   Figma: PHILOSOPHY mobile frame, 390 x 3559. Flow layout measured from the PNG
-  (1 design px = var(--u)). The valley photo is the 1920 asset enlarged to
-  1000px wide so the peak sits where the frame has it; the sky above it is a
-  gradient (the asset has no more sky), faded into the photo's top edge.
+  (1 design px = var(--u)). The hero is the client's full-height photo (with its own
+  sky), framed and toned like the frame's, and fills the first window (client review).
 */
 function PhilosophyMobile() {
   return (
     <div className="@container bg-[#f8f7f2] [--u:calc(100cqw/390)] md:hidden">
-      <main>
-        <section
-          className="relative w-full overflow-hidden bg-[linear-gradient(to_bottom,#f0eee9_0%,#f3f0eb_12%,#dcdad3_30%,#c2c0b8_46%,#b9b6ae_100%)]"
-          // 859 in the frame, but never taller than the screen, so the quote stays
-          // in the first view (final review). Photo and quote hang from the bottom.
-          style={{ height: `min(${u(859)}, 100svh)` }}
-        >
+      {/* The padding is the paper gap between the family photo and the footer. */}
+      <main className="pb-[calc(63*var(--u))]">
+        <section className="relative h-svh w-full overflow-hidden">
           <Image
-            src={heroValley}
+            src={heroValleyPhone}
             alt=""
+            fill
             priority
             sizes="100vw"
-            className="absolute max-w-none [mask-image:linear-gradient(to_bottom,transparent,black_20%)]"
-            style={{ left: u(-163), bottom: u(-13), width: u(1000), height: "auto" }}
+            className="object-cover"
           />
-          <figure
-            className="absolute inset-x-0 text-center text-[#f8f7f2]"
-            style={{ bottom: u(133) }}
-          >
+          <figure className="absolute inset-x-0 top-[70%] text-center text-[#f8f7f2]">
             <blockquote>
               <h1
                 className="font-cormorant tracking-[-0.06em]"
@@ -327,9 +316,9 @@ function PhilosophyMobile() {
         <p
           className="font-cormorant mx-auto text-center text-[#8b7f73]"
           style={{
-            marginTop: u(76),
-            width: u(216),
-            fontSize: u(20),
+            marginTop: u(48),
+            width: u(284),
+            fontSize: u(15),
             lineHeight: u(21),
             letterSpacing: "-0.01em",
           }}
@@ -341,7 +330,7 @@ function PhilosophyMobile() {
         <section
           aria-label="Write to us"
           className="relative w-full overflow-hidden"
-          style={{ marginTop: u(76), height: u(318) }}
+          style={{ marginTop: u(58), height: u(318) }}
         >
           <Image
             src={family}

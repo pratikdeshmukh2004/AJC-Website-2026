@@ -11,9 +11,18 @@ import {
 import { siteConfig } from "@/config/site";
 import { ENQUIRY_ENDPOINT, at, cn, submitEnquiry, u } from "@/lib/utils";
 
-// The phone form's "Current phase" choices, in the 390 frame's order (top to
-// bottom). The first is selected by default, as in the design.
-const PHONE_PHASES = ["Under Construction", "Hotel Re-brand", "New Launch", "Other (if any)"];
+// The "Current phase" choices, in the order of the client's review comment.
+const PHASES = [
+  "In Concept",
+  "Under Construction",
+  "Pre-Opening",
+  "New Launch",
+  "Hotel Re-brand",
+  "Other (if any)",
+] as const;
+
+/** Picking the last choice turns the field into a typing box; its text is kept after this. */
+const OTHER_PREFIX = "Other: ";
 
 /**
  * "Write to Us" enquiry form for hotels.
@@ -122,7 +131,7 @@ export function EnquiryForm({ mobile = false }: { mobile?: boolean }) {
         onInput={() => status !== "idle" && status !== "sending" && setStatus("idle")}
         aria-label="Write to us"
         className="relative"
-        style={{ height: u(600) }}
+        style={{ height: u(480) }}
       >
         <input
           name="name"
@@ -225,8 +234,8 @@ export function EnquiryForm({ mobile = false }: { mobile?: boolean }) {
         <button
           type="submit"
           disabled={!ready || status === "sending"}
-          className="font-helvetica-ui absolute cursor-pointer rounded-full border-0 bg-[#957d54] p-0 text-center tracking-[0.02em] text-[#fdfbf4] uppercase transition-opacity hover:opacity-90 disabled:cursor-wait disabled:opacity-70"
-          style={{ left: u(132), top: u(435), width: u(125), height: u(28), fontSize: u(12) }}
+          className="font-helvetica-ui absolute cursor-pointer rounded-full border-0 bg-[#836b43] p-0 text-center tracking-[0.02em] text-[#fdfbf4] uppercase transition-opacity hover:opacity-90 disabled:cursor-wait disabled:opacity-70"
+          style={{ left: u(132), top: u(316), width: u(125), height: u(28), fontSize: u(12) }}
         >
           {status === "sending" ? "Sending…" : "Submit"}
         </button>
@@ -253,7 +262,7 @@ export function EnquiryForm({ mobile = false }: { mobile?: boolean }) {
           className="font-helvetica-ui absolute inset-x-0 text-center tracking-[0.02em] uppercase"
           style={{ top: u(497), fontSize: u(13.3), lineHeight: u(16) }}
         >
-          <span className="block text-[#9b9484]">or write to us on</span>
+          <span className="block text-[#9b9484]">or write to us at</span>
           <a href={`mailto:${email}`} className="block text-[#836b43] normal-case hover:underline">
             {email}
           </a>
@@ -367,13 +376,9 @@ export function EnquiryForm({ mobile = false }: { mobile?: boolean }) {
   );
 }
 
-/** The drop-down entry that swaps the select for a text box. */
-const OTHER_PHASE = "Other (if any)";
-
 /**
- * "Current phase" drop-down. Grey while nothing is chosen, like the other
- * placeholders. Choosing "Other" turns it into a text box (final review); leaving
- * that box empty brings the drop-down back.
+ * "Current phase" drop-down. Grey while nothing is chosen, like the other placeholders.
+ * "Other" swaps it for a text field (final review); leaving that empty brings the list back.
  */
 function PhaseSelect({
   value,
@@ -386,24 +391,16 @@ function PhaseSelect({
   className: string;
   style: CSSProperties;
 }) {
-  const [typing, setTyping] = useState(false);
-
-  if (typing) {
+  if (value.startsWith(OTHER_PREFIX)) {
     return (
       <input
-        name="phase"
         type="text"
         autoFocus
-        aria-label="Current phase"
-        placeholder="Please tell us your current phase"
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        onBlur={() => {
-          if (!value.trim()) {
-            onChange("");
-            setTyping(false);
-          }
-        }}
+        aria-label="Current phase, other"
+        placeholder="Please specify"
+        value={value.slice(OTHER_PREFIX.length)}
+        onChange={(e) => onChange(OTHER_PREFIX + e.target.value)}
+        onBlur={(e) => !e.target.value.trim() && onChange("")}
         className={cn(className, "cursor-text placeholder:text-[#9b9484]/80")}
         style={style}
       />
@@ -414,7 +411,7 @@ function PhaseSelect({
       name="phase"
       aria-label="Current phase"
       value={value}
-      onChange={(e) => onChange(e.target.value)}
+      onChange={(e) => onChange(e.target.value.startsWith("Other") ? OTHER_PREFIX : e.target.value)}
       className={className}
       style={{
         ...style,
@@ -430,19 +427,15 @@ function PhaseSelect({
       className={cn(className, "[text-align-last:center]", !value && "text-[#9b9484]/80")}
       style={style}
     >
-      <option value="">Current phase</option>
-      <option value="Under Construction" className="text-[#8b7f73]">
-        Under Construction
+      {/* Only the placeholder: the client asked that it cannot be picked. */}
+      <option value="" disabled hidden>
+        Current phase
       </option>
-      <option value="New Launch" className="text-[#8b7f73]">
-        New Launch
-      </option>
-      <option value="Hotel Re-brand" className="text-[#8b7f73]">
-        Hotel Re-brand
-      </option>
-      <option value={OTHER_PHASE} className="text-[#8b7f73]">
-        Other (if any)
-      </option>
+      {PHASES.map((phase) => (
+        <option key={phase} value={phase} className="text-[#8b7f73]">
+          {phase}
+        </option>
+      ))}
     </select>
   );
 }

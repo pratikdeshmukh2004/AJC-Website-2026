@@ -1,5 +1,6 @@
 import Link from "next/link";
 import OptimizedImage from "@/components/ui/OptimizedImage";
+import { PhoneCover } from "@/components/work/PhoneCover";
 import { VirsaExpandableIntro } from "@/components/work/VirsaExpandableIntro";
 import { assetPath, at } from "@/lib/utils";
 
@@ -26,6 +27,15 @@ export function SilkRouteAtelierPage() {
     <div className="bg-cream @container relative mx-auto w-full max-w-[40rem] overflow-hidden [--u:calc(100cqw/1920)] xl:max-w-[1920px]">
       {/* ============ A. HERO + INTRO ============ */}
       <section className="relative xl:h-[calc(2018*var(--u))]">
+        <PhoneCover
+          src={`${IMG}/1.png`}
+          alt="Swirling painted clouds from a Tibetan Thangka in warm pinks and creams"
+          width={1941}
+          height={1086}
+          place="AJC in the Himalayas"
+          year="2025 / ੨੦੨੫"
+          className="xl:hidden"
+        />
         <OptimizedImage
           src={`${IMG}/1.png`}
           alt="Swirling painted clouds from a Tibetan Thangka in warm pinks and creams"
@@ -33,9 +43,21 @@ export function SilkRouteAtelierPage() {
           height={1086}
           sizes="100vw"
           priority
-          className="h-[700px] w-full object-cover xl:absolute xl:top-(--y) xl:left-(--x) xl:m-0 xl:h-auto xl:w-(--w)"
+          className="absolute top-(--y) left-(--x) h-auto w-(--w) max-xl:hidden"
           style={at(0, 0, 1920)}
         />
+        <p
+          className="font-helvetica absolute top-(--y) left-(--x) w-(--w) text-right text-[length:calc(28*var(--u))] font-bold tracking-[calc(0.56*var(--u))] text-white uppercase opacity-80 max-xl:hidden"
+          style={at(1377, 523, 448)}
+        >
+          AJC in the Himalayas
+        </p>
+        <p
+          className="font-helvetica absolute top-(--y) left-(--x) w-(--w) text-left text-[length:calc(28*var(--u))] font-bold tracking-[calc(0.56*var(--u))] text-white uppercase opacity-80 max-xl:hidden"
+          style={at(103, 523, 348)}
+        >
+          2025 / ੨੦੨੫
+        </p>
         <h1
           className="font-cormorant text-taupe mt-[87px] ml-[49px] w-[290px] text-[45px] leading-[1.05] tracking-[-0.06em] max-md:text-[44.5px] xl:absolute xl:top-(--y) xl:left-(--x) xl:m-0 xl:w-(--w) xl:text-[length:calc(97*var(--u))] xl:leading-[calc(76*var(--u))] xl:tracking-[calc(-5.82*var(--u))]"
           style={at(109, 1215, 868)}
@@ -203,7 +225,7 @@ export function SilkRouteAtelierPage() {
                   earth – colors extracted directly from the rugged landscape and preserved
                   eternally in Buddhist Thangka paintings.
                 </p>
-                <p>
+                <p className="max-xl:mt-[1em]">
                   AJC mapped out a proprietary color strategy based entirely on this ancient
                   alchemy: Rather than using modern, synthetic luxury tones, the palette is a
                   revival of historical natural dyes crafted by artisans through immense patience.
@@ -351,22 +373,24 @@ export function SilkRouteAtelierPage() {
             full={
               <>
                 <p>
-                  The packaging design is inspired by a 17th-century Buddhist Thangka painting
-                  housed at The Metropolitan Museum of Art, New York. This historic artwork, adorned
-                  with a phoenix soaring above swirling clouds, radiant sun motifs, cresting waves,
-                  and delicate floral patterns, became a visual and symbolic reference for the
-                  design. These elements – representing rebirth, continuity, and harmony with nature
-                  – mirror the brand’s own philosophy rooted in revival, heritage, and elegance. We
-                  translated this centuries-old visual language into a packaging system that feels
-                  bold, intricate, and timeless, just like the garments it houses.
+                  The packaging design is inspired by a 17th-
+                  <br className="md:hidden" />
+                  century Buddhist Thangka painting housed at The Metropolitan Museum of Art, New
+                  York. This historic artwork, adorned with a phoenix soaring above swirling clouds,
+                  radiant sun motifs, cresting waves, and delicate floral patterns, became a visual
+                  and symbolic reference for the design. These elements – representing rebirth,
+                  continuity, and harmony with nature – mirror the brand’s own philosophy rooted in
+                  revival, heritage, and elegance. We translated this centuries-old visual language
+                  into a packaging system that feels bold, intricate, and timeless, just like the
+                  garments it houses.
                 </p>
-                <p>
+                <p className="max-xl:mt-[1em]">
                   A deep, resonant red, drawn directly from the painting’s palette, anchors the
                   design – a color long associated with power, protection, and auspicious beginnings
                   across both Chinese and Himalayan cultures. It adds a visceral richness that makes
                   the packaging feel both sacred and striking.
                 </p>
-                <p>
+                <p className="max-xl:mt-[1em]">
                   By placing a piece of that legacy on something as humble as a price tag, we ensure
                   that each garment carries with it not just value, but lineage – a tactile reminder
                   that what you’re holding is a continuation of a story centuries in the making.

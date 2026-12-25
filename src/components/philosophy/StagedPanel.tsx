@@ -222,9 +222,9 @@ export function StagedPanelMobile({ stages }: { stages: Stage[] }) {
         </div>
         <div
           aria-hidden
-          className="grid [&_h2]:text-[length:calc(35.3*var(--u))]! [&_h2]:leading-[calc(37*var(--u))]! [&_h2]:whitespace-nowrap [&_h2+p]:mt-[calc(18*var(--u))]! [&_h2+p]:text-[length:calc(13.4*var(--u))]! [&_h2+p]:leading-[calc(17*var(--u))]! [&_p+p]:mt-[calc(14*var(--u))]! [&>div>div]:text-[length:calc(12*var(--u))]! [&>div>div]:leading-[calc(14*var(--u))]! [&>div>div]:tracking-[0.02em]!"
-          // 74px clears the key that hangs below the second box.
-          style={{ marginTop: u(74), width: u(270) }}
+          className="grid [&_h2]:text-[length:calc(35.3*var(--u))]! [&_h2]:leading-[calc(37*var(--u))]! [&_h2]:whitespace-nowrap [&_h2+p]:mt-[calc(18*var(--u))]! [&_h2+p]:text-[length:calc(13.4*var(--u))]! [&_h2+p]:leading-[calc(17*var(--u))]! [&_p_br]:hidden [&_p+p]:mt-[calc(14*var(--u))]! [&>div>div]:text-[length:calc(12*var(--u))]! [&>div>div]:leading-[calc(14*var(--u))]! [&>div>div]:tracking-[0.02em]!"
+          // 64px (Figma 58) clears the key that hangs 61px below the second box.
+          style={{ marginTop: u(64), width: u(266) }}
         >
           {stages.map((s, i) => (
             <div

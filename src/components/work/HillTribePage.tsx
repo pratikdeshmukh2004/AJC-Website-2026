@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { Expandable } from "@/components/ui/Expandable";
 import OptimizedImage from "@/components/ui/OptimizedImage";
+import { PhoneCover } from "@/components/work/PhoneCover";
 import { ReadMoreCopy, useExpandReflow } from "@/components/work/ReadMoreCopy";
 import { ReadMoreLabel } from "@/components/ui/ReadMoreLabel";
 import { assetPath, cn, u } from "@/lib/utils";
@@ -377,20 +378,17 @@ function HillTribeMobile({
   return (
     <div className="bg-cream @container relative w-full overflow-hidden [--u:calc(100cqw/390)] md:hidden">
       {/* ============ A: HERO, TITLE, CREDITS, INTRO (page y 0 - 1252) ============ */}
-      <div className="relative w-full pt-[calc(988*var(--u))] pb-[calc(60*var(--u))]">
-        <Pic
-          src="hero.png"
-          alt="Mountains above Turtuk in Ladakh"
-          className="top-0 left-0 h-[calc(700*var(--u))] w-full"
-          imgClassName="inset-0 h-full w-full object-cover object-[51%_50%]"
-          priority
-        />
-        <p className="font-helvetica absolute top-[calc(83*var(--u))] left-0 w-full text-center text-[length:calc(15*var(--u))] leading-[calc(18*var(--u))] font-bold tracking-[0.02em] text-white uppercase opacity-80">
-          AJC in Ladakh / لداخ
-        </p>
-        <p className="font-helvetica absolute top-[calc(614*var(--u))] left-0 w-full text-center text-[length:calc(15*var(--u))] leading-[calc(18*var(--u))] font-bold tracking-[0.02em] text-white uppercase opacity-80">
-          2025 / ۲۰۲۵
-        </p>
+      <PhoneCover
+        src={`${IMG}/hero.png`}
+        alt="Mountains above Turtuk in Ladakh"
+        width={1920}
+        height={1080}
+        place="AJC in Ladakh / لداخ"
+        year="2025 / ۲۰۲۵"
+        placeAtBase
+        imgClassName="object-[51%_50%]"
+      />
+      <div className="relative -mt-[calc(700*var(--u))] w-full pt-[calc(988*var(--u))] pb-[calc(60*var(--u))]">
         <h1 className="font-cormorant text-taupe absolute top-[calc(787*var(--u))] left-[calc(49*var(--u))] w-[calc(330*var(--u))] text-[length:calc(45*var(--u))] leading-[calc(76*var(--u))] tracking-[-0.06em] whitespace-nowrap">
           Hill Tribe
         </h1>
@@ -575,7 +573,9 @@ function HillTribeMobile({
           className="top-[calc(809*var(--u))] left-[calc(194*var(--u))] h-[calc(239*var(--u))] w-[calc(196*var(--u))]"
           imgClassName="inset-0 h-full w-full object-cover object-[50%_55%]"
         />
-        <h2 className="font-cormorant text-taupe absolute top-[calc(1107*var(--u))] left-[calc(49*var(--u))] w-[calc(330*var(--u))] text-[length:calc(45*var(--u))] leading-[calc(45*var(--u))] tracking-[-0.06em] whitespace-nowrap">
+        <h2 className="font-cormorant text-taupe absolute top-[calc(1094*var(--u))] left-[calc(49*var(--u))] w-[calc(330*var(--u))] text-[length:calc(35*var(--u))] leading-[calc(36*var(--u))] tracking-[-0.06em] whitespace-nowrap">
+          Photography and
+          <br />
           Creative Direction
         </h2>
         <Pic

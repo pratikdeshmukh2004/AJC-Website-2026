@@ -41,11 +41,14 @@ type PipDocument = Document & {
 
 export function VideoPlayer({
   src,
+  phoneSrc,
   poster,
   className,
   ref,
 }: {
   src: string;
+  /** Portrait cut, played instead of `src` on phones. */
+  phoneSrc?: string;
   poster?: string;
   className?: string;
   ref?: Ref<VideoPlayerHandle>;
@@ -183,6 +186,7 @@ export function VideoPlayer({
         onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
         onTimeUpdate={(e) => setCurrent(e.currentTarget.currentTime)}
       >
+        {phoneSrc && <source src={phoneSrc} type="video/mp4" media="(max-width: 47.99rem)" />}
         <source src={src} type="video/mp4" />
       </video>
 

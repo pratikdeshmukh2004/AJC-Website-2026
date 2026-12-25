@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import OptimizedImage from "@/components/ui/OptimizedImage";
+import { PhoneCover } from "@/components/work/PhoneCover";
 import {
   Copy,
   ExperienceSection,
@@ -51,7 +52,17 @@ export function VirsaExperiencesPage() {
       {/* ============ A. HERO + INTRO (Figma y 0–1920) ============ */}
       <section className="relative flex flex-col gap-8 max-md:gap-0 xl:block xl:min-h-[calc(1920*var(--u))] xl:gap-0">
         {/* Wrapper holds the photo and its labels; at xl it dissolves so both sit on the canvas. */}
-        <div className="relative xl:contents">
+        <PhoneCover
+          src={`${IMG}/hero.png`}
+          alt="Hands passing a wooden shuttle wound with wool across a hand-woven rug"
+          width={1920}
+          height={1080}
+          place="AJC in Ladakh / لداخ"
+          year="2025 / ۲۰۲۵"
+          imgClassName="object-[28%_50%]"
+          className="xl:hidden"
+        />
+        <div className="hidden xl:contents">
           <Pic
             src={`${IMG}/hero.png`}
             alt="Hands passing a wooden shuttle wound with wool across a hand-woven rug"
@@ -61,6 +72,8 @@ export function VirsaExperiencesPage() {
             h={1080}
             mobileAspect="9 / 16"
             m="390 / 700"
+            // Phone crop: keeps the hand and the shuttle in view.
+            className="max-md:[&_img]:object-[28%_50%]"
             priority
           />
           <p
@@ -70,7 +83,7 @@ export function VirsaExperiencesPage() {
             2025 / ۲۰۲۵
           </p>
           <p
-            className="font-helvetica absolute top-24 left-0 w-full text-center text-sm font-bold tracking-[0.04em] text-white uppercase opacity-80 max-md:top-[88px] max-md:text-[15px] xl:top-(--y) xl:right-auto xl:bottom-auto xl:left-(--x) xl:w-(--w) xl:text-right xl:text-[length:calc(28*var(--u))] xl:tracking-[calc(0.56*var(--u))]"
+            className="font-helvetica absolute top-1/2 left-0 w-full -translate-y-1/2 text-center text-sm font-bold tracking-[0.04em] text-white uppercase opacity-80 max-md:text-[15px] xl:top-(--y) xl:right-auto xl:bottom-auto xl:left-(--x) xl:w-(--w) xl:translate-y-0 xl:text-right xl:text-[length:calc(28*var(--u))] xl:tracking-[calc(0.56*var(--u))]"
             style={at(1469, 507, 348)}
           >
             AJC in Ladakh / لداخ
@@ -194,28 +207,46 @@ export function VirsaExperiencesPage() {
           className="font-helvetica-regular -order-1 px-6 text-xs leading-[1.9] tracking-[0.02em] text-[#9b9484] uppercase max-md:px-0 max-md:pl-[59px] max-md:leading-[19px] max-md:opacity-80 xl:absolute xl:top-(--y) xl:left-(--x) xl:order-none xl:w-(--w) xl:p-0 xl:text-[length:calc(28*var(--u))] xl:leading-[calc(33*var(--u))] xl:tracking-[calc(0.56*var(--u))]"
           style={at(1096, 0, 862)}
         >
-          <a href="#royal-welcome" className="block transition-opacity hover:opacity-70">
+          <a
+            href="#royal-welcome"
+            className="active:text-taupe [body:has(#royal-welcome:target)_&]:text-taupe block transition-opacity hover:opacity-70 active:font-bold [body:has(#royal-welcome:target)_&]:font-bold"
+          >
             The Royal Welcome
           </a>
-          <a href="#mountain-beach-picnic" className="block transition-opacity hover:opacity-70">
+          <a
+            href="#mountain-beach-picnic"
+            className="active:text-taupe [body:has(#mountain-beach-picnic:target)_&]:text-taupe block transition-opacity hover:opacity-70 active:font-bold [body:has(#mountain-beach-picnic:target)_&]:font-bold"
+          >
             The Mountain-Beach Picnic
           </a>
-          <a href="#dine-with-dynasty" className="block transition-opacity hover:opacity-70">
+          <a
+            href="#dine-with-dynasty"
+            className="active:text-taupe [body:has(#dine-with-dynasty:target)_&]:text-taupe block transition-opacity hover:opacity-70 active:font-bold [body:has(#dine-with-dynasty:target)_&]:font-bold"
+          >
             Dine with Dynasty
           </a>
-          <a href="#dinner-on-the-dunes" className="block transition-opacity hover:opacity-70">
+          <a
+            href="#dinner-on-the-dunes"
+            className="active:text-taupe [body:has(#dinner-on-the-dunes:target)_&]:text-taupe block transition-opacity hover:opacity-70 active:font-bold [body:has(#dinner-on-the-dunes:target)_&]:font-bold"
+          >
             Dinner on the Dunes
           </a>
-          <a href="#recreation-in-baltistan" className="block transition-opacity hover:opacity-70">
+          <a
+            href="#recreation-in-baltistan"
+            className="active:text-taupe [body:has(#recreation-in-baltistan:target)_&]:text-taupe block transition-opacity hover:opacity-70 active:font-bold [body:has(#recreation-in-baltistan:target)_&]:font-bold"
+          >
             Recreation in Baltistan
           </a>
           <a
             href="#lunch-with-a-local-family"
-            className="block transition-opacity hover:opacity-70"
+            className="active:text-taupe [body:has(#lunch-with-a-local-family:target)_&]:text-taupe block transition-opacity hover:opacity-70 active:font-bold [body:has(#lunch-with-a-local-family:target)_&]:font-bold"
           >
             Lunch with a Local Family
           </a>
-          <a href="#ramdan-glacier-trek" className="block transition-opacity hover:opacity-70">
+          <a
+            href="#ramdan-glacier-trek"
+            className="active:text-taupe [body:has(#ramdan-glacier-trek:target)_&]:text-taupe block transition-opacity hover:opacity-70 active:font-bold [body:has(#ramdan-glacier-trek:target)_&]:font-bold"
+          >
             Ramdan Glacier Trek
           </a>
         </nav>
@@ -299,7 +330,7 @@ export function VirsaExperiencesPage() {
             w={1378}
             h={777}
           />
-          <div className="col-span-2 max-md:col-span-5 max-md:mt-[27px] max-md:px-[5px] max-md:*:aspect-[379/214]! xl:contents">
+          <div className="col-span-2 max-md:col-span-5 max-md:mt-[27px] max-md:*:aspect-[379/214]! xl:contents">
             <VirsaFilmPlayer
               responsive
               src={`${VIDEO}/royal-welcome.mp4`}
@@ -450,7 +481,7 @@ export function VirsaExperiencesPage() {
             Dinner On The Dunes
           </Heading>
           <Copy x={268} y={d(15178)} w={501}>
-            Set upon the earth’s own table, with burning torches, The Dune Dinner is set on a vast
+            Set upon the earth’s own table with burning torches, The Dune Dinner is set on a vast
             stretch of sand, under the stars, where a multi-course menu takes stage in an intimate
             meal.
           </Copy>
@@ -506,11 +537,11 @@ export function VirsaExperiencesPage() {
           >
             Recreation In Baltistan
           </Heading>
-          <Copy x={271} y={d(17663)} w={501}>
-            Born from generations of isolation and mountain ingenuity, we bring you directly into
-            Turtuk’s quiet workshops. Here, you sit beside master artisans to learn stone-masonry,
-            wood-carving, and loom-weaving.. feeling the raw weight of ancestral tools and deep
-            patience, keeping these traditions alive.
+          <Copy x={271} y={d(17628)} w={501}>
+            Born from generations of isolation, toil and mountain ingenuity, we bring you directly
+            into Turtuk’s quiet workshops. Here, you sit beside master artisans to learn
+            stone-masonry, wood-carving, and loom-weaving, feeling the raw weight of ancestral tools
+            and deep patience, keeping these skills and traditions alive.
           </Copy>
           <Pic
             lead
@@ -584,11 +615,11 @@ export function VirsaExperiencesPage() {
           >
             Lunch With A Local Family
           </Heading>
-          <Copy x={278} y={d(21041)} w={501}>
+          <Copy x={278} y={d(21020)} w={501}>
             In Turtuk, every home shares its culture around the Bukhari. Recipes are passed down
-            unchanged, beginning with a traditional barley welcome at the door, preserved over
-            generations. We created this experience to bring you into a family home—to sit on
-            traditional carpets, break bread together, and enter the fabric of local hospitality.
+            unchanged, with a traditional barley welcome at the door as preserved over many
+            generations. We created this experience to bring you into a family home; to sit on warm
+            carpets, break bread together, and enter the fabric of local hospitality.
           </Copy>
           <Pic
             lead
@@ -647,9 +678,9 @@ export function VirsaExperiencesPage() {
             Ramdan Glacier Trek
           </Heading>
           <Copy x={274} y={d(24369)} w={471}>
-            Along the glacial stream, under a clear blue sky – a path that’s shared, with silence
-            simply there. A journey that stops being yours alone, alongside a 3 hour trail of water
-            channels &amp; wildflowers, that now runs quietly through your soul.
+            Along the glacial stream, under a clear blue sky, a path that’s shared with silence is
+            simply there. A&nbsp;journey that stops being yours alone, alongside a 3 hour trail of
+            water channels &amp; wildflowers, that now runs quietly through your soul.
           </Copy>
           <Pic
             lead
@@ -770,14 +801,14 @@ export function VirsaExperiencesPage() {
               y={d(28543)}
               w={246}
               h={57}
-              className="max-md:absolute max-md:top-[47px] max-md:left-[30px] max-md:h-[19px] max-md:w-[82px]"
+              className="max-md:absolute max-md:top-[47px] max-md:left-0 max-md:h-[19px] max-md:w-[82px]"
             />
             {/* No logo file was supplied for Brown History, so its name is set in type. */}
             <a
               href="https://www.instagram.com/p/DRczqw0AU6L/"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-helvetica text-center text-lg font-bold tracking-[-0.02em] text-black transition-opacity duration-300 hover:opacity-70 max-md:absolute max-md:top-[49px] max-md:left-[179px] max-md:w-[82px] max-md:text-[11px] xl:absolute xl:top-(--y) xl:left-(--x) xl:w-(--w) xl:text-[length:calc(28*var(--u))] xl:leading-[calc(28*var(--u))]"
+              className="font-helvetica text-center text-lg font-bold tracking-[-0.02em] text-black transition-opacity duration-300 hover:opacity-70 max-md:absolute max-md:top-[49px] max-md:left-[118px] max-md:w-[82px] max-md:text-[11px] xl:absolute xl:top-(--y) xl:left-(--x) xl:w-(--w) xl:text-[length:calc(28*var(--u))] xl:leading-[calc(28*var(--u))]"
               style={at(1557, d(28558), 197)}
             >
               Brown History
@@ -791,27 +822,27 @@ export function VirsaExperiencesPage() {
             Team
           </Heading>
           {/* Mobile frame: roles grouped, names stacked beside them. */}
-          <dl className="font-helvetica-regular grid grid-cols-[auto_1fr] gap-x-8 gap-y-4 text-xs tracking-[0.02em] text-[#9b9484] uppercase max-md:mt-[28px] max-md:ml-[62px] max-md:grid-cols-[139px_1fr] max-md:grid-rows-[36px_36px_69px_41px_auto] max-md:gap-0 max-md:leading-[14px] xl:hidden">
+          <dl className="font-helvetica-regular grid grid-cols-[auto_1fr] gap-x-8 gap-y-4 text-xs tracking-[0.02em] text-[#9b9484] uppercase max-md:mt-[28px] max-md:ml-[62px] max-md:grid-cols-[139px_1fr] max-md:grid-rows-[36px_36px_71px_auto] max-md:gap-0 max-md:leading-[14px] xl:hidden">
             <dt className="font-helvetica font-bold">Concept</dt>
             <dd>Rashidullah Khan</dd>
             <dt className="font-helvetica font-bold">Community</dt>
             <dd>Turtuk Village</dd>
             <dt className="font-helvetica font-bold">Photography</dt>
             <dd>
+              Avani Rai
+              <br />
               Alex Buzolic
               <br />
               Marie-Eve
               <br />
               Ansen Antony
             </dd>
-            <dt className="font-helvetica font-bold">Visual Design</dt>
-            <dd>
-              Beth
-              <br />
-              Praneet Selva
-            </dd>
             <dt className="font-helvetica font-bold">Cinematography</dt>
-            <dd>Shivanshu Negi</dd>
+            <dd>
+              Shivanshu Negi
+              <br />
+              Ansen Antony
+            </dd>
           </dl>
           <div className="hidden xl:contents">
             <TeamRow role="Cinematography" name="Shivanshu Negi" x={384} nameX={631} y={d(28730)} />
