@@ -1,66 +1,79 @@
 "use client";
 
 import { useId, useRef, useState, type KeyboardEvent } from "react";
-import { at, cn, tabKeyTarget, u } from "@/lib/utils";
+import OptimizedImage from "@/components/ui/OptimizedImage";
+import { assetPath, at, cn, tabKeyTarget, u } from "@/lib/utils";
 
 type Stage = {
   label: string;
-  /** Pinned lines (as broken in the design) or free text that wraps. */
-  description?: string | string[];
+  description: string;
   /** Optional second paragraph under the description (Overview). */
   detail?: string;
   services: string[];
-  /** Shorter list on the mobile frame, when it differs. */
-  mobileServices?: string[];
+  image: string;
+  alt: string;
 };
 
 /*
-  Stage content from the Figma comments on the "What We Do" list (ticket AJC-10).
-  The design shows "Launch Identity System" selected; the final review asked for
-  the page to open on Overview instead, so that is the default.
+  Stage content from the updated Figma frame (node 4371:507) and the final
+  review, which also asked for the picture to change with each choice and for
+  the page to open on Overview.
 */
 const STAGES: Stage[] = [
   {
     label: "Overview",
     description:
-      "We partner with founders, and creative directors of small luxury hotels to build the launch, or re-brand fabric across every phase of the property’s life cycle.",
+      "We partner with founders and creative directors of small luxury hotels for their pre-opening, launch, and re-brand cycles.",
     detail:
-      "We step into the critical window after physical construction ends and before operational launch begins – defining the core narrative, digital and design identity, global perception, and guest experience journey to ensure memorable guest delight while maximising long-term asset valuation.",
+      "As specialists, we step into the window after construction finishes and before doors open: defining the core narrative, visual and digital identity, guest journey, and global perception to protect coherence and long-term asset value.",
     services: [],
+    image: "/images/hospitality/what-we-do-1.jpg",
+    alt: "Boat crossing still water at dusk",
   },
   {
-    label: "Launch Identity System",
-    description: [
-      "Establishing the foundational narrative",
-      "and strategic positioning of the property.",
-    ],
+    label: "Launch Identity",
+    description:
+      "We shape the foundation of what a hotel is called, how it looks, and the story it carries into the world.",
     services: [
       "Positioning",
       "Name & Nomenclature",
       "Hotel Visual Identity",
       "Storytelling & Narrative",
     ],
-    mobileServices: ["Naming", "Hotel Visual Identity", "Storytelling & Narrative"],
+    image: "/images/hospitality/what-we-do-2.jpg",
+    alt: "A lone tree in a misty landscape",
   },
   {
-    label: "Guest Journey Foundation",
-    description: "Designing the emotional, culinary, and sensory touch points across the stay.",
-    services: ["Arrival to Departure Journey", "Flagship Experiences Design", "F&B Curation"],
+    label: "Guest Journey Design",
+    description:
+      "Informed by our lived-in residencies, we shape the rituals, pacing, and quiet details that turn a stay into an experience of return.",
+    services: ["Arrival to Departure Journey", "Signature Experiences Design", "F&B Curation"],
+    image: "/images/hospitality/what-we-do-3.jpg",
+    alt: "Layered hills fading into mist",
   },
   {
     label: "Visual Direction",
-    description: "Setting the creative standard across lens, visual storytelling, and media.",
+    description:
+      "With one creative standard and visual language across the lens, we direct photography and film.",
     services: ["Creative Direction", "Photography", "Film Production"],
+    image: "/images/hospitality/what-we-do-4.jpg",
+    alt: "Tall cacti against a pale sky",
   },
   {
-    label: "Digital & Physical assets",
-    description: "Bringing the brand to life across digital platforms and physical touch points.",
-    services: ["Flagship Website", "Communication Assets", "Print Support"],
+    label: "Brand Assets",
+    description:
+      "We design the digital and tactile touchpoints a guest encounters before and during a stay.",
+    services: ["Flagship Website", "Communication Assets", "Print Collateral"],
+    image: "/images/hospitality/what-we-do-5.jpg",
+    alt: "A horse in black and white",
   },
   {
     label: "Global Launch Strategy",
-    description: "Positioning and unveiling the property to a curated international audience.",
-    services: ["Social Media Strategy", "PR Guidelines & Direction", "Launch Experience"],
+    description:
+      "We plan and sequence the launch to a curated audience without diluting restraint.",
+    services: ["Social Media Strategy", "PR Guidelines & Direction", "Opening Gatherings"],
+    image: "/images/hospitality/what-we-do-6.jpg",
+    alt: "A bird perched in a window",
   },
 ];
 const DEFAULT_STAGE = 0;
@@ -89,8 +102,25 @@ export function WhatWeDo({ mobile = false }: { mobile?: boolean }) {
     tabs.current[next]?.focus();
   }
 
+  // All six stay mounted and cross-fade, so a choice never flashes an empty frame.
+  const picture = (sizes: string) =>
+    STAGES.map((s, i) => (
+      <OptimizedImage
+        key={s.image}
+        src={assetPath(s.image)}
+        alt={i === active ? s.alt : ""}
+        width={1100}
+        height={1100}
+        sizes={sizes}
+        className={cn(
+          "absolute inset-0 h-full w-full object-cover transition-opacity duration-700",
+          i === active ? "opacity-100" : "opacity-0",
+        )}
+      />
+    ));
+
   if (mobile) {
-    // Mobile frame (needs `--u` from the page): list, then the right-aligned
+    // Mobile frame (needs `--u` from the page): list, picture, then the
     // description and the services, all in flow so the page below follows
     // whichever stage is open.
     return (
@@ -127,28 +157,32 @@ export function WhatWeDo({ mobile = false }: { mobile?: boolean }) {
             </button>
           ))}
         </div>
+        <div
+          className="relative overflow-hidden"
+          style={{ width: u(161), height: u(167), marginTop: u(64), marginLeft: u(54) }}
+        >
+          {picture("41vw")}
+        </div>
         <div role="tabpanel" id={panelId} aria-labelledby={tabId(active)} tabIndex={0}>
           <p
-            className="font-helvetica-ui text-sage ml-auto text-right tracking-[0.02em] opacity-[0.79]"
-            style={{ marginTop: u(44), width: u(170), fontSize: u(12), lineHeight: u(14) }}
+            className="font-helvetica-ui text-sage tracking-[0.02em] opacity-90"
+            style={{ marginTop: u(68), width: u(230), fontSize: u(12), lineHeight: u(14) }}
           >
-            {typeof stage.description === "string"
-              ? stage.description
-              : stage.description?.join(" ")}
+            {stage.description}
           </p>
           {stage.detail && (
             <p
-              className="font-helvetica-ui text-sage ml-auto text-right tracking-[0.02em] opacity-[0.79]"
-              style={{ marginTop: u(14), width: u(170), fontSize: u(12), lineHeight: u(14) }}
+              className="font-helvetica-ui text-sage tracking-[0.02em] opacity-90"
+              style={{ marginTop: u(14), width: u(230), fontSize: u(12), lineHeight: u(14) }}
             >
               {stage.detail}
             </p>
           )}
-          <ul className="list-none p-0" style={{ marginTop: u(26) }}>
-            {(stage.mobileServices ?? stage.services).map((service) => (
+          <ul className="list-none p-0" style={{ marginTop: u(6) }}>
+            {stage.services.map((service) => (
               <li
                 key={service}
-                className="font-helvetica-ui text-taupe tracking-[0.04em] uppercase opacity-[0.59]"
+                className="font-helvetica-ui text-taupe tracking-[0.04em] uppercase opacity-85"
                 style={{ fontSize: u(12), lineHeight: u(19) }}
               >
                 {service}
@@ -197,6 +231,14 @@ export function WhatWeDo({ mobile = false }: { mobile?: boolean }) {
         })}
       </div>
 
+      {/* 310 x 322 picture between the list and the copy; hidden below xl, where they stack. */}
+      <div
+        className="relative hidden overflow-hidden xl:absolute xl:top-(--y) xl:left-(--x) xl:block xl:h-[calc(322*var(--u))] xl:w-(--w)"
+        style={at(790, 2213, 310)}
+      >
+        {picture("310px")}
+      </div>
+
       <div
         role="tabpanel"
         id={panelId}
@@ -205,28 +247,17 @@ export function WhatWeDo({ mobile = false }: { mobile?: boolean }) {
         className="mt-8 min-h-48 xl:absolute xl:top-(--y) xl:left-(--x) xl:m-0 xl:min-h-0 xl:w-(--w)"
         style={at(1159, 2254, 564)}
       >
-        {typeof stage.description === "string" ? (
-          <p className="font-helvetica-ui text-sage text-[0.9375rem] leading-[1.6] tracking-[0.02em] opacity-[0.79] xl:text-[length:calc(22*var(--u))] xl:leading-[calc(25*var(--u))]">
-            {stage.description}
-          </p>
-        ) : stage.description ? (
-          <p className="font-helvetica-ui text-sage text-[0.9375rem] leading-[1.6] tracking-[0.02em] opacity-[0.79] xl:text-[length:calc(22*var(--u))] xl:leading-[calc(25*var(--u))]">
-            {stage.description.map((line) => (
-              <span key={line} className="xl:block xl:whitespace-nowrap">
-                {line}{" "}
-              </span>
-            ))}
-          </p>
-        ) : null}
+        <p className="font-helvetica-ui text-sage text-[0.9375rem] leading-[1.6] tracking-[0.02em] opacity-90 xl:w-[calc(456*var(--u))] xl:text-[length:calc(22*var(--u))] xl:leading-[calc(25*var(--u))]">
+          {stage.description}
+        </p>
         {stage.detail && (
-          <p className="font-helvetica-ui text-sage mt-4 text-[0.9375rem] leading-[1.6] tracking-[0.02em] opacity-[0.79] xl:mt-[calc(25*var(--u))] xl:text-[length:calc(22*var(--u))] xl:leading-[calc(25*var(--u))]">
+          <p className="font-helvetica-ui text-sage mt-4 text-[0.9375rem] leading-[1.6] tracking-[0.02em] opacity-90 xl:mt-[calc(25*var(--u))] xl:w-[calc(456*var(--u))] xl:text-[length:calc(22*var(--u))] xl:leading-[calc(25*var(--u))]">
             {stage.detail}
           </p>
         )}
         <ul
           className={cn(
-            "list-none p-0",
-            stage.description && "mt-4",
+            "mt-4 list-none p-0",
             "xl:absolute xl:top-[calc(120*var(--u))] xl:left-0 xl:mt-0 xl:w-full",
           )}
         >
@@ -235,7 +266,7 @@ export function WhatWeDo({ mobile = false }: { mobile?: boolean }) {
             // items, while a long item that wraps stays visibly one item.
             <li
               key={service}
-              className="font-helvetica-ui text-taupe py-1 text-[0.875rem] leading-[1.4] tracking-[0.04em] uppercase opacity-[0.59] xl:py-[calc(7*var(--u))] xl:text-[length:calc(27*var(--u))] xl:leading-[calc(30*var(--u))]"
+              className="font-helvetica-ui text-taupe py-1 text-[0.875rem] leading-[1.4] tracking-[0.04em] uppercase opacity-85 xl:py-[calc(7*var(--u))] xl:text-[length:calc(27*var(--u))] xl:leading-[calc(30*var(--u))]"
             >
               {service}
             </li>

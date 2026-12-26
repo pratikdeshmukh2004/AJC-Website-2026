@@ -9,7 +9,8 @@ import { VideoPlayer, type VideoPlayerHandle } from "./VideoPlayer";
  * - The site header (root layout) floats over the film once the gate is passed.
  *
  * Media:
- *   /public/videos/hero.mp4             — the AJC brand film
+ *   /public/videos/hero.mp4             — the AJC brand film (57 MB)
+ *   /public/videos/hero-phone.mp4       — its portrait cut, for phones (28 MB)
  *   /public/images/home/hero-poster.jpg — first-paint poster (frame from the film)
  */
 export function Hero({ playerRef }: { playerRef?: Ref<VideoPlayerHandle> }) {
@@ -18,6 +19,7 @@ export function Hero({ playerRef }: { playerRef?: Ref<VideoPlayerHandle> }) {
       <VideoPlayer
         ref={playerRef}
         src={assetPath("/videos/hero.mp4")}
+        phoneSrc={assetPath("/videos/hero-phone.mp4")}
         poster={assetPath("/images/home/hero-poster.jpg")}
       />
     </section>

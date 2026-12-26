@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
+import { PhoneCover } from "@/components/work/PhoneCover";
 import {
   Copy,
   ExperienceSection,
@@ -10,7 +11,7 @@ import {
   TeamRow,
 } from "@/components/work/ExperienceCanvas";
 import { VirsaExpandableIntro } from "@/components/work/VirsaExpandableIntro";
-import { VirsaFilmPlayer } from "@/components/work/VirsaFilmPlayer";
+import { VirsaSlideCarousel } from "@/components/work/VirsaSlideCarousel";
 import { assetPath, at, u } from "@/lib/utils";
 
 /*
@@ -27,13 +28,11 @@ import { assetPath, at, u } from "@/lib/utils";
     C. Curating the Experiences intro   Figma y 3280–3900  (flow)
     D. The six experiences … Next       Figma y 3900–END   (absolute, rebased by d())
 
-  Photos are the frame's crops, exported into experiences/. The film is the
-  Haveli archive film Haveli Dharampura already ships (same poster frame).
+  Photos are the frame's crops, exported into experiences/. The film slider
+  steps through the two experience films and the Haveli archive film.
 */
 
 const IMG = assetPath("/images/projects/haveli-experiences/experiences");
-const POSTER = assetPath("/images/projects/haveli-experiences/imgScreenshot20260618At61204Pm1.png");
-const VIDEO = assetPath("/images/projects/haveli-experiences/videos");
 
 const D_TOP = 3900;
 /** Bottom of the frame's content: the Next Project label (y 20908) plus breathing room. */
@@ -45,7 +44,17 @@ export function HaveliExperiencesPage() {
     <div className="@container relative mx-auto w-full max-w-[1920px] overflow-hidden bg-[#fdfbf4] [--u:calc(100cqw/1920)]">
       {/* ============ A. HERO + INTRO (Figma y 0–1965) ============ */}
       <section className="relative flex flex-col gap-8 max-md:gap-0 xl:block xl:min-h-[calc(1965*var(--u))] xl:gap-0">
-        <div className="relative xl:contents">
+        <PhoneCover
+          src={`${IMG}/0d3a8946-2-1.jpg`}
+          alt="A Kathak dancer in white, seen through the carved balustrade of the haveli"
+          width={1939}
+          height={1086}
+          place="AJC in Old Delhi / दिल्ली"
+          year="2025 / २०२५"
+          imgClassName="object-[50%_50%]"
+          className="xl:hidden"
+        />
+        <div className="hidden xl:contents">
           <Pic
             src={`${IMG}/0d3a8946-2-1.jpg`}
             alt="A Kathak dancer in white, seen through the carved balustrade of the haveli"
@@ -64,7 +73,7 @@ export function HaveliExperiencesPage() {
             2025 / २०२५
           </p>
           <p
-            className="font-helvetica absolute top-24 left-0 w-full text-center text-sm font-bold tracking-[0.04em] text-white uppercase opacity-80 max-md:top-[88px] max-md:text-[15px] xl:top-(--y) xl:right-auto xl:bottom-auto xl:left-(--x) xl:w-(--w) xl:text-right xl:text-[length:calc(28*var(--u))] xl:tracking-[calc(0.56*var(--u))]"
+            className="font-helvetica absolute top-1/2 left-0 w-full -translate-y-1/2 text-center text-sm font-bold tracking-[0.04em] text-white uppercase opacity-80 max-md:text-[15px] xl:top-(--y) xl:right-auto xl:bottom-auto xl:left-(--x) xl:w-(--w) xl:translate-y-0 xl:text-right xl:text-[length:calc(28*var(--u))] xl:tracking-[calc(0.56*var(--u))]"
             style={at(1429, 520, 388)}
           >
             AJC in Old Delhi / दिल्ली
@@ -85,7 +94,7 @@ export function HaveliExperiencesPage() {
             Haveli Dharampura
           </Heading>
           <ul
-            className="font-helvetica-regular mt-6 text-xs leading-[1.5] tracking-[0.02em] text-[#7d7062] uppercase opacity-80 max-md:mt-[47px] max-md:ml-[59px] max-md:leading-[19px] max-md:opacity-60 xl:absolute xl:top-(--y) xl:left-(--x) xl:mt-0 xl:w-(--w) xl:text-[length:calc(28*var(--u))] xl:leading-[calc(28*var(--u))] xl:tracking-[calc(0.56*var(--u))]"
+            className="font-helvetica-regular mt-6 text-xs leading-[1.5] tracking-[0.02em] text-[#7d7062] uppercase opacity-80 max-md:mt-[47px] max-md:ml-[59px] max-md:leading-[19px] max-md:opacity-60 xl:absolute xl:top-(--y) xl:left-(--x) xl:mt-0 xl:w-(--w) xl:text-[length:calc(28*var(--u))] xl:leading-[calc(32*var(--u))] xl:tracking-[calc(0.56*var(--u))]"
             style={at(109, 1435, 523)}
           >
             <li>Digital Strategy</li>
@@ -192,7 +201,7 @@ export function HaveliExperiencesPage() {
         </div>
         <nav
           aria-label="The experiences"
-          className="font-helvetica-regular -order-1 px-6 text-xs leading-[1.9] tracking-[0.02em] text-[#7d7062] uppercase max-md:px-0 max-md:pl-[59px] max-md:leading-[19px] max-md:opacity-80 xl:absolute xl:top-(--y) xl:left-(--x) xl:order-none xl:w-(--w) xl:p-0 xl:text-[length:calc(28*var(--u))] xl:leading-[calc(28*var(--u))] xl:tracking-[calc(0.56*var(--u))] xl:opacity-80"
+          className="font-helvetica-regular -order-1 px-6 text-xs leading-[1.9] tracking-[0.02em] text-[#7d7062] uppercase max-md:px-0 max-md:pl-[59px] max-md:leading-[19px] max-md:opacity-80 xl:absolute xl:top-(--y) xl:left-(--x) xl:order-none xl:w-(--w) xl:p-0 xl:text-[length:calc(28*var(--u))] xl:leading-[calc(32*var(--u))] xl:tracking-[calc(0.56*var(--u))] xl:opacity-80"
           style={at(1094, 72, 673)}
         >
           <a href="#old-delhi-sundowner" className="block transition-opacity hover:opacity-70">
@@ -251,7 +260,7 @@ export function HaveliExperiencesPage() {
             w={458}
             h={712}
           />
-          <Row cols={[896, 458]} className="max-md:mt-[73px]">
+          <Row cols={[896, 458]} className="max-md:mt-[37px] max-md:px-[16px]">
             <Pic
               src={`${IMG}/dsc00715-1.jpg`}
               m="256 / 205"
@@ -282,8 +291,10 @@ export function HaveliExperiencesPage() {
             x={267}
             y={d(5550)}
             w={827}
+            className="max-md:max-w-none"
           >
-            The Dharampura Dinner
+            The Dharampura <br className="xl:hidden" />
+            Dinner
           </Heading>
           <Copy x={267} y={d(6193)} w={480}>
             A rare evening of fine-dining and culture hosted within the 200-year-old UNESCO-awarded
@@ -423,7 +434,8 @@ export function HaveliExperiencesPage() {
             y={d(10833)}
             w={827}
           >
-            Tea Making in India
+            Tea Making <br className="xl:hidden" />
+            in India
           </Heading>
           <Copy x={267} y={d(11515)} w={501}>
             For the global traveler, India begins with chai. On a slow afternoon, we invite guests
@@ -491,9 +503,10 @@ export function HaveliExperiencesPage() {
             x={267}
             y={d(13536)}
             w={827}
+            className="max-md:max-w-none"
           >
-            The Purani Dilli
-            <br />
+            The Purani <br className="xl:hidden" />
+            Dilli <br className="max-xl:hidden" />
             Lunch
           </Heading>
           <Copy x={267} y={d(14176)} w={501}>
@@ -624,34 +637,39 @@ export function HaveliExperiencesPage() {
           </Row>
         </ExperienceSection>
 
-        {/* ---- Film (Figma 2823:2257), with the frame's slider arrows ---- */}
+        {/* ---- Films (Figma 2823:2257), stepped with the frame's slider arrows ---- */}
         <div className="relative max-md:mt-[60px] max-md:px-[103px] xl:contents">
-          <VirsaFilmPlayer
+          <VirsaSlideCarousel
             responsive
-            src={`${VIDEO}/${encodeURIComponent("2 - Video.mp4")}`}
-            poster={POSTER}
-            title="the Haveli Dharampura film"
+            label="Films of the haveli"
             box={{ x: 681, y: d(18888), w: 557, h: 995 }}
-            triangle={{ x: 0, y: 0, size: 35 }}
+            arrows={{ y: d(19354), left: 267, right: 1604 }}
+            slides={[
+              {
+                src: `${IMG}/film-9-1.jpg`,
+                alt: "the haveli rooftop kite-flying film",
+                video: assetPath("/videos/haveli-experiences/9-1-Video.mp4"),
+              },
+              {
+                src: `${IMG}/film-9-2.jpg`,
+                alt: "the Dharampura dining film",
+                video: assetPath("/videos/haveli-experiences/9-2-Video.mp4"),
+              },
+              {
+                src: `${IMG}/film-9-3.jpg`,
+                alt: "the courtyard table film",
+                video: assetPath("/videos/haveli-experiences/9-3-Video.mp4"),
+              },
+              {
+                src: `${IMG}/film-9-4.jpg`,
+                alt: "the dance and dinner film",
+                video: assetPath("/videos/haveli-experiences/9-4-Video.mp4"),
+              },
+            ]}
           />
-          {/* The design draws slider arrows beside the film; there is one film, so they are decorative. */}
-          <div
-            aria-hidden
-            className="font-helvetica hidden text-center leading-none font-bold text-[#9b9484] xl:absolute xl:top-(--y) xl:left-(--x) xl:block xl:w-(--w) xl:text-[length:calc(46*var(--u))] xl:tracking-[calc(0.92*var(--u))]"
-            style={at(267, d(19354), 73)}
-          >
-            &lt;
-          </div>
-          <div
-            aria-hidden
-            className="font-helvetica hidden text-center leading-none font-bold text-[#9b9484] xl:absolute xl:top-(--y) xl:left-(--x) xl:block xl:w-(--w) xl:text-[length:calc(46*var(--u))] xl:tracking-[calc(0.92*var(--u))]"
-            style={at(1604, d(19354), 73)}
-          >
-            &gt;
-          </div>
         </div>
 
-        {/* ---- Listed On ---- */}
+        {/* ---- Listed On ---- (logos at 70% of the frame, final review) */}
         <section className="flex flex-col gap-8 max-md:mt-[54px] max-md:gap-0 xl:contents">
           <Heading x={112} y={d(20017)} w={612} mobile="text-3xl leading-none">
             Listed On
@@ -661,35 +679,35 @@ export function HaveliExperiencesPage() {
               src={`${IMG}/image-53.png`}
               alt="Book a table at Haveli Dharampura on District by Zomato"
               href="https://www.district.in/dining/ncr/haveli-dharampura-chandni-chowk-new-delhi"
-              x={112}
-              y={d(20228)}
-              w={252}
-              h={101}
+              x={118}
+              y={d(20249)}
+              w={154}
+              h={62}
             />
             <PressLogo
               src={`${IMG}/image-38.png`}
               alt="Haveli Dharampura on Airbnb"
               href="https://www.airbnb.co.in/users/profile/1473020612257271223?previous_page_name=PdpHomeMarketplace"
-              x={507}
-              y={d(20228)}
-              w={288}
-              h={90}
+              x={413}
+              y={d(20252)}
+              w={176}
+              h={55}
             />
             <PressLogo
               src={`${IMG}/image-39.png`}
               alt="Dineout"
-              x={938}
-              y={d(20232)}
-              w={293}
-              h={86}
+              x={730}
+              y={d(20253)}
+              w={180}
+              h={53}
             />
             <PressLogo
               src={`${IMG}/image-40.png`}
               alt="BookMyShow"
-              x={1374}
-              y={d(20209)}
-              w={350}
-              h={132}
+              x={1051}
+              y={d(20239)}
+              w={214}
+              h={81}
             />
           </div>
         </section>

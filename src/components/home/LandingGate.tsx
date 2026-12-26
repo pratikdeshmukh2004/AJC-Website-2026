@@ -1,8 +1,11 @@
 "use client";
 
-import { useEffect } from "react";
+import Image from "next/image";
+import { useEffect, useState } from "react";
+import { ApekshaJainWordmark } from "@/components/brand";
 import { assetPath, cn } from "@/lib/utils";
-import { AjcLogo, ApekshaJainWordmark } from "@/components/brand";
+import landingAjc from "../../../public/images/home/landing-ajc.svg";
+import landingWordmark from "../../../public/images/home/landing-wordmark.svg";
 
 /**
  * Entry screen shown before the home page.
@@ -32,8 +35,8 @@ export function LandingGate({
     return () => clearTimeout(t);
   }, [leaving, onExited]);
 
-  const buttonClass =
-    "h-9 w-full cursor-pointer bg-cream text-xs tracking-[0.02em] text-taupe uppercase transition-colors duration-300 hover:bg-taupe hover:text-white focus-visible:outline-white md:h-auto md:bg-white md:px-6 md:py-5 md:text-lg md:tracking-[0.04em]";
+  // The highlighted choice is bold (final review); "with audio" leads, as in Figma.
+  const [withAudio, setWithAudio] = useState(true);
 
   return (
     <div
@@ -41,14 +44,15 @@ export function LandingGate({
       aria-modal="true"
       aria-label="Enter the AJC website"
       className={cn(
-        "ease-editorial fixed inset-0 z-50 overflow-hidden bg-white transition-opacity",
+        "ease-editorial @container fixed inset-0 z-50 overflow-hidden bg-white transition-opacity",
         leaving ? "pointer-events-none opacity-0" : "opacity-100",
       )}
       style={{ transitionDuration: `${FADE_MS}ms` }}
     >
-      {/* Background clip — decorative, always muted */}
+      {/* Background clip — decorative, always muted. Framed as in Figma:
+          further left on phones, slightly tighter and to the right on desktop. */}
       <video
-        className="absolute inset-0 h-full w-full object-cover"
+        className="absolute inset-0 h-full w-full object-cover object-[30%_50%] md:translate-x-[2.8%] md:scale-[1.06] md:object-center"
         src={assetPath("/videos/landing-home.mp4")}
         poster={assetPath("/images/home/landing-poster.jpg")}
         autoPlay
@@ -59,28 +63,60 @@ export function LandingGate({
         aria-hidden
       />
 
-      <div className="relative flex h-full flex-col items-center justify-between px-6 pt-[74px] pb-[70px] md:pt-[14vh] md:pb-[14vh]">
-        {/* "Apeksha Jain  AJC" lock-up, sized like the site header. Takes the text
-            colour — change `text-white` to recolour. */}
-        <div className="flex items-center gap-5 text-white md:gap-8">
-          <ApekshaJainWordmark title="Apeksha Jain" className="h-[11px] md:h-[22px]" />
-          <AjcLogo className="h-[20px] md:h-[22px]" />
+      {/* Figma 4363:115 (desktop, 1920 wide) and 4375:713 (phone, 390 wide).
+          Tablets keep a readable minimum size. */}
+      <div className="relative flex h-full flex-col items-center justify-between pt-[74px] pb-[83px] [--u:calc(100cqw/390)] md:pt-[15.9vh] md:pb-[9.9vh] md:[--u:calc(100cqw/1920)]">
+        {/* This screen has its own wider-set AJC and, on desktop, a heavier
+            wordmark; only the phone wordmark is the shared brand SVG. */}
+        <div className="flex items-center gap-[calc(85*var(--u))] md:gap-[calc(194*var(--u))]">
+          <ApekshaJainWordmark
+            title="Apeksha Jain"
+            className="w-[calc(151*var(--u))] text-[#f8f7f2] md:hidden"
+          />
+          <Image
+            src={landingWordmark}
+            alt="Apeksha Jain"
+            priority
+            className="hidden h-auto md:block md:w-[max(190px,calc(318*var(--u)))]"
+          />
+          <Image
+            src={landingAjc}
+            alt="AJC"
+            priority
+            className="h-auto w-[calc(43*var(--u))] md:w-[max(54px,calc(91*var(--u)))]"
+          />
         </div>
 
-        <div className="font-helvetica flex w-full max-w-[206px] flex-col gap-4 md:max-w-[38rem] md:gap-7">
+        <div className="flex flex-col items-center">
           <button
             type="button"
-            onClick={() => onEnter(true)}
+            onClick={() => {
+              setWithAudio(true);
+              onEnter(true);
+            }}
+            onPointerEnter={() => setWithAudio(true)}
+            onFocus={() => setWithAudio(true)}
             disabled={leaving}
-            className={buttonClass}
+            className={cn(
+              "font-helvetica-ui cursor-pointer py-2 text-[12px] leading-none tracking-[0.02em] text-[#f8f7f2] uppercase underline-offset-[0.5em] focus-visible:underline focus-visible:outline-none md:py-[max(9px,calc(14*var(--u)))] md:text-[length:max(14px,calc(23*var(--u)))]",
+              withAudio ? "font-bold" : "font-normal",
+            )}
           >
             Continue with audio
           </button>
           <button
             type="button"
-            onClick={() => onEnter(false)}
+            onClick={() => {
+              setWithAudio(false);
+              onEnter(false);
+            }}
+            onPointerEnter={() => setWithAudio(false)}
+            onFocus={() => setWithAudio(false)}
             disabled={leaving}
-            className={buttonClass}
+            className={cn(
+              "font-helvetica-ui cursor-pointer py-2 text-[12px] leading-none tracking-[0.02em] text-[#f8f7f2] uppercase underline-offset-[0.5em] focus-visible:underline focus-visible:outline-none md:py-[max(9px,calc(14*var(--u)))] md:text-[length:max(14px,calc(23*var(--u)))]",
+              !withAudio ? "font-bold" : "font-normal",
+            )}
           >
             Continue without audio
           </button>

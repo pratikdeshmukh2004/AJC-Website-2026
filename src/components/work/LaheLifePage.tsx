@@ -4,6 +4,7 @@ import { useState, type CSSProperties, type ReactNode } from "react";
 import Link from "next/link";
 import { Expandable } from "@/components/ui/Expandable";
 import OptimizedImage from "@/components/ui/OptimizedImage";
+import { PhoneCover } from "@/components/work/PhoneCover";
 import { ReadMoreLabel } from "@/components/ui/ReadMoreLabel";
 import { assetPath, at, cn } from "@/lib/utils";
 
@@ -234,27 +235,18 @@ function LaheLifeMobile() {
 
   return (
     <div className="@container md:hidden">
-      <div className="relative [--u:calc(100cqw/390)]">
+      <PhoneCover
+        src={`${IMG}/1.png`}
+        alt="A cargo ship crossing the water, seen through a ship's window"
+        width={1920}
+        height={1104}
+        place="AJC in Assam / অসম"
+        year="2026 / ২০২৬"
+        imgClassName="object-[55%_50%]"
+      />
+      <div className="relative -mt-[calc(700*var(--u))] [--u:calc(100cqw/390)]">
         {/* ============ HERO + INTRO (mobile y 0 - 1200) ============ */}
         <section className="relative pt-[calc(929*var(--u))] pb-[calc(36*var(--u))]">
-          <div className="absolute top-0 left-0 h-[calc(700*var(--u))] w-full overflow-hidden bg-black">
-            {/* The mobile hero is taller than the landscape asset: it keeps the asset's scale and the black frame fills the rest. */}
-            <OptimizedImage
-              src={`${IMG}/1.png`}
-              alt="A cargo ship crossing the water, seen through a ship's window"
-              width={1920}
-              height={1104}
-              priority
-              sizes="100vw"
-              className="absolute top-[calc(17*var(--u))] left-[calc(-336*var(--u))] h-auto w-[calc(985*var(--u))] max-w-none"
-            />
-            <p className="font-helvetica absolute top-[calc(91*var(--u))] w-full text-center text-[length:calc(15*var(--u))] leading-[calc(18*var(--u))] font-bold tracking-[0.02em] text-white uppercase opacity-80">
-              AJC in Assam / অসম
-            </p>
-            <p className="font-helvetica absolute top-[calc(616*var(--u))] w-full text-center text-[length:calc(15*var(--u))] leading-[calc(18*var(--u))] font-bold tracking-[0.05em] text-white uppercase opacity-80">
-              2026 / ২০২৬
-            </p>
-          </div>
           <h1
             className="font-cormorant text-taupe absolute top-(--y) left-(--x) text-[length:calc(45*var(--u))] leading-[calc(45*var(--u))] tracking-[-0.06em] whitespace-nowrap"
             style={at(47, 778)}
@@ -262,7 +254,7 @@ function LaheLifeMobile() {
             Lahé Life
           </h1>
           <p
-            className="font-helvetica-regular text-taupe absolute top-(--y) left-(--x) w-(--w) text-[length:calc(12*var(--u))] leading-[calc(14*var(--u))] tracking-[0.02em] uppercase opacity-80"
+            className="font-helvetica-regular text-taupe absolute top-(--y) left-(--x) w-(--w) text-[length:calc(12*var(--u))] leading-[calc(19*var(--u))] tracking-[0.02em] uppercase opacity-80"
             style={at(55, 864, 150)}
           >
             Brand Identity
@@ -367,7 +359,7 @@ function LaheLifeMobile() {
               width={1920}
               height={1080}
               sizes="100vw"
-              className="absolute inset-0 h-full w-full object-cover"
+              className="absolute inset-y-0 -left-[1%] h-full w-[101%] max-w-none object-cover"
             />
           </div>
           <div className="absolute top-[calc(1198*var(--u))] left-[calc(33*var(--u))] grid w-[calc(324*var(--u))] grid-cols-6">
@@ -479,7 +471,7 @@ export function LaheLifePage() {
           Lahé Life
         </h1>
         <p
-          className="font-helvetica-regular text-taupe px-6 text-lg tracking-[0.02em] uppercase opacity-80 xl:absolute xl:top-(--y) xl:left-(--x) xl:w-(--w) xl:p-0 xl:text-[length:calc(28*var(--u))] xl:leading-[0.9976] xl:tracking-[calc(0.56*var(--u))]"
+          className="font-helvetica-regular text-taupe px-6 text-lg tracking-[0.02em] uppercase opacity-80 xl:absolute xl:top-(--y) xl:left-(--x) xl:w-(--w) xl:p-0 xl:text-[length:calc(28*var(--u))] xl:leading-[calc(32*var(--u))] xl:tracking-[calc(0.56*var(--u))]"
           style={at(109, 1435, 523)}
         >
           Brand Identity
@@ -571,14 +563,15 @@ export function LaheLifePage() {
         </Copy>
 
         {/* ============ COLOUR PALETTE: sea band with swatches (Figma y4023, 1080 tall) ============ */}
-        <section className="relative mt-10 w-full py-16 xl:absolute xl:top-[calc(4023*var(--u))] xl:left-0 xl:m-0 xl:h-[calc(1080*var(--u))] xl:p-0">
+        <section className="relative mt-10 w-full py-16 xl:absolute xl:top-[calc(4023*var(--u))] xl:left-0 xl:m-0 xl:h-[calc(1080*var(--u))] xl:overflow-hidden xl:p-0">
           <OptimizedImage
             src={`${IMG}/4.png`}
             alt="Dark, rippling water"
             width={1920}
             height={1080}
             sizes="(min-width: 1920px) 1920px, 100vw"
-            className="absolute inset-0 h-full w-full object-cover"
+            // The file has a 10px empty strip on its left edge: shifted out of view.
+            className="absolute inset-y-0 -left-[1%] h-full w-[101%] max-w-none object-cover"
           />
           {/* Figma "Group 50": 992 wide, 6-column grid so the three rows line up */}
           <div className="relative mx-6 grid grid-cols-6 xl:absolute xl:top-[calc(364*var(--u))] xl:left-[calc(464*var(--u))] xl:m-0 xl:w-[calc(992*var(--u))]">

@@ -19,8 +19,11 @@ import { cn } from "@/lib/utils";
   circles are 26px (frame: 49px) after the final review; the 141px bar is unchanged.
   The menu button stays fixed while the page scrolls; the rest of the header scrolls away.
 
-  Rendered once from the root layout, so every page has it, Home included. The
-  marks sit at the top of the page (only the menu button is fixed) with no background: the marks are
+  Phones follow Figma "Header Mob Final" (4482:26): AJC on the left (x20), the wordmark
+  in the middle, 12px circles on the right, 66px tall.
+
+  Rendered once from the root layout, so every page has it, Home included. It
+  sits at the top of the page (not fixed) and has no background: the marks are
   white over photo heroes and taupe on the paper-coloured pages.
 
   Home opens on the landing gate, so the header stays out until the visitor has
@@ -57,9 +60,9 @@ export function SiteHeader() {
     pathname.startsWith(route),
   );
 
-  // Mobile frames "About us (Mob)" and "Alchi Kitchen (Mob)" draw the header as a
-  // solid white bar with taupe marks over the hero photo. md and up is unchanged.
-  const whiteBar = pathname.startsWith("/about") || pathname.startsWith("/work/alchi-kitchen");
+  // Mobile frame "About us (Mob)" draws the header as a solid white bar with taupe
+  // marks over the hero photo. md and up is unchanged.
+  const whiteBar = pathname.startsWith("/about");
 
   return (
     <>
@@ -73,28 +76,27 @@ export function SiteHeader() {
               : "text-white",
         )}
       >
-        <div className="mx-auto grid h-[calc(62*var(--u))] max-w-[1920px] grid-cols-[1fr_auto_1fr] items-center pr-[calc(24*var(--u))] pl-[calc(14*var(--u))] md:h-[clamp(5.5rem,7.344vw,141px)] md:pr-[clamp(1.5rem,5.677vw,109px)] md:pl-[clamp(1.5rem,5.26vw,101px)]">
+        <div className="mx-auto grid h-[calc(66*var(--u))] max-w-[1920px] grid-cols-[1fr_auto_1fr] items-center px-[calc(20*var(--u))] md:h-[clamp(5.5rem,7.344vw,141px)] md:pr-[clamp(1.5rem,5.677vw,109px)] md:pl-[clamp(1.5rem,5.26vw,101px)]">
           <Link
             href="/"
             aria-label={`${siteConfig.name} — home`}
-            className="pointer-events-auto flex justify-self-start"
+            className="pointer-events-auto flex max-md:col-start-2 max-md:row-start-1 md:justify-self-start"
           >
-            <ApekshaJainWordmark className="h-[calc(9*var(--u))] md:h-[clamp(0.9375rem,1.979vw,38px)]" />
+            <ApekshaJainWordmark className="h-[calc(13*var(--u))] md:h-[clamp(0.9375rem,1.979vw,38px)]" />
           </Link>
-          {/* Mobile frame places the logo at x187, 9px right of the centred column. */}
           <Link
             href="/"
             aria-label={`${siteConfig.name} — home`}
-            className="pointer-events-auto flex translate-x-[calc(6*var(--u))] justify-self-center md:translate-x-0"
+            className="pointer-events-auto flex max-md:col-start-1 max-md:row-start-1 max-md:justify-self-start md:justify-self-center"
           >
-            <AjcLogo className="h-[calc(18*var(--u))] md:h-[clamp(1.375rem,1.979vw,38px)]" />
+            <AjcLogo className="h-[calc(12*var(--u))] md:h-[clamp(1.375rem,1.979vw,38px)]" />
           </Link>
         </div>
 
         {/* The menu button is the only part of the header that stays in view while
             scrolling (phone and desktop). It is fixed in the same row and padding
             the grid above uses, so it does not move when the pill appears. */}
-        <div className="fixed inset-x-0 top-0 mx-auto flex h-[calc(62*var(--u))] max-w-[1920px] items-center justify-end pr-[calc(16*var(--u))] md:h-[clamp(5.5rem,7.344vw,141px)] md:pr-[calc(clamp(1.5rem,5.677vw,109px)-0.75rem)]">
+        <div className="fixed inset-x-0 top-0 mx-auto flex h-[calc(66*var(--u))] max-w-[1920px] items-center justify-end pr-[calc(23*var(--u))] md:h-[clamp(5.5rem,7.344vw,141px)] md:pr-[calc(clamp(1.5rem,5.677vw,109px)-0.75rem)]">
           <button
             type="button"
             onClick={() => setMenuOpen(true)}
@@ -108,11 +110,11 @@ export function SiteHeader() {
           >
             <span
               aria-hidden
-              className="size-[calc(10*var(--u))] rounded-full border-[length:calc(1.2*var(--u))] border-solid border-current md:size-[clamp(0.75rem,1.354vw,26px)] md:border-[length:clamp(1px,0.1vw,2px)]"
+              className="size-[calc(12*var(--u))] rounded-full border-[length:calc(1.2*var(--u))] border-solid border-current md:size-[clamp(0.75rem,1.354vw,26px)] md:border-[length:clamp(1px,0.1vw,2px)]"
             />
             <span
               aria-hidden
-              className="size-[calc(10*var(--u))] rounded-full bg-current md:size-[clamp(0.75rem,1.354vw,26px)]"
+              className="size-[calc(12*var(--u))] rounded-full bg-current md:size-[clamp(0.75rem,1.354vw,26px)]"
             />
           </button>
         </div>

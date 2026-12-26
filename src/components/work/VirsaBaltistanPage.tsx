@@ -1,12 +1,13 @@
 import type { CSSProperties, ReactNode } from "react";
 import Link from "next/link";
 import OptimizedImage from "@/components/ui/OptimizedImage";
+import { PhoneCover } from "@/components/work/PhoneCover";
+import { AwardBanner } from "@/components/work/AwardBanner";
 import { VirsaExpandableIntro } from "@/components/work/VirsaExpandableIntro";
 import {
   VirsaExperienceCarousel,
   type Experience,
 } from "@/components/work/VirsaExperienceCarousel";
-import { VirsaFilmPlayer } from "@/components/work/VirsaFilmPlayer";
 import { VirsaSlideCarousel } from "@/components/work/VirsaSlideCarousel";
 import { assetPath, at, cn, u } from "@/lib/utils";
 
@@ -41,7 +42,7 @@ const ARCHIVE_HREF = "/work/virsa-archive";
 const SPLIT = 1966;
 /**
  * The designer tightened the Figma frame after review (node 4441:2410): below
- * the ibex film everything sits 139 px higher, the Instagram carousel and the
+ * the mascot photo everything sits 139 px higher, the Instagram carousel and the
  * Creative Direction block close up further, and the press logos sit 80 px
  * closer to the award banner. Desktop only: every element at or below `from`
  * (old frame y) moves up by `by` (mobile is flow layout and unaffected).
@@ -59,7 +60,7 @@ const r = (y: number) =>
   y - SPLIT - GAP_CUTS.reduce((sum, cut) => sum + (y >= cut.from ? cut.by : 0), 0);
 
 const WEBSITE = Array.from({ length: 9 }, (_, i) => ({
-  src: `${IMG}/website-${i + 1}.png`,
+  src: `${IMG}/website-${i + 1}.jpg`,
   alt: `The Virsa Baltistan website, page ${i + 1} of 9`,
 }));
 
@@ -211,7 +212,6 @@ function Pic({
   ar,
   priority,
   className,
-  phoneSizes = "100vw",
 }: {
   file: string;
   alt: string;
@@ -222,8 +222,6 @@ function Pic({
   ar?: string;
   priority?: boolean;
   className?: string;
-  /** `sizes` below xl. Raise it when a phone crop draws the photo wider than the screen. */
-  phoneSizes?: string;
 }) {
   return (
     <div
@@ -239,7 +237,7 @@ function Pic({
         width={w}
         height={h}
         priority={priority}
-        sizes={`(min-width: 1920px) ${w}px, (min-width: 1280px) ${+((w / 1920) * 100).toFixed(2)}vw, ${phoneSizes}`}
+        sizes={`(min-width: 1920px) ${w}px, (min-width: 1280px) ${+((w / 1920) * 100).toFixed(2)}vw, 100vw`}
       />
     </div>
   );
@@ -297,7 +295,17 @@ export function VirsaBaltistanPage() {
       {/* ============ 1. HERO + INTRO (Figma y 0–1966) ============ */}
       <section className="relative flex flex-col xl:block xl:min-h-[calc(1966*var(--u))]">
         {/* Holds the photo and its labels; at xl it dissolves so both sit on the canvas. */}
-        <div className="relative xl:contents">
+        <PhoneCover
+          src={`${IMG}/hero.png`}
+          alt="A rider on horseback outside Virsa Baltistan, framed by leaves"
+          width={1920}
+          height={1104}
+          place="AJC in Ladakh / لداخ"
+          year="2024 – 2026"
+          imgClassName="object-[44%_50%]"
+          className="xl:hidden"
+        />
+        <div className="hidden xl:contents">
           <Pic
             file="hero.png"
             alt="A rider on horseback outside Virsa Baltistan, framed by leaves"
@@ -307,15 +315,11 @@ export function VirsaBaltistanPage() {
             h={1104}
             ar="390 / 700"
             priority
-            // Final review: the rider must be in view on phones, so the cover crop is
-            // centred on him (he sits at about 52% of the photo's width). The crop
-            // draws the photo about 3x the screen width, hence the larger `sizes`,
-            // which stops the cover pixelating.
-            className="max-md:[&_img]:object-[52%_50%]"
-            phoneSizes="320vw"
+            // The phone cover is cropped to the rider (Figma 4380:1398).
+            className="max-md:[&_img]:object-[44%_50%]"
           />
           <p
-            className="font-helvetica absolute inset-x-0 top-[90px] text-center text-[15px] font-bold tracking-[0.02em] text-white uppercase opacity-80 xl:inset-x-auto xl:top-(--y) xl:left-(--x) xl:w-(--w) xl:text-right xl:text-[length:calc(28*var(--u))] xl:tracking-[calc(0.56*var(--u))]"
+            className="font-helvetica absolute inset-x-0 top-1/2 -translate-y-1/2 text-center text-[15px] font-bold tracking-[0.02em] text-white uppercase opacity-80 xl:inset-x-auto xl:top-(--y) xl:left-(--x) xl:w-(--w) xl:translate-y-0 xl:text-right xl:text-[length:calc(28*var(--u))] xl:tracking-[calc(0.56*var(--u))]"
             style={at(1477, 523, 348)}
           >
             AJC in Ladakh / لداخ
@@ -332,7 +336,7 @@ export function VirsaBaltistanPage() {
           Virsa Baltistan
         </Heading>
         <ul
-          className="font-helvetica-regular mt-[36px] ml-[56px] text-[12px] leading-[19px] tracking-[0.02em] text-[#7d7062] uppercase opacity-60 max-md:mt-[42px] xl:absolute xl:top-(--y) xl:left-(--x) xl:m-0 xl:w-(--w) xl:text-[length:calc(28*var(--u))] xl:leading-[0.9976] xl:tracking-[calc(0.56*var(--u))] xl:opacity-80"
+          className="font-helvetica-regular mt-[36px] ml-[56px] text-[12px] leading-[19px] tracking-[0.02em] text-[#7d7062] uppercase opacity-60 max-md:mt-[42px] xl:absolute xl:top-(--y) xl:left-(--x) xl:m-0 xl:w-(--w) xl:text-[length:calc(28*var(--u))] xl:leading-[calc(32*var(--u))] xl:tracking-[calc(0.56*var(--u))] xl:opacity-80"
           style={at(117, 1437, 523)}
         >
           <li>Strategy</li>
@@ -506,7 +510,7 @@ export function VirsaBaltistanPage() {
           <br />
           Mountains
         </Heading>
-        {/* Mobile: the ibex and its copy on the left, the film on the right. */}
+        {/* Mobile: the ibex and its copy on the left, the photo on the right. */}
         <div className="mt-[36px] ml-[49px] grid grid-cols-[111px_197px] gap-x-[23px] max-md:mt-[34px] xl:contents">
           <div className="flex flex-col xl:contents">
             <div className="mt-[61px] ml-[6px] w-[84px] xl:contents">
@@ -521,44 +525,42 @@ export function VirsaBaltistanPage() {
             </div>
             <p
               className="font-helvetica-regular mt-[50px] text-[9px] leading-[1.2] tracking-[0.02em] text-[#9b9484] opacity-80 xl:absolute xl:top-(--y) xl:left-(--x) xl:mt-0 xl:w-(--w) xl:text-[length:calc(20*var(--u))] xl:leading-[calc(23*var(--u))] xl:tracking-[calc(0.4*var(--u))] xl:opacity-100"
-              style={at(130, r(10096), 679)}
+              style={at(130, r(10022), 679)}
             >
               Rugged terrains &amp; craggy mountains, the shadow of Ibex leering in motion &amp; the
               wind gushing by. Mirroring the strength of the poised navigator of our mountains,
               Virsa stands tall &amp; untamed in the wild.
             </p>
           </div>
-          <div className="max-md:*:aspect-[197/309]! xl:contents">
-            <VirsaFilmPlayer
-              responsive
-              src={assetPath("/videos/virsa-ibex.mp4")}
-              poster={`${IMG}/ibex-film-poster.jpg`}
-              title="the Virsa ibex film"
-              box={{ x: 980, y: r(9316), w: 913, h: 855 }}
-              // Figma: the triangle is centred on the film (x1404 y9814, 65px).
-              triangle={{ x: 424, y: 498, size: 65 }}
-            />
-          </div>
+          <Pic
+            file="mascot.jpg"
+            alt="A hand placing a cushion embroidered with the Virsa ibex on a bed"
+            x={933}
+            top={r(9231)}
+            w={913}
+            h={855}
+            ar="197 / 309"
+          />
         </div>
 
         {/* ---- Website Design ---- */}
-        <Heading x={130} y={r(10581)} className="mt-[59px]">
-          Website Design
+        <Heading x={130} y={r(10581)} className="mt-[59px] max-md:mt-[95px]">
+          Website<span className="max-md:hidden"> Design</span>
         </Heading>
-        <div className="mt-[53px] max-md:mt-[57px] xl:contents">
+        <div className="mt-[53px] max-md:mt-[41px] max-md:px-[22px] xl:contents">
           <VirsaSlideCarousel
             responsive
+            phoneArrows="scroller"
             label="Website pages"
             slides={WEBSITE}
-            box={{ x: 261, y: r(10753), w: 1414, h: 884 }}
+            box={{ x: 261, y: r(10772), w: 1414, h: 865 }}
             arrows={{ y: r(11094), left: 90, right: 1773 }}
             fit="contain"
-            // Final review: the pages run in the Drive order, from website-1.
           />
         </div>
 
         {/* ---- Brand Assets ---- */}
-        <Heading x={130} y={r(11805)} className="mt-[75px]">
+        <Heading x={130} y={r(11805)} className="mt-[75px] max-md:mt-[69px]">
           Brand Assets
         </Heading>
         <div className="mt-[46px] flex flex-col gap-[7px] px-[11px] max-md:mt-[47px] xl:contents">
@@ -583,8 +585,8 @@ export function VirsaBaltistanPage() {
               ar="202 / 226"
             />
             <Pic
-              file="assets-2.png"
-              alt="The Virsa Baltistan guest information card"
+              file="assets-2.jpg"
+              alt="The Virsa Baltistan sustainability card on a woven table in the sun"
               x={1148}
               top={r(11977)}
               w={522}
@@ -638,9 +640,19 @@ export function VirsaBaltistanPage() {
             ar="368 / 428"
           />
         </div>
+        <Pic
+          file="assets-5.png"
+          alt="Open Virsa brochures on a rock"
+          x={979}
+          top={r(15105)}
+          w={913}
+          h={1061}
+          ar="390 / 451"
+          className="mt-[7px]"
+        />
         {/* Postcard close-ups. Mobile frame 3995:1393 overlaps them in a 229px
             band, the address side on top. */}
-        <div className="relative mt-[63px] h-[229px] xl:contents">
+        <div className="relative my-[60px] h-[229px] xl:contents">
           <div className="absolute top-[99px] left-[122px] z-10 w-[194px] max-md:left-[124px] xl:contents">
             <Pic
               file="card-1.png"
@@ -663,16 +675,6 @@ export function VirsaBaltistanPage() {
           </div>
         </div>
         <Pic
-          file="assets-5.png"
-          alt="Open Virsa brochures on a rock"
-          x={979}
-          top={r(15105)}
-          w={913}
-          h={1061}
-          ar="390 / 451"
-          className="mt-[67px] max-md:mt-[63px]"
-        />
-        <Pic
           file="assets-6.png"
           alt="A Virsa Postale postcard among dried grass"
           x={43}
@@ -680,7 +682,6 @@ export function VirsaBaltistanPage() {
           w={913}
           h={1061}
           ar="390 / 455"
-          className="mt-[4px]"
         />
         <div className="mt-[5px] grid grid-cols-3 xl:contents">
           <Pic
@@ -732,9 +733,10 @@ export function VirsaBaltistanPage() {
           the grid balances royalty, unhurried leisure, and spatial presence. <br />
           For the brand, we adhere to a simple ethos: less is more.
         </Copy>
-        <div className="mt-[97px] px-[21px] xl:contents">
+        <div className="mt-[97px] px-[21px] max-md:mt-[59px] max-md:px-[64.5px] xl:contents">
           <VirsaSlideCarousel
             responsive
+            phoneArrows="beside"
             label="Instagram grid"
             slides={SOCIAL}
             box={{ x: 711, y: r(19048), w: 542, h: 1075 }}
@@ -743,7 +745,7 @@ export function VirsaBaltistanPage() {
         </div>
 
         {/* ---- Creative Direction: links to the visual-archive page ---- */}
-        <Heading x={138} y={r(20650)} className="mt-[72px] max-md:mt-[68px] max-md:pl-[54px]">
+        <Heading x={138} y={r(20650)} className="mt-[72px] max-md:mt-[78px] max-md:pl-[54px]">
           Creative
           <br className="xl:hidden" /> Direction
         </Heading>
@@ -820,22 +822,10 @@ export function VirsaBaltistanPage() {
         <Heading x={129} y={r(23017)} className="mt-[57px]">
           PR &amp; Media
         </Heading>
-        <a
-          href="https://www.travelandleisureasia.com/in/news/best-domestic-hotels-iba-2025/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-[42px] block transition-opacity duration-300 hover:opacity-90 xl:contents"
-        >
-          <Pic
-            file="award-banner.png"
-            alt="Travel + Leisure India’s Best Awards 2025: Best Boutique Stay"
-            x={0}
-            top={r(23189)}
-            w={1920}
-            h={1080}
-            ar="390 / 619"
-          />
-        </a>
+        <AwardBanner
+          className="relative mt-[42px] md:aspect-[1920/1103] xl:absolute xl:top-(--y) xl:left-0 xl:mt-0 xl:w-full"
+          style={at(0, r(23189))}
+        />
 
         {/* ---- Features (press logos) ---- */}
         <h2 className="font-cormorant mt-[57px] px-[49px] text-[45px] leading-[42px] tracking-[-0.06em] text-[#8b7f73] xl:hidden">
@@ -882,14 +872,14 @@ export function VirsaBaltistanPage() {
             y={24527}
             w={246}
             h={57}
-            className="h-[19px] w-[82px] max-md:absolute max-md:top-[45px] max-md:left-[30px]"
+            className="h-[19px] w-[82px] max-md:absolute max-md:top-[45px] max-md:left-0"
           />
           {/* No logo file was supplied for Brown History, so its name is set in type. */}
           <a
             href="https://www.instagram.com/p/DRczqw0AU6L/"
             target="_blank"
             rel="noopener noreferrer"
-            className="font-helvetica text-center text-[11px] font-bold tracking-[-0.02em] text-black transition-opacity duration-300 hover:opacity-70 max-md:absolute max-md:top-[49px] max-md:left-[179px] max-md:w-[82px] xl:absolute xl:top-(--y) xl:left-(--x) xl:w-(--w) xl:text-[length:calc(28*var(--u))] xl:leading-[calc(28*var(--u))]"
+            className="font-helvetica text-center text-[11px] font-bold tracking-[-0.02em] text-black transition-opacity duration-300 hover:opacity-70 max-md:absolute max-md:top-[49px] max-md:left-[118px] max-md:w-[82px] xl:absolute xl:top-(--y) xl:left-(--x) xl:w-(--w) xl:text-[length:calc(28*var(--u))] xl:leading-[calc(28*var(--u))]"
             style={at(1564, r(24542), 197)}
           >
             Brown History
@@ -901,17 +891,15 @@ export function VirsaBaltistanPage() {
           Team
         </Heading>
         {/* Mobile: one row per role, names stacked beside it. */}
-        <dl className="mt-[31px] ml-[62px] grid grid-cols-[139px_1fr] gap-y-[18px] text-[12px] leading-[17px] tracking-[0.02em] text-[#9b9484] uppercase max-md:mt-[34px] max-md:grid-rows-[36px_36px_69px_41px_auto] max-md:gap-y-0 max-md:leading-[14px] xl:hidden">
+        <dl className="mt-[31px] ml-[62px] grid grid-cols-[139px_1fr] gap-y-[18px] text-[12px] leading-[17px] tracking-[0.02em] text-[#9b9484] uppercase max-md:mt-[34px] max-md:grid-rows-[36px_36px_71px_auto] max-md:gap-y-0 max-md:leading-[14px] xl:hidden">
           <dt className="font-helvetica font-bold">Concept</dt>
           <dd className="font-helvetica-regular">Rashidullah Khan</dd>
           <dt className="font-helvetica font-bold">Community</dt>
           <dd className="font-helvetica-regular">Turtuk Village</dd>
           <dt className="font-helvetica font-bold">Photography</dt>
           <dd className="font-helvetica-regular">
-            <span className="max-md:hidden">
-              Avani Rai
-              <br />
-            </span>
+            Avani Rai
+            <br />
             Alex Buzolic
             <br />
             Marie-Eve
@@ -924,8 +912,6 @@ export function VirsaBaltistanPage() {
             <br />
             Praneet Selva
           </dd>
-          <dt className="font-helvetica font-bold">Cinematography</dt>
-          <dd className="font-helvetica-regular">Shivanshu Negi</dd>
         </dl>
         {/* Desktop: three columns of role / name rows, 36px apart. */}
         {(

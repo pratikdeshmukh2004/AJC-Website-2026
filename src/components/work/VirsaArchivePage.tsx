@@ -1,5 +1,7 @@
 import Link from "next/link";
 import OptimizedImage from "@/components/ui/OptimizedImage";
+import { PhoneCover } from "@/components/work/PhoneCover";
+import { AwardBanner } from "@/components/work/AwardBanner";
 import { VirsaExpandableIntro } from "@/components/work/VirsaExpandableIntro";
 import {
   VirsaExperienceCarousel,
@@ -42,6 +44,11 @@ const EXPERIENCES_HREF = "/work/virsa-experiences";
 
 const SPLIT = 1991;
 // Last element: the "Haveli Dharampura" label at y22821, plus breathing room.
+// Client review: the gap between the intro and Rooms & Suites looked empty, so the
+// rest of the canvas starts GAP_CUT Figma px higher.
+const GAP_CUT = 200;
+// END stays the Figma value: the cut is taken out of the top section only, and
+// r() below is not shifted, so shortening END would clip the page's last rows.
 const END = 23061;
 const r = (y: number) => y - SPLIT;
 
@@ -101,12 +108,17 @@ const GALLERIES: {
   title: string;
   titleY: number;
   titleW: number;
+  /** Section text; `copyY` is the top of its 247px box, which the text fills from the bottom. */
+  copy: string;
+  copyY: number;
   photos: [file: string, x: number, y: number, w: number, h: number, alt: string][];
 }[] = [
   {
     title: "Rooms & Suites",
     titleY: 2005,
     titleW: 1088,
+    copy: "An ever-present world peeks inside the rooms. Between sun and stone, poplar trees catch the wind, their shadows drifting across earth-toned colors and textures. They form the frame where morning sunlight shines in at 9am and the Karakoram stands witness.",
+    copyY: 2423,
     photos: [
       [
         "rooms-1.png",
@@ -128,6 +140,8 @@ const GALLERIES: {
     title: "Culinary",
     titleY: 5921,
     titleW: 1025,
+    copy: "Beneath tall fruit trees and open sky, dining is placed within the farms. Caught in natural daylight, it reflects a simple belief: to eat in the same setting, on the same earth, from the very land that feeds you.",
+    copyY: 6332,
     photos: [
       ["culinary-1.png", 1180, 5921, 444, 690, "A table laid in the orchard"],
       ["culinary-2.png", 284, 6633, 1340, 646, "Plates of berries and figs on a timber table"],
@@ -140,6 +154,8 @@ const GALLERIES: {
     title: "Yoga",
     titleY: 8768,
     titleW: 1025,
+    copy: "Where earth meets water, along the windiest bank of the Shyok River, movement finds its natural form. Captured in stillness, between breaths and the mountains, a soul is seen free.",
+    copyY: 9183,
     photos: [
       ["yoga-1.png", 1180, 8768, 444, 690, "A woman meditating on a mat on the riverbank"],
       ["yoga-2.png", 284, 9481, 1340, 646, "A warrior pose on the river rocks, mountains behind"],
@@ -151,6 +167,8 @@ const GALLERIES: {
     title: "Wellness",
     titleY: 10942,
     titleW: 1088,
+    copy: "A soft exposure of morning sun filtering through wood fills the pavilion each day. Inside, there are no crowds. Only silence, stillness, and the Karakoram peaks under crisp blue skies. Virsa Wellness.",
+    copyY: 11384,
     photos: [
       ["wellness-1.png", 1166, 10942, 458, 712, "Sunlight across mats in the wellness studio"],
       [
@@ -170,6 +188,8 @@ const GALLERIES: {
     title: "Architecture",
     titleY: 13918,
     titleW: 1088,
+    copy: "Vernacularly built to mirror local brick and stone houses of Baltistan, with nods to its ancient royal palaces, Virsa feels deeply in form. To our lens, every symmetry, every facade, appears as a crossover of heritage in the modern revival.",
+    copyY: 14369,
     photos: [
       ["architecture-1.png", 1166, 13918, 458, 712, "A stone-paved passage between timber doors"],
       [
@@ -188,6 +208,8 @@ const GALLERIES: {
     title: "The Balti Farm",
     titleY: 16183,
     titleW: 1088,
+    copy: "Didi Zainab’s kitchen, as she calls it, centers around a bukhari hearth, where the food of Baltistan is cooked slowly. Photographed through rising steam and firelight, it is a signature experience where the ingredients change with the seasons, but the recipes remain rooted centuries deep.",
+    copyY: 16624,
     photos: [
       ["farm-1.png", 1166, 16183, 458, 712, "A Balti woman cooking at a wood-fired stove"],
       ["farm-2.png", 284, 16916, 1340, 686, "A farm lunch served on a woven tray"],
@@ -231,22 +253,15 @@ function VirsaArchiveMobile() {
   return (
     <div className="@container relative w-full overflow-hidden bg-[#fdfbf4] [--u:calc(100cqw/390)] md:hidden">
       {/* ---- Hero ---- */}
-      <div className="relative h-[700px] overflow-hidden [&_img]:absolute [&_img]:inset-0 [&_img]:h-full [&_img]:w-full [&_img]:object-cover [&_img]:object-[44%_50%]">
-        <OptimizedImage
-          src={`${IMG}/hero.png`}
-          alt="Hands clasped behind the back of a man in a traditional Balti wool robe"
-          width={1920}
-          height={1077}
-          priority
-          sizes="100vw"
-        />
-        <p className="font-helvetica absolute inset-x-0 top-[88px] text-center text-[15px] font-bold tracking-[0.02em] text-white uppercase opacity-80">
-          AJC in Ladakh / لداخ
-        </p>
-        <p className="font-helvetica absolute inset-x-0 bottom-[64px] text-center text-[15px] font-bold tracking-[0.02em] text-white uppercase opacity-80">
-          2025 / ۲۰۲۵
-        </p>
-      </div>
+      <PhoneCover
+        src={`${IMG}/hero.png`}
+        alt="Hands clasped behind the back of a man in a traditional Balti wool robe"
+        width={1920}
+        height={1077}
+        place="AJC in Ladakh / لداخ"
+        year="2025 / ۲۰۲۵"
+        imgClassName="object-[44%_50%]"
+      />
       <h1 className="font-cormorant pt-[62px] pl-[49px] text-[45px] leading-[46px] tracking-[-0.06em] text-[#7d7062]">
         Archive of
         <br />
@@ -358,39 +373,25 @@ function VirsaArchiveMobile() {
 
       {/* ---- Features: the award, then the press logos ---- */}
       <h2 className="font-cormorant mt-[62px] pl-[57px] text-[45px] leading-[50px] tracking-[-0.06em] text-[#7d7062]">
-        Features
+        PR &amp; Media
       </h2>
-      <a
-        href="https://www.travelandleisureasia.com/in/news/best-domestic-hotels-iba-2025/"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="relative mt-[42px] block aspect-[390/627] overflow-hidden transition-opacity duration-300 hover:opacity-90"
-      >
-        <OptimizedImage
-          src={`${VIRSA_IMG}/award-banner.png`}
-          alt="Travel + Leisure India’s Best Awards 2025: Best Boutique Stay"
-          width={1920}
-          height={1387}
-          sizes="100vw"
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-      </a>
+      <AwardBanner className="relative mt-[42px]" />
       <h2 className="font-cormorant mt-[65px] pl-[51px] text-[45px] leading-[50px] tracking-[-0.06em] text-[#7d7062]">
         Features
       </h2>
-      <div className="relative mt-[36px] h-[90px]">
+      <div className="relative mt-[27px] ml-[49px] h-[64px] w-[290px]">
         <a
           href="https://www.architecturaldigest.in/story/a-well-curated-regional-meal-awaits-you-in-ladakhs-prettiest-village-turtuk-best-restaurants-leh-where-to-eat/"
           target="_blank"
           rel="noopener noreferrer"
-          className="absolute top-0 left-[22px] block h-[29px] w-[45px] transition-opacity duration-300 hover:opacity-70"
+          className="absolute top-[5px] left-0 block h-[19px] w-[30px] transition-opacity duration-300 hover:opacity-70"
         >
           <OptimizedImage
             src={`${VIRSA_IMG}/press/architectural-digest.png`}
             alt="Read about Virsa Baltistan in Architectural Digest"
             width={116}
             height={75}
-            sizes="45px"
+            sizes="30px"
             className="h-full w-full object-contain"
           />
         </a>
@@ -398,14 +399,14 @@ function VirsaArchiveMobile() {
           href="https://www.robbreportindia.com/travel/india/best-of-the-best-hotels-india-raffles-ran-baas-fairmont-lotus-palace"
           target="_blank"
           rel="noopener noreferrer"
-          className="absolute top-[10px] left-[125px] block h-[25px] w-[117px] transition-opacity duration-300 hover:opacity-70"
+          className="absolute top-0 left-[66px] block h-[29px] w-[137px] transition-opacity duration-300 hover:opacity-70"
         >
           <OptimizedImage
             src={assetPath("/images/projects/ranjits-svaasa/press-robb.png")}
             alt="Read about Virsa Baltistan in Robb Report"
             width={278}
             height={59}
-            sizes="117px"
+            sizes="137px"
             className="h-full w-full object-cover"
           />
         </a>
@@ -413,14 +414,14 @@ function VirsaArchiveMobile() {
           href="https://www.cntraveller.in/story/the-best-hotels-in-ladakh/"
           target="_blank"
           rel="noopener noreferrer"
-          className="absolute top-[5px] left-[291px] block h-[28px] w-[79px] transition-opacity duration-300 hover:opacity-70"
+          className="absolute top-[5px] left-[236px] block h-[19px] w-[54px] transition-opacity duration-300 hover:opacity-70"
         >
           <OptimizedImage
             src={`${VIRSA_IMG}/press/conde-nast-traveller.png`}
             alt="Read about Virsa Baltistan in Condé Nast Traveller"
             width={193}
             height={69}
-            sizes="79px"
+            sizes="54px"
             className="h-full w-full object-contain"
           />
         </a>
@@ -428,14 +429,14 @@ function VirsaArchiveMobile() {
           href="https://www.virsaladakh.com/_files/ugd/6168af_d99bffa269a54f488bb2da2d01a9aa50.pdf"
           target="_blank"
           rel="noopener noreferrer"
-          className="absolute top-[61px] left-[66px] block h-[23px] w-[99px] transition-opacity duration-300 hover:opacity-70"
+          className="absolute top-[45px] left-0 block h-[19px] w-[82px] transition-opacity duration-300 hover:opacity-70"
         >
           <OptimizedImage
             src={`${VIRSA_IMG}/press/travel-leisure.png`}
             alt="Read the Travel + Leisure feature on Turtuk and Virsa"
             width={246}
             height={57}
-            sizes="99px"
+            sizes="82px"
             className="h-full w-full object-contain"
           />
         </a>
@@ -444,23 +445,23 @@ function VirsaArchiveMobile() {
           href="https://www.instagram.com/p/DRczqw0AU6L/"
           target="_blank"
           rel="noopener noreferrer"
-          className="font-helvetica absolute top-[65px] left-[236px] w-[82px] text-center text-[11px] font-bold tracking-[-0.02em] text-black transition-opacity duration-300 hover:opacity-70"
+          className="font-helvetica absolute top-[49px] left-[118px] w-[82px] text-center text-[11px] font-bold tracking-[-0.02em] text-black transition-opacity duration-300 hover:opacity-70"
         >
           Brown History
         </a>
       </div>
 
       {/* ---- Team ---- */}
-      <h2 className="font-cormorant mt-[100px] pl-[51px] text-[45px] leading-[50px] tracking-[-0.06em] text-[#7d7062]">
+      <h2 className="font-cormorant mt-[54px] pl-[49px] text-[45px] leading-[50px] tracking-[-0.06em] text-[#7d7062]">
         Team
       </h2>
-      <dl className="font-helvetica-regular mt-[29px] ml-[62px] grid grid-cols-[139px_1fr] grid-rows-[36px_36px_64px_auto] text-[12px] leading-[14px] tracking-[0.02em] text-[#9b9484] uppercase">
+      <dl className="font-helvetica-regular mt-[29px] ml-[62px] grid grid-cols-[139px_1fr] grid-rows-[36px_78px_auto] text-[12px] leading-[14px] tracking-[0.02em] text-[#9b9484] uppercase">
         <dt className="font-helvetica max-w-[100px] font-bold">Creative Partner</dt>
         <dd>Rashidullah Khan</dd>
-        <dt className="font-helvetica font-bold">Support Team</dt>
-        <dd>Virsa Baltistan</dd>
         <dt className="font-helvetica font-bold">Photography</dt>
         <dd>
+          Avani Rai
+          <br />
           Alex Buzolic
           <br />
           Marie-Eve
@@ -468,7 +469,11 @@ function VirsaArchiveMobile() {
           Ansen Antony
         </dd>
         <dt className="font-helvetica font-bold">Cinematography</dt>
-        <dd>Shivanshu Negi</dd>
+        <dd>
+          Shivanshu Negi
+          <br />
+          Ansen Antony
+        </dd>
       </dl>
 
       {/* ---- Next project ---- */}
@@ -496,7 +501,7 @@ export function VirsaArchivePage() {
       <VirsaArchiveMobile />
       <div className="@container relative mx-auto hidden w-full max-w-[1920px] overflow-hidden bg-[#fdfbf4] [--u:calc(100cqw/1920)] md:block">
         {/* ============ HERO + INTRO (Figma y 0–1991) ============ */}
-        <section className="relative" style={{ minHeight: u(SPLIT) }}>
+        <section className="relative" style={{ minHeight: u(SPLIT - GAP_CUT) }}>
           <div
             className="absolute overflow-hidden [&_img]:absolute [&_img]:inset-0 [&_img]:h-full [&_img]:w-full [&_img]:object-cover"
             style={{ left: 0, top: 0, width: u(1920), height: u(1077) }}
@@ -533,7 +538,7 @@ export function VirsaArchivePage() {
             Virsa Baltistan
           </h1>
           <div
-            className="font-helvetica-regular absolute text-[length:calc(28*var(--u))] leading-[0.9976] tracking-[calc(0.56*var(--u))] text-[#7d7062] uppercase opacity-80"
+            className="font-helvetica-regular absolute text-[length:calc(28*var(--u))] leading-[calc(32*var(--u))] tracking-[calc(0.56*var(--u))] text-[#7d7062] uppercase opacity-80"
             style={{ left: u(109), top: u(1461), width: u(523) }}
           >
             <p>Creative Direction</p>
@@ -552,7 +557,7 @@ export function VirsaArchivePage() {
               </p>
             ))}
             toggle={{ x: 0, y: 280 }}
-            gapBelow={299}
+            gapBelow={299 - GAP_CUT}
           />
         </section>
 
@@ -566,6 +571,12 @@ export function VirsaArchivePage() {
               >
                 {gallery.title}
               </h2>
+              <p
+                className="font-helvetica-regular absolute flex items-end text-[length:calc(20*var(--u))] leading-[calc(23*var(--u))] tracking-[calc(0.4*var(--u))] text-[#9b9484]"
+                style={{ left: u(284), top: u(r(gallery.copyY)), width: u(517), height: u(247) }}
+              >
+                {gallery.copy}
+              </p>
               {gallery.photos.map(([file, x, y, w, h, alt]) => (
                 <div
                   key={file}
@@ -612,24 +623,11 @@ export function VirsaArchivePage() {
           >
             Features
           </h2>
-          {/* The award photo again, taller here: it fills the 1387px frame, as in
-            Figma, where the badge and caption sit larger. */}
-          <a
-            href="https://www.travelandleisureasia.com/in/news/best-domestic-hotels-iba-2025/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="absolute block overflow-hidden transition-opacity duration-300 hover:opacity-90"
-            style={{ left: 0, top: u(r(20793)), width: u(1920), height: u(1387) }}
-          >
-            <OptimizedImage
-              src={`${VIRSA_IMG}/award-banner.png`}
-              alt="Travel + Leisure India’s Best Awards 2025: Best Boutique Stay"
-              width={1920}
-              height={1387}
-              sizes="100vw"
-              className="absolute inset-0 h-full w-full object-cover"
-            />
-          </a>
+          {/* The award banner is taller here (1387px), as in Figma. */}
+          <AwardBanner
+            className="absolute left-0 w-full md:aspect-[1920/1387]"
+            style={{ top: u(r(20793)) }}
+          />
           {(
             [
               [
@@ -722,12 +720,12 @@ export function VirsaArchivePage() {
           </h2>
           {(
             [
-              [398, 645, "Cinematography", "Shivanshu Negi"],
+              [398, 645, "Photography", "Avani Rai"],
               [398, 645, "Photography", "Ansen Antony"],
               [914, 1125, "Photography", "Alex Buzolic"],
               [914, 1125, "Photography", "Marie-Eve"],
               [1380, 1641, "Creative Partner", "Rashidullah Khan"],
-              [1380, 1641, "Support Team", "Virsa Baltistan"],
+              [1380, 1641, "Cinematography", "Shivanshu Negi"],
             ] as [number, number, string, string][]
           ).map(([roleX, nameX, role, name], i) => {
             // Three columns of two rows; rows step 36px down within a column.

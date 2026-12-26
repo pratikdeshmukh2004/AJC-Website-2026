@@ -13,11 +13,18 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("renders the key headings and copy", async ({ page }) => {
-  await expect(page.getByText("AJC is a creative consultancy")).toBeVisible();
-  await expect(page.getByText("worlds within worlds")).toBeVisible();
-  await expect(page.getByText("What We Do")).toBeVisible();
+  await expect(
+    page.getByText("AJC is a creative consultancy").filter({ visible: true }),
+  ).toBeVisible();
+  await expect(page.getByText("worlds within worlds").filter({ visible: true })).toBeVisible();
+  await expect(page.getByText("What We Do").filter({ visible: true })).toBeVisible();
   // The section heading (a <p>), not the "Our Work" link in the menu panel.
-  await expect(page.locator("p").filter({ hasText: /^Our Work$/ })).toBeVisible();
+  await expect(
+    page
+      .locator("p")
+      .filter({ hasText: /^Our Work$/ })
+      .filter({ visible: true }),
+  ).toBeVisible();
   await expect(page.getByRole("img", { name: /pine forest/ })).toBeVisible();
 });
 
@@ -32,7 +39,7 @@ test("shows all seven Our Work regions in order", async ({ page }) => {
     "In Rajasthan",
   ];
   for (const name of regions) {
-    await expect(page.getByText(name, { exact: true })).toBeVisible();
+    await expect(page.getByText(name, { exact: true }).filter({ visible: true })).toBeVisible();
   }
 });
 
@@ -59,17 +66,20 @@ test("loads the self-hosted fonts", async ({ page }) => {
 
 test("headings use Cormorant, body uses Helvetica, text color is #8B7F73", async ({ page }) => {
   // The section heading (a <p>), not the "Our Work" link in the menu panel.
-  const heading = page.locator("p").filter({ hasText: /^Our Work$/ });
+  const heading = page
+    .locator("p")
+    .filter({ hasText: /^Our Work$/ })
+    .filter({ visible: true });
   await expect(heading).toHaveCSS("font-family", /Cormorant Garamond/);
   await expect(heading).toHaveCSS("color", RGB);
 
-  const body = page.getByText("It is where the past and the present");
+  const body = page.getByText("It is where we believe luxury");
   await expect(body).toHaveCSS("font-family", /Helvetica Neue AJC/);
   await expect(body).toHaveCSS("color", RGB);
 });
 
 test("band headline is cream and semibold over the image", async ({ page }) => {
-  const headline = page.getByText("worlds within worlds");
+  const headline = page.getByText("worlds within worlds").filter({ visible: true });
   await expect(headline).toHaveCSS("color", CREAM);
   await expect(headline).toHaveCSS("font-weight", "600");
 });
@@ -85,7 +95,7 @@ test("Ladakh clients render as three side-by-side two-line columns", async ({ pa
   ];
   const boxes: Record<string, { x: number; y: number }> = {};
   for (const n of names) {
-    const el = page.getByText(n, { exact: true });
+    const el = page.getByText(n, { exact: true }).filter({ visible: true });
     await el.scrollIntoViewIfNeeded();
     const box = await el.boundingBox();
     expect(box, `bounding box for "${n}"`).not.toBeNull();
@@ -106,7 +116,7 @@ test("Ladakh clients render as three side-by-side two-line columns", async ({ pa
 });
 
 test("region images sit to the right of their text", async ({ page }) => {
-  const headingEl = page.getByText("In Bhutan", { exact: true });
+  const headingEl = page.getByText("In Bhutan", { exact: true }).filter({ visible: true });
   await headingEl.scrollIntoViewIfNeeded();
   const heading = await headingEl.boundingBox();
   const image = await page.getByRole("img", { name: /Bhutan/ }).boundingBox();

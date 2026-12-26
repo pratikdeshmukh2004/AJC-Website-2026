@@ -18,7 +18,9 @@ test("renders the headline, eyebrow and contact details", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     /You’re in our\s*sitting room now\./,
   );
-  await expect(page.getByText("This is where we begin conversations")).toBeVisible();
+  await expect(
+    page.getByText("This is where we begin conversations").filter({ visible: true }),
+  ).toBeVisible();
   await expect(page.getByRole("heading", { name: "Say Hello!" })).toBeVisible();
   await expect(page.getByText("New Delhi, India")).toBeVisible();
 
@@ -47,21 +49,21 @@ test("matches the Figma layout at 1920px", async ({ page }) => {
   const top = (locator: ReturnType<Page["locator"]>) =>
     locator.evaluate((el) => Math.round(el.getBoundingClientRect().top + scrollY));
 
-  // Figma (CONTACT US, 1920 x 2159): headline y593, "Say Hello!" y1247, name field y1408.
-  expect(Math.abs((await top(page.getByRole("heading", { level: 1 }))) - 593)).toBeLessThanOrEqual(
+  // Figma (CONTACT US, 1920 x 2391): headline y702, "Say Hello!" y1479, name field y1640.
+  expect(Math.abs((await top(page.getByRole("heading", { level: 1 }))) - 702)).toBeLessThanOrEqual(
     4,
   );
   expect(
-    Math.abs((await top(page.getByRole("heading", { name: "Say Hello!" }))) - 1247),
+    Math.abs((await top(page.getByRole("heading", { name: "Say Hello!" }))) - 1479),
   ).toBeLessThanOrEqual(4);
-  expect(Math.abs((await top(field(page, /name/i))) - 1408)).toBeLessThanOrEqual(4);
+  expect(Math.abs((await top(field(page, /name/i))) - 1640)).toBeLessThanOrEqual(4);
   // Page height without the site footer (the Figma frame doesn't include it).
   const height = await page.evaluate(
     () =>
       document.documentElement.scrollHeight -
       (document.querySelector("footer")?.getBoundingClientRect().height ?? 0),
   );
-  expect(Math.abs(height - 2159)).toBeLessThanOrEqual(6);
+  expect(Math.abs(height - 2391)).toBeLessThanOrEqual(6);
 
   // Form column on the left, photo on the right.
   const form = (await page.getByRole("form", { name: "Say hello" }).boundingBox())!;
@@ -69,22 +71,25 @@ test("matches the Figma layout at 1920px", async ({ page }) => {
   expect(form.x + form.width).toBeLessThan(photo.x);
 });
 
-test("stacks the photo below the form on phones", async ({ page }) => {
+test("stacks the photo above the form on phones", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   const form = (await page.getByRole("form", { name: "Say hello" }).boundingBox())!;
   const photo = (await page.getByRole("img", { name: /pine tree/ }).boundingBox())!;
-  expect(photo.y).toBeGreaterThan(form.y + form.height);
+  expect(photo.y + photo.height).toBeLessThan(form.y);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 });
 
 test("the rocking chair rocks, unless reduced motion is on", async ({ page, browser }) => {
-  const chair = page.locator("img.ajc-rock");
+  const chair = page.locator("img.ajc-rock").filter({ visible: true }).filter({ visible: true });
   await expect(chair).toHaveCSS("animation-name", "ajc-rock");
   await expect(chair).toHaveCSS("animation-iteration-count", "infinite");
 
   const calm = await browser.newPage({ reducedMotion: "reduce" });
   await calm.goto("/contact/");
-  await expect(calm.locator("img.ajc-rock")).toHaveCSS("animation-iteration-count", "1");
+  await expect(calm.locator("img.ajc-rock").filter({ visible: true })).toHaveCSS(
+    "animation-iteration-count",
+    "1",
+  );
   await calm.close();
 });
 
@@ -127,7 +132,7 @@ test("the photo, chair and script load without errors", async ({ page }) => {
     }
   });
   await page.reload();
-  for (const img of await page.locator("main img").all()) {
+  for (const img of await page.locator("main img").filter({ visible: true }).all()) {
     await expect
       .poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0))
       .toBe(true);
