@@ -506,23 +506,28 @@ export function BaltiKitchenPage() {
         <Copy x={960} y={1357} w={570}>
           <Expandable expanded={introExpanded}>
             {(preview) => (
-              <p
+              <div
                 className={cn(
                   preview && "max-h-[9.5em] overflow-hidden xl:max-h-[calc(230*var(--u))]",
                 )}
               >
-                Ladakh’s Turtuk village was our home for the latter half of 2024. Turtuk is a lush
-                land of greens cradled between the stark, colossal mountains of Ladakh. There, you
-                see buckwheat fields swaying at the slightest breeze and local farmer-women at work,
-                beautifully unbothered by the summer sun. In a parallel vision, there was I, who
-                would often be tempted to take a walk up the mountain paths to reach the village.
-                Knowing me, my walks invariably led me to Balti Kitchen, where the finest local
-                cuisine in town was to be found. Run by Hajira Khan, the first female entrepreneur
-                from the village, Balti Kitchen is a space where the ancient recipes of Baltistan
-                live on through the day. Cooked to this day in traditional stone pots, her herbed,
-                mellow, yet deeply flavorful food became the very birthplace of Balti Kitchen’s new
-                identity.
-              </p>
+                {/* Client review: the copy breaks before "In a parallel vision". */}
+                <p className="mb-[1.25em]">
+                  Ladakh’s Turtuk village was our home for the latter half of 2024. Turtuk is a lush
+                  land of greens cradled between the stark, colossal mountains of Ladakh. There, you
+                  see buckwheat fields swaying at the slightest breeze and local farmer-women at
+                  work, beautifully unbothered by the summer sun.
+                </p>
+                <p>
+                  In a parallel vision, there was I, who would often be tempted to take a walk up
+                  the mountain paths to reach the village. Knowing me, my walks invariably led me to
+                  Balti Kitchen, where the finest local cuisine in town was to be found. Run by
+                  Hajira Khan, the first female entrepreneur from the village, Balti Kitchen is a
+                  space where the ancient recipes of Baltistan live on through the day. Cooked to
+                  this day in traditional stone pots, her herbed, mellow, yet deeply flavorful food
+                  became the very birthplace of Balti Kitchen’s new identity.
+                </p>
+              </div>
             )}
           </Expandable>
           <button

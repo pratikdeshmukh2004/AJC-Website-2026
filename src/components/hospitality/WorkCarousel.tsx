@@ -7,8 +7,9 @@ import { cn, swipe, u } from "@/lib/utils";
 /**
  * One tile of a {@link WorkCarousel}. It renders nothing itself: the carousel
  * reads its props and draws the tile (size, position, link) around `children`.
+ * Leave `href` off for a project that has no page yet.
  */
-export function WorkTile(props: { href: string; label: string; children: ReactNode }) {
+export function WorkTile(props: { href?: string; label: string; children: ReactNode }) {
   void props;
   return null;
 }
@@ -16,12 +17,13 @@ export function WorkTile(props: { href: string; label: string; children: ReactNo
 /*
   Tile sizes in Figma px. The desktop frame (AJC Hospitality, 1920 wide) has a
   843 x 1061 tile in the middle with 494 x 741 tiles either side, 45px apart.
-  Reads `--u` from the page.
+  The mobile frame (390 wide) has 180 x 226 and 117 x 175, about 6px apart.
+  Both read `--u` from the page.
 */
-const FRAME = 1920;
-const BIG = { w: 843, h: 1061 };
-const SIDE = { w: 494, h: 741 };
-const GAP = 45;
+const SIZES = {
+  desktop: { frame: 1920, active: { w: 843, h: 1061 }, side: { w: 494, h: 741 }, gap: 45 },
+  mobile: { frame: 390, active: { w: 180, h: 226 }, side: { w: 117, h: 175 }, gap: 6 },
+};
 
 /**
  * Hospitality "Our Work" row: one tile is enlarged in the middle and the rest
@@ -38,7 +40,7 @@ export function WorkCarousel({
   mobile?: boolean;
 }) {
   const tiles = Children.toArray(children) as ReactElement<{
-    href: string;
+    href?: string;
     label: string;
     children: ReactNode;
   }>[];
@@ -60,7 +62,7 @@ export function WorkCarousel({
       aria-label="Our work"
       {...swipe((d) => setActive((a) => a + d))}
       className="relative w-full overflow-hidden"
-      style={{ height: u(BIG.h) }}
+      style={{ height: u(big.h) }}
     >
       {/* One spare tile beyond each edge, so there is always one to slide in. */}
       {[-2, -1, 0, 1, 2].map((d) => {

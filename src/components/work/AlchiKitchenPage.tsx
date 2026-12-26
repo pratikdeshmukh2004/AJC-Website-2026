@@ -162,7 +162,7 @@ function Swatches({
   );
 }
 
-/** Expanded intro (first "Read more"): the story, then Identity, Iconography and The Menu. */
+/** Intro story. Client review: Identity, Iconography and The Menu copy no longer repeats here; each has its own section below. */
 const ABOUT_SECTIONS: { heading?: string; paragraphs: string[] }[] = [
   {
     paragraphs: [
@@ -170,29 +170,6 @@ const ABOUT_SECTIONS: { heading?: string; paragraphs: string[] }[] = [
       "This purview of the land is exactly where Alchi Kitchen was born. As one of the earliest restaurants in Ladakh dedicated to reviving the region’s rich culinary heritage, it was started in 2016 by Nilza Wangmo, a Nari Shakti Awardee. Situated just above her own family home, the space embodies the raw warmth, energy, and intimacy of a true Ladakhi hearth. Built around a traditional stone stove (Thap) with heirloom brass utensils lining the wooden shelves, the kitchen breathes life into generations of ancestral recipes.",
       "When you sit there, the room makes you feel as though you could just paint the entire space. And so, we did.",
       "Our redesign of Alchi Kitchen’s identity and menu was inspired by this precise essence: a kitchen that feels entirely like home, where every detail.. from the low floor seating to the orchard resting just outside.. tells a story. The new identity honors its humble beginnings, celebrates Ladakh’s culinary traditions, and creates a visual language that communicates authenticity, warmth, and storytelling to travelers from across the world.",
-    ],
-  },
-  {
-    heading: "Identity",
-    paragraphs: [
-      "The Alchi wordmark is crafted in a custom ink-pen script, directly inspired by the lines and curves found in the calligraphy of ancient regional literature and Buddhist manuscripts. In contrast, Kitchen is typeset in a structured, locally adapted script. This pairing grounds the logo, balancing a reverence for ancient history with a sharp, modern clarity.",
-    ],
-  },
-  {
-    heading: "Iconography",
-    paragraphs: [
-      "The building structure embedded in the identity is more than an icon; it is the living heart of Alchi Kitchen. This house represents the literal home of Chef Nilza, framing the restaurant as an intimate extension of her hearth where every dish carries the memory of the women who cooked before her.",
-      "Resting atop the home, the sun is positioned thoughtfully to the left. This symbolizes the very first rays of morning light that touch the Ladakhi valleys, bringing warmth to the kitchen’s stone stove (Thap) even before the firewood is lit.",
-      "Just as every traditional Ladakhi home is adorned with prayer flags fluttering in the wind at its threshold, the logo mimics this visual entryway, welcoming every traveling guest into the space like family.",
-    ],
-  },
-  {
-    heading: "The Menu",
-    paragraphs: [
-      "The Menu for Alchi Kitchen draws inspiration from a modern storybook, each page telling the story of Ladakhi cuisine through hand-painted illustrations, evocative descriptions, and dishes that carry the legacy of the mountains.",
-      "The design journey began with a single, black-and-white photograph of an archival Ladakhi kitchen, setting a historic visual baseline to mirror the heirloom recipes.",
-      "To build the narrative text, we immersed ourselves in the cultural rituals behind the food, the warmth of sharing gur-gur cha (butter tea) cup after cup, and the memories of generational meals. These anecdotes find their way into the descriptions, bringing the culture along on the dining journey.",
-      "Because Ladakhi food often comes without a visual reference for travelers, we created a series of clean, accurate watercolor illustrations for the menu. Each painting serves as an introduction to a culture served on a plate, allowing guests to visualise the legendary dishes before ever taking a bite.",
     ],
   },
 ];

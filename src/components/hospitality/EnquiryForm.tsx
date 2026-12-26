@@ -2,7 +2,6 @@
 
 import {
   useEffect,
-  useId,
   useState,
   useSyncExternalStore,
   type CSSProperties,
@@ -48,9 +47,7 @@ const noopSubscribe = () => () => {};
  * fields sit at design-px offsets from the form's top edge.
  */
 export function EnquiryForm({ mobile = false }: { mobile?: boolean }) {
-  // Phones keep the design's radio dots; larger screens use the drop-down.
-  const [phase, setPhase] = useState<string>(mobile ? PHONE_PHASES[0] : "");
-  const phaseLabelId = useId();
+  const [phase, setPhase] = useState<string>("");
   const email = siteConfig.contactEmail;
   const [status, setStatus] = useState<Status>("idle");
   // False in the server HTML, true once React has hydrated. Until then Submit is
@@ -106,7 +103,7 @@ export function EnquiryForm({ mobile = false }: { mobile?: boolean }) {
       await submitEnquiry(values);
       setStatus("sent");
       form.reset();
-      setPhase(mobile ? PHONE_PHASES[0] : "");
+      setPhase("");
     } catch {
       setStatus("error");
     }
@@ -162,68 +159,19 @@ export function EnquiryForm({ mobile = false }: { mobile?: boolean }) {
           className={fieldClass}
           style={field(124, 148)}
         />
-        <div role="radiogroup" aria-labelledby={phaseLabelId}>
-          <p
-            id={phaseLabelId}
-            className="font-helvetica-ui absolute inset-x-0 text-center tracking-[0.04em] text-[#9b9484]/80 uppercase"
-            style={{ top: u(183), fontSize: u(12), lineHeight: u(14) }}
-          >
-            Current phase
-          </p>
-          {PHONE_PHASES.map((value, i) => {
-            const checked = phase === value;
-            return (
-              <label
-                key={value}
-                className="absolute flex cursor-pointer items-center whitespace-nowrap"
-                style={{ left: u(104), top: u(221 + i * 29), height: u(16), gap: u(9) }}
-              >
-                <input
-                  type="radio"
-                  name="phase"
-                  value={value}
-                  checked={checked}
-                  onChange={() => setPhase(value)}
-                  className="peer sr-only"
-                />
-                <span
-                  aria-hidden
-                  className="shrink-0 rounded-full text-[#8f8275] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#8f8275]"
-                  style={{ width: u(16), height: u(16) }}
-                >
-                  <svg viewBox="0 0 23 23" className="block h-full w-full" focusable="false">
-                    {checked ? (
-                      <circle cx="11.5" cy="11.5" r="11.5" fill="currentColor" />
-                    ) : (
-                      <ellipse
-                        cx="11.5"
-                        cy="11.5"
-                        rx="10.7"
-                        ry="10.2"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.6"
-                      />
-                    )}
-                  </svg>
-                </span>
-                <span
-                  className="font-helvetica-ui tracking-[0.04em] text-[#9b9484]/80 uppercase"
-                  style={{ fontSize: u(12) }}
-                >
-                  {value}
-                </span>
-              </label>
-            );
-          })}
-        </div>
+        <PhaseSelect
+          value={phase}
+          onChange={setPhase}
+          className={fieldClass}
+          style={field(183, 207)}
+        />
         <textarea
           name="message"
           rows={1}
           aria-label="Your message"
           placeholder="Please write a message"
           className={fieldClass.replace("overflow-hidden", "overflow-y-auto")}
-          style={field(360, 384)}
+          style={field(241, 265)}
         />
         <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
           <label>
@@ -243,7 +191,7 @@ export function EnquiryForm({ mobile = false }: { mobile?: boolean }) {
           role="status"
           aria-live="polite"
           className="font-helvetica-ui absolute text-center text-[#7d7062] empty:hidden"
-          style={{ left: u(60), top: u(470), width: u(270), fontSize: u(11), lineHeight: u(14) }}
+          style={{ left: u(60), top: u(351), width: u(270), fontSize: u(11), lineHeight: u(14) }}
         >
           {status === "sent"
             ? "Thank you, your enquiry has been sent. We'll be in touch soon."
@@ -260,7 +208,7 @@ export function EnquiryForm({ mobile = false }: { mobile?: boolean }) {
         </p>
         <p
           className="font-helvetica-ui absolute inset-x-0 text-center tracking-[0.02em] uppercase"
-          style={{ top: u(497), fontSize: u(13.3), lineHeight: u(16) }}
+          style={{ top: u(378), fontSize: u(13.3), lineHeight: u(16) }}
         >
           <span className="block text-[#9b9484]">or write to us at</span>
           <a href={`mailto:${email}`} className="block text-[#836b43] normal-case hover:underline">
@@ -309,7 +257,6 @@ export function EnquiryForm({ mobile = false }: { mobile?: boolean }) {
       />
 
       <PhaseSelect
-        key={status === "sent" ? "sent" : "form"}
         value={phase}
         onChange={setPhase}
         className="font-helvetica-ui box-border block w-full cursor-pointer border-0 border-b-2 border-solid border-[#c2b7a2] bg-transparent py-2 text-center text-[0.875rem] leading-[1.5] tracking-[0.04em] text-[#8b7f73] uppercase outline-none [text-align-last:center] focus:border-[#8b7f73] xl:absolute xl:top-(--y) xl:left-(--x) xl:m-0 xl:h-[calc(41*var(--u))] xl:w-(--w) xl:border-b-[length:calc(4*var(--u))] xl:pt-0 xl:pb-[calc(10*var(--u))] xl:text-[length:calc(22*var(--u))] xl:leading-[calc(27*var(--u))]"
@@ -424,8 +371,6 @@ function PhaseSelect({
         backgroundSize: "4.8% auto",
         ...(value ? null : { color: "rgb(155 148 132 / 0.8)" }),
       }}
-      className={cn(className, "[text-align-last:center]", !value && "text-[#9b9484]/80")}
-      style={style}
     >
       {/* Only the placeholder: the client asked that it cannot be picked. */}
       <option value="" disabled hidden>

@@ -11,8 +11,12 @@ import devanagari from "../../../public/images/brand/scripts/devanagari.svg";
 import tibetan from "../../../public/images/brand/scripts/tibetan.svg";
 import urdu from "../../../public/images/brand/scripts/urdu.svg";
 
-/** One mark on the shared canvas, with the width its ink actually covers. */
-export type BrandScript = { src: StaticImageData; inkWidth: number };
+/**
+ * One mark on the shared canvas: the width its ink actually covers, and the
+ * scale that evens out how large it reads next to the others (the ink areas
+ * range from 6.4k to 14.7k px², so unscaled the marks jump in size).
+ */
+export type BrandScript = { src: StaticImageData; inkWidth: number; scale?: number };
 
 /** Every script SVG sits centred on this canvas (px). */
 const CANVAS_WIDTH = 228;
@@ -24,9 +28,9 @@ const CANVAS_WIDTH = 228;
  */
 export const BRAND_SCRIPTS: BrandScript[] = [
   { src: gurmukhi, inkWidth: 224 },
-  { src: bengali, inkWidth: 208 },
-  { src: devanagari, inkWidth: 133 },
-  { src: tibetan, inkWidth: 223 },
+  { src: bengali, inkWidth: 208, scale: 0.95 },
+  { src: devanagari, inkWidth: 133, scale: 1.25 },
+  { src: tibetan, inkWidth: 223, scale: 0.82 },
   { src: urdu, inkWidth: 141 },
 ];
 
@@ -71,7 +75,7 @@ export function ScriptCycle({
 
   return (
     <div className={cn("relative", className)} style={style} aria-hidden>
-      {scripts.map(({ src, inkWidth }, i) => (
+      {scripts.map(({ src, inkWidth, scale = 1 }, i) => (
         // All scripts stay mounted (stacked) so swapping never waits on a load.
         // They cross-fade rather than cut, so the swap does not read as a jump.
         <Image
@@ -87,12 +91,14 @@ export function ScriptCycle({
             align === "start-md" && "md:translate-x-(--script-shift)",
           )}
           style={
-            align === "center"
-              ? undefined
-              : ({
-                  // Shift left by the empty margin either side of the ink.
-                  "--script-shift": `-${(((CANVAS_WIDTH - inkWidth) / 2 / CANVAS_WIDTH) * 100).toFixed(2)}%`,
-                } as React.CSSProperties)
+            {
+              scale,
+              // Shift left by the empty margin either side of the (scaled) ink.
+              "--script-shift":
+                align === "center"
+                  ? undefined
+                  : `-${(((CANVAS_WIDTH - inkWidth * scale) / 2 / CANVAS_WIDTH) * 100).toFixed(2)}%`,
+            } as React.CSSProperties
           }
         />
       ))}

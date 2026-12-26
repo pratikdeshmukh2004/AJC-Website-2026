@@ -4,8 +4,8 @@ import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from "rea
 import Link from "next/link";
 import { cn, tabKeyTarget, u } from "@/lib/utils";
 
-/** The design shows Hospitality Consulting selected (its copy was the frame's note). */
-const DEFAULT_SERVICE = 4;
+/** Final review: the section opens on Brand Strategy & Narrative. */
+const DEFAULT_SERVICE = 0;
 const SERVICE_COUNT = 6;
 
 /*

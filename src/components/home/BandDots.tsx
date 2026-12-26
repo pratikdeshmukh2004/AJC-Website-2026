@@ -2,7 +2,7 @@
 
 import OptimizedImage from "@/components/ui/OptimizedImage";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { cn, u } from "@/lib/utils";
+import { cn, swipe, u } from "@/lib/utils";
 
 /**
  * River-band stage interaction ("worlds within worlds") driven by scroll
@@ -310,12 +310,7 @@ export function BandDots({
       // click on a dot"). Phones swipe left / right instead.
       onPointerEnter={active ? (e) => e.pointerType === "mouse" && setPaused(true) : undefined}
       onPointerLeave={active ? (e) => e.pointerType === "mouse" && setPaused(false) : undefined}
-      {...(active
-        ? swipe(
-            () => selectSlide((index - 1 + SLIDE_COUNT) % SLIDE_COUNT),
-            () => selectSlide((index + 1) % SLIDE_COUNT),
-          )
-        : null)}
+      {...(active ? swipe((d) => selectSlide((index + d + SLIDE_COUNT) % SLIDE_COUNT)) : null)}
       onFocusCapture={active ? () => setPaused(true) : undefined}
       onBlurCapture={active ? () => setPaused(false) : undefined}
     >

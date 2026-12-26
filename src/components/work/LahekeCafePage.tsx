@@ -201,7 +201,7 @@ export function LahekeCafePage() {
           />
 
           {/* ============ PACKAGING ============ */}
-          <p className="font-helvetica-regular text-taupe absolute top-[calc(7043*var(--u))] left-[calc(698*var(--u))] w-[calc(523*var(--u))] text-center text-[length:calc(28*var(--u))] leading-[calc(42*var(--u))] tracking-[calc(0.56*var(--u))] uppercase opacity-80">
+          <p className="font-helvetica-regular text-taupe absolute top-[calc(7005*var(--u))] left-[calc(698*var(--u))] w-[calc(523*var(--u))] text-center text-[length:calc(28*var(--u))] leading-[calc(42*var(--u))] tracking-[calc(0.56*var(--u))] uppercase opacity-80">
             packaging design
           </p>
           <Pic

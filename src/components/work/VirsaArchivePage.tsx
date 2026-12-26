@@ -44,6 +44,11 @@ const EXPERIENCES_HREF = "/work/virsa-experiences";
 
 const SPLIT = 1991;
 // Last element: the "Haveli Dharampura" label at y22821, plus breathing room.
+// Client review: the gap between the intro and Rooms & Suites looked empty, so the
+// rest of the canvas starts GAP_CUT Figma px higher.
+const GAP_CUT = 200;
+// END stays the Figma value: the cut is taken out of the top section only, and
+// r() below is not shifted, so shortening END would clip the page's last rows.
 const END = 23061;
 const r = (y: number) => y - SPLIT;
 
@@ -455,6 +460,8 @@ function VirsaArchiveMobile() {
         <dd>Rashidullah Khan</dd>
         <dt className="font-helvetica font-bold">Photography</dt>
         <dd>
+          Avani Rai
+          <br />
           Alex Buzolic
           <br />
           Marie-Eve
@@ -494,7 +501,7 @@ export function VirsaArchivePage() {
       <VirsaArchiveMobile />
       <div className="@container relative mx-auto hidden w-full max-w-[1920px] overflow-hidden bg-[#fdfbf4] [--u:calc(100cqw/1920)] md:block">
         {/* ============ HERO + INTRO (Figma y 0–1991) ============ */}
-        <section className="relative" style={{ minHeight: u(SPLIT) }}>
+        <section className="relative" style={{ minHeight: u(SPLIT - GAP_CUT) }}>
           <div
             className="absolute overflow-hidden [&_img]:absolute [&_img]:inset-0 [&_img]:h-full [&_img]:w-full [&_img]:object-cover"
             style={{ left: 0, top: 0, width: u(1920), height: u(1077) }}
@@ -550,7 +557,7 @@ export function VirsaArchivePage() {
               </p>
             ))}
             toggle={{ x: 0, y: 280 }}
-            gapBelow={299}
+            gapBelow={299 - GAP_CUT}
           />
         </section>
 

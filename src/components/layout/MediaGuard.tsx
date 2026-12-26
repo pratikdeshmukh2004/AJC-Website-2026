@@ -9,7 +9,8 @@ import { useEffect } from "react";
  * Muted clips (the looping background films) are left alone.
  *
  * Done once, here, with listeners on the document, so each page's own player
- * does not need to know about the others. `play` does not bubble, hence capture.
+ * does not need to know about the others. `play` and `volumechange` do not
+ * bubble, hence capture.
  *
  * It also keeps photos and films from being saved casually (client review:
  * "Images should not be downloadable"): no right-click menu, no dragging a photo
@@ -33,7 +34,7 @@ export function MediaGuard() {
       const playing = e.target;
       if (!(playing instanceof HTMLMediaElement)) return;
       playing.setAttribute("controlslist", "nodownload");
-      if (!isAudible(playing)) return;
+      if (playing.paused || !isAudible(playing)) return;
       document.querySelectorAll<HTMLMediaElement>("video, audio").forEach((other) => {
         if (other !== playing && !other.paused && isAudible(other)) other.pause();
       });
@@ -50,11 +51,13 @@ export function MediaGuard() {
       if (e.target instanceof Element && e.target.matches("img, a:has(img)")) e.preventDefault();
     };
 
-    document.addEventListener("play", onPlay, true);
+    document.addEventListener("play", onAudible, true);
+    document.addEventListener("volumechange", onAudible, true);
     document.addEventListener("contextmenu", onContextMenu);
     document.addEventListener("dragstart", onDragStart);
     return () => {
-      document.removeEventListener("play", onPlay, true);
+      document.removeEventListener("play", onAudible, true);
+      document.removeEventListener("volumechange", onAudible, true);
       document.removeEventListener("contextmenu", onContextMenu);
       document.removeEventListener("dragstart", onDragStart);
       observer.disconnect();

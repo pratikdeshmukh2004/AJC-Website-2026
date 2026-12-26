@@ -84,10 +84,10 @@ export function HillTribePage() {
   const [identityExpanded, setIdentityExpanded] = useState(false);
 
   // Each expanded block pushes everything below it down by the overflow, so
-  // the longer copy never lands on the next image. 1903 / 4675 are the Figma
-  // tops of the full-bleed images that follow each block.
+  // the longer copy never lands on the next image. 1903 is the Figma top
+  // of the full-bleed image after the intro, 4537 the "Colour Palette" heading's.
   const [introRef, introShift] = useExpandReflow(introExpanded, 1903);
-  const [identityRef, identityShift] = useExpandReflow(identityExpanded, 4675);
+  const [identityRef, identityShift] = useExpandReflow(identityExpanded, 4537);
   const totalShift = introShift + identityShift;
 
   return (

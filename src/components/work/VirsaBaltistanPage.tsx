@@ -212,7 +212,6 @@ function Pic({
   ar,
   priority,
   className,
-  phoneSizes = "100vw",
 }: {
   file: string;
   alt: string;
@@ -223,8 +222,6 @@ function Pic({
   ar?: string;
   priority?: boolean;
   className?: string;
-  /** `sizes` below xl. Raise it when a phone crop draws the photo wider than the screen. */
-  phoneSizes?: string;
 }) {
   return (
     <div
@@ -240,7 +237,7 @@ function Pic({
         width={w}
         height={h}
         priority={priority}
-        sizes={`(min-width: 1920px) ${w}px, (min-width: 1280px) ${+((w / 1920) * 100).toFixed(2)}vw, ${phoneSizes}`}
+        sizes={`(min-width: 1920px) ${w}px, (min-width: 1280px) ${+((w / 1920) * 100).toFixed(2)}vw, 100vw`}
       />
     </div>
   );

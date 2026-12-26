@@ -501,7 +501,7 @@ function NeemranaDesktop() {
           src="press-cnt.png"
           alt="Read the Neemrana feature in Condé Nast Traveller"
           href="https://www.cntraveller.in/story/10-best-hotels-for-a-weekend-getaway-from-delhi/"
-          left={348}
+          left={313}
           top={4325}
           width={193}
           height={69}
@@ -511,7 +511,7 @@ function NeemranaDesktop() {
           src="press-outlook.png"
           alt="Read the Neemrana feature in Outlook Traveller"
           href="https://www.outlooktraveller.com/stay/head-north-with-neemrana"
-          left={664}
+          left={571}
           top={4326}
           width={269}
           height={68}
@@ -521,7 +521,7 @@ function NeemranaDesktop() {
           src="press-forbes.png"
           alt="Read the Neemrana feature in Forbes India"
           href="https://www.forbesindia.com/amp/article/lifes/deserts-paradox-when-water-built-an-empire/95084/1"
-          left={1056}
+          left={882}
           top={4326}
           width={269}
           height={68}
