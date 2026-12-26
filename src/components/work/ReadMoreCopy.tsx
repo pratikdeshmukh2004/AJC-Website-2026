@@ -8,6 +8,8 @@ import { cn } from "@/lib/utils";
 /** Figma frame widths: the desktop canvas, and the mobile frame shown below xl. */
 const DESKTOP_FRAME = 1920;
 const MOBILE_FRAME = 390;
+/** Clear space under opened copy in the mobile frame: the desktop gap, scaled, left it touching the next photo. */
+const MOBILE_GAP = 40;
 /** Tailwind's `xl` breakpoint (80rem), where the desktop canvas takes over. */
 const XL_QUERY = "(min-width: 80rem)";
 /** How long `Expandable` takes to slide (its duration-700), plus a little. */
@@ -42,7 +44,8 @@ export function useFollowsSlide(expanded: boolean) {
  * Reflow helper for a <ReadMoreCopy> that sits above other canvas content.
  * Attach `ref` to the block; when `expanded`, `shift` is how many Figma px
  * (canvas units) the content below must move down so the longer copy never
- * overlaps whatever starts at `nextTop` (Figma y), keeping `gap` clear.
+ * overlaps whatever starts at `nextTop` (Figma y), keeping `gap` clear
+ * (`MOBILE_GAP` in the mobile frame).
  */
 export function useExpandReflow(
   expanded: boolean,
@@ -65,12 +68,16 @@ export function useExpandReflow(
 
     const measure = () => {
       const canvas = el.offsetParent as HTMLElement | null;
-      if (!canvas) return;
+      // Hidden at this breakpoint: nothing to make room for.
+      if (!canvas) {
+        setShift(0);
+        return;
+      }
       const mobile = mobileNextTop !== undefined && !window.matchMedia(XL_QUERY).matches;
       const frame = mobile ? MOBILE_FRAME : DESKTOP_FRAME;
       const unit = canvas.clientWidth / frame;
       const bottom = (el.offsetTop + el.offsetHeight) / unit;
-      const overflow = bottom + (gap * frame) / DESKTOP_FRAME - (mobile ? mobileNextTop : nextTop);
+      const overflow = mobile ? bottom + MOBILE_GAP - mobileNextTop : bottom + gap - nextTop;
       setShift(open && overflow > 0 ? overflow : 0);
     };
 
@@ -117,19 +124,13 @@ type Props = {
   lead: string[];
   /** Truncated last paragraph shown only while collapsed. */
   collapsedTail?: string;
-  /**
-   * Classes for `collapsedTail` in the collapsed preview, e.g. a mobile line
-   * clamp when the mobile frame shows less of it than desktop.
-   */
-  collapsedTailClassName?: string;
   /** Paragraphs shown only while expanded. */
   expandedTail: string[];
   expanded: boolean;
   onToggle: () => void;
   /**
    * Mobile-frame copy style below xl (Haveli Dharampura, Figma 4036:2016):
-   * normal line height, no gap between paragraphs, and
-   * a tighter pill.
+   * normal line height and a tighter pill.
    */
   compactBelowXl?: boolean;
 };
@@ -141,7 +142,6 @@ export const ReadMoreCopy = forwardRef<HTMLDivElement, Props>(function ReadMoreC
     sizeClassName = "text-[length:calc(20*var(--u))]",
     lead,
     collapsedTail,
-    collapsedTailClassName,
     expandedTail,
     expanded,
     onToggle,
@@ -149,7 +149,7 @@ export const ReadMoreCopy = forwardRef<HTMLDivElement, Props>(function ReadMoreC
   },
   ref,
 ) {
-  const paragraphClass = (i: number) => cn(i > 0 && "mt-[1em]", compactBelowXl && "max-xl:mt-0");
+  const paragraphClass = (i: number) => cn(i > 0 && "mt-[1em]");
   const preview = collapsedTail ? [...lead, collapsedTail] : lead;
   const bodyId = useId();
 
@@ -169,13 +169,7 @@ export const ReadMoreCopy = forwardRef<HTMLDivElement, Props>(function ReadMoreC
         id={bodyId}
         expanded={expanded}
         collapsed={preview.map((text, i) => (
-          <p
-            key={i}
-            className={cn(
-              paragraphClass(i),
-              collapsedTail !== undefined && i === preview.length - 1 && collapsedTailClassName,
-            )}
-          >
+          <p key={i} className={paragraphClass(i)}>
             {text}
           </p>
         ))}

@@ -4,6 +4,7 @@ import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import Link from "next/link";
 import { Expandable } from "@/components/ui/Expandable";
 import OptimizedImage from "@/components/ui/OptimizedImage";
+import { PhoneCover } from "@/components/work/PhoneCover";
 import { ReadMoreLabel } from "@/components/ui/ReadMoreLabel";
 import { assetPath, at, cn, u } from "@/lib/utils";
 
@@ -191,24 +192,19 @@ function BaltiKitchenMobile() {
 
   return (
     <div className="@container md:hidden">
-      <div className="relative [--u:calc(100cqw/390)]">
+      <PhoneCover
+        src={`${IMG}/1.png`}
+        alt="A woman in a red shawl reaching for apples in an orchard, a woven basket on her arm"
+        width={1920}
+        height={1083}
+        place="AJC in Ladakh / لداخ"
+        year="2025 / ٢٠٢٥"
+        placeAtBase
+        imgClassName="object-[46%_50%]"
+      />
+      <div className="relative -mt-[calc(700*var(--u))] [--u:calc(100cqw/390)]">
         {/* ============ HERO + INTRO ============ */}
         <section className="relative pt-[calc(978*var(--u))] pb-[calc(71*var(--u))]">
-          {/* The mobile hero is portrait; the landscape asset is scaled to its height and centred on the woman. */}
-          <MobilePic
-            file="1.png"
-            alt="A woman in a red shawl reaching for apples in an orchard, a woven basket on her arm"
-            box={[0, 0, 390, 700]}
-            img={[1241, -388, 0]}
-            intrinsic={[1920, 1083]}
-            priority
-          />
-          <p className="font-helvetica absolute top-[calc(86*var(--u))] w-full text-center text-[length:calc(15*var(--u))] leading-[calc(18*var(--u))] font-bold tracking-[0.02em] whitespace-pre text-white uppercase opacity-80">
-            AJC in Ladakh{"  /  "}لداخ
-          </p>
-          <p className="font-helvetica absolute top-[calc(630*var(--u))] w-full text-center text-[length:calc(15*var(--u))] leading-[calc(18*var(--u))] font-bold tracking-[0.02em] text-white uppercase opacity-80">
-            2025 / ٢٠٢٥
-          </p>
           <h1
             className="font-cormorant text-taupe absolute top-(--y) left-(--x) text-[length:calc(45*var(--u))] leading-[calc(45*var(--u))] tracking-[-0.06em] whitespace-nowrap"
             style={at(49, 802)}
@@ -216,7 +212,7 @@ function BaltiKitchenMobile() {
             Balti Kitchen
           </h1>
           <p
-            className="font-helvetica-regular absolute top-(--y) left-(--x) w-(--w) text-[length:calc(12*var(--u))] leading-[calc(14*var(--u))] tracking-[0.02em] text-[#836b43] uppercase"
+            className="font-helvetica-regular absolute top-(--y) left-(--x) w-(--w) text-[length:calc(12*var(--u))] leading-[calc(19*var(--u))] tracking-[0.02em] text-[#836b43] uppercase"
             style={at(55, 875, 200)}
           >
             Brand Identity
@@ -345,12 +341,13 @@ function BaltiKitchenMobile() {
           />
 
           <MobileHeading y={mb(3846)}>Menu Design</MobileHeading>
+          {/* Loaded far larger than drawn, so the menu text stays sharp when pinched open. */}
           <OptimizedImage
             src={`${IMG}/8.png`}
             alt="Menu card “Our Story”: Nestled in the lush green Himalayas lies The Balti Kitchen in Turtuk"
             width={441}
             height={624}
-            sizes="93px"
+            sizes="100vw"
             className="absolute top-(--y) left-(--x) h-auto w-(--w)"
             style={at(41, mb(3947), 93)}
           />
@@ -359,7 +356,7 @@ function BaltiKitchenMobile() {
             alt="Menu card “Fayoul-lee-Chonma, Fresh from the Farm”, listing farm salads and a seasonal fruit bowl"
             width={442}
             height={625}
-            sizes="93px"
+            sizes="100vw"
             className="absolute top-(--y) left-(--x) h-auto w-(--w)"
             style={at(142, mb(3947), 93)}
           />
@@ -368,7 +365,7 @@ function BaltiKitchenMobile() {
             alt="Menu card “Zann-Tohn, Baltistani Cuisine”, listing Moskot, Mamtu, Squu and other dishes"
             width={441}
             height={624}
-            sizes="93px"
+            sizes="100vw"
             className="absolute top-(--y) left-(--x) h-auto w-(--w)"
             style={at(243, mb(3947), 93)}
           />
@@ -509,23 +506,28 @@ export function BaltiKitchenPage() {
         <Copy x={960} y={1357} w={570}>
           <Expandable expanded={introExpanded}>
             {(preview) => (
-              <p
+              <div
                 className={cn(
                   preview && "max-h-[9.5em] overflow-hidden xl:max-h-[calc(230*var(--u))]",
                 )}
               >
-                Ladakh’s Turtuk village was our home for the latter half of 2024. Turtuk is a lush
-                land of greens cradled between the stark, colossal mountains of Ladakh. There, you
-                see buckwheat fields swaying at the slightest breeze and local farmer-women at work,
-                beautifully unbothered by the summer sun. In a parallel vision, there was I, who
-                would often be tempted to take a walk up the mountain paths to reach the village.
-                Knowing me, my walks invariably led me to Balti Kitchen, where the finest local
-                cuisine in town was to be found. Run by Hajira Khan, the first female entrepreneur
-                from the village, Balti Kitchen is a space where the ancient recipes of Baltistan
-                live on through the day. Cooked to this day in traditional stone pots, her herbed,
-                mellow, yet deeply flavorful food became the very birthplace of Balti Kitchen’s new
-                identity.
-              </p>
+                {/* Client review: the copy breaks before "In a parallel vision". */}
+                <p className="mb-[1.25em]">
+                  Ladakh’s Turtuk village was our home for the latter half of 2024. Turtuk is a lush
+                  land of greens cradled between the stark, colossal mountains of Ladakh. There, you
+                  see buckwheat fields swaying at the slightest breeze and local farmer-women at
+                  work, beautifully unbothered by the summer sun.
+                </p>
+                <p>
+                  In a parallel vision, there was I, who would often be tempted to take a walk up
+                  the mountain paths to reach the village. Knowing me, my walks invariably led me to
+                  Balti Kitchen, where the finest local cuisine in town was to be found. Run by
+                  Hajira Khan, the first female entrepreneur from the village, Balti Kitchen is a
+                  space where the ancient recipes of Baltistan live on through the day. Cooked to
+                  this day in traditional stone pots, her herbed, mellow, yet deeply flavorful food
+                  became the very birthplace of Balti Kitchen’s new identity.
+                </p>
+              </div>
             )}
           </Expandable>
           <button

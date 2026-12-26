@@ -20,6 +20,15 @@ export const workCategories = [
 
 export type WorkCategory = (typeof workCategories)[number];
 
+/** One-word filter labels, so the five fit one row on a phone (Figma 4380:1189). */
+export const workCategoryShort: Record<WorkCategory, string> = {
+  "All Projects": "All",
+  "Identity & Design": "Identity",
+  "Creative Direction": "Direction",
+  Experiences: "Experiences",
+  Hospitality: "Hospitality",
+};
+
 /** URL hash for a filter (`/our-work#identity-design`), shared by the menu and the gallery. */
 export function categoryHash(category: WorkCategory): string {
   return category.toLowerCase().replace(/[^a-z]+/g, "-");

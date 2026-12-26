@@ -1,7 +1,7 @@
 "use client";
 
 import OptimizedImage from "@/components/ui/OptimizedImage";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { cn, swipe, u } from "@/lib/utils";
 
 /**
@@ -310,12 +310,7 @@ export function BandDots({
       // click on a dot"). Phones swipe left / right instead.
       onPointerEnter={active ? (e) => e.pointerType === "mouse" && setPaused(true) : undefined}
       onPointerLeave={active ? (e) => e.pointerType === "mouse" && setPaused(false) : undefined}
-      {...(active
-        ? swipe(
-            () => selectSlide((index - 1 + SLIDE_COUNT) % SLIDE_COUNT),
-            () => selectSlide((index + 1) % SLIDE_COUNT),
-          )
-        : null)}
+      {...(active ? swipe((d) => selectSlide((index + d + SLIDE_COUNT) % SLIDE_COUNT)) : null)}
       onFocusCapture={active ? () => setPaused(true) : undefined}
       onBlurCapture={active ? () => setPaused(false) : undefined}
     >
@@ -338,6 +333,13 @@ export function BandDots({
         <>
           <BandSlide
             n={1}
+            title={
+              <>
+                Our World
+                <br />
+                within worlds
+              </>
+            }
             shown={active && index === 0}
             imgBase={imgBase}
             bandClass={bandClass}
@@ -486,7 +488,7 @@ function BandSlide({
   mobile: boolean;
   /** 1-based tile number, matching `3-{n}.png`. */
   n: number;
-  title?: string;
+  title?: ReactNode;
   description?: string;
   shown: boolean;
   imgBase: string;
@@ -535,16 +537,18 @@ function BandSlide({
           >
             {title}
           </p>
-          <p
-            className={cn(
-              "font-helvetica-regular tracking-[0.02em] text-[#f8f7f2]",
-              mobile
-                ? "mt-[calc(3*var(--u))] text-[length:calc(11*var(--u))] leading-[calc(13*var(--u))]"
-                : "mt-[calc(6*var(--u))] text-[length:calc(22*var(--u))] leading-[calc(24*var(--u))]",
-            )}
-          >
-            {description}
-          </p>
+          {description ? (
+            <p
+              className={cn(
+                "font-helvetica-regular tracking-[0.02em] text-[#f8f7f2]",
+                mobile
+                  ? "mt-[calc(3*var(--u))] text-[length:calc(11*var(--u))] leading-[calc(13*var(--u))]"
+                  : "mt-[calc(6*var(--u))] text-[length:calc(22*var(--u))] leading-[calc(24*var(--u))]",
+              )}
+            >
+              {description}
+            </p>
+          ) : null}
         </div>
       ) : null}
     </>

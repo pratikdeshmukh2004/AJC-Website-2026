@@ -7,7 +7,7 @@ import { at, cn, u } from "@/lib/utils";
 
 export type ProcessStageProps = {
   title: string;
-  /** The stage's full copy. */
+  /** The stage's full copy, as paragraphs. */
   children: ReactNode;
   /** Lines shown while collapsed, as in the design. */
   lines: number;
@@ -21,13 +21,6 @@ export type ProcessStageProps = {
     /** READ MORE: left offset from the heading, gap below the body. */
     more: { dx: number; gap: number };
   };
-  /**
-   * Mobile frame (needs `--u` from the page; the stage is in flow so READ MORE
-   * pushes the rest of the page down). All in design px: left edge of the
-   * heading, space above it, the body's indent, and the gaps heading -> body
-   * -> READ MORE.
-   */
-  mobile?: { x: number; mt: number; dx: number; bodyGap: number; moreGap: number };
 };
 
 const vars = (v: Record<string, string>) => v as CSSProperties;
@@ -36,64 +29,10 @@ const vars = (v: Record<string, string>) => v as CSSProperties;
  * One "Our Process" stage. Collapsed, it shows the first lines of its copy with
  * the last lines fading out; READ MORE slides the rest open and turns
  * into READ LESS.
- *
- * Body widths are chosen so the full copy wraps exactly where the design breaks
- * its lines, so the collapsed state matches Figma at 1920px.
  */
-export function ProcessStage({
-  title,
-  children,
-  lines,
-  geometry: g,
-  mobile: m,
-}: ProcessStageProps) {
+export function ProcessStage({ title, children, lines, geometry: g }: ProcessStageProps) {
   const [open, setOpen] = useState(false);
   const bodyId = useId();
-  if (m) {
-    return (
-      <div style={{ marginTop: u(m.mt), marginLeft: u(m.x) }}>
-        <h3
-          className="font-cormorant text-taupe font-normal tracking-[-0.06em]"
-          style={{ fontSize: u(20.2), lineHeight: u(26) }}
-        >
-          {title}
-        </h3>
-        <Expandable
-          id={bodyId}
-          expanded={open}
-          collapsedHeight={u(14 * lines)}
-          className="font-helvetica-ui text-sage tracking-[0.02em] opacity-[0.79]"
-          style={
-            {
-              marginTop: u(m.bodyGap),
-              marginLeft: u(m.dx),
-              width: u(210),
-              fontSize: u(12),
-              lineHeight: u(14),
-            } as CSSProperties
-          }
-        >
-          <p>{children}</p>
-        </Expandable>
-        <button
-          type="button"
-          aria-expanded={open}
-          aria-controls={bodyId}
-          onClick={() => setOpen((o) => !o)}
-          className="font-helvetica-ui group/readmore block cursor-pointer border-0 bg-transparent p-0 text-left tracking-[0.01em] text-[#8b7f73] uppercase opacity-[0.79]"
-          style={{
-            marginTop: u(m.moreGap),
-            marginLeft: u(m.dx),
-            fontSize: u(9.5),
-            lineHeight: u(14),
-          }}
-        >
-          <ReadMoreLabel expanded={open} />
-        </button>
-      </div>
-    );
-  }
-
   return (
     <div className="xl:absolute xl:top-(--y) xl:left-(--x) xl:m-0" style={at(g.x, g.y)}>
       <h3 className="font-cormorant text-taupe text-[1.625rem] leading-[1.2] font-normal tracking-[-0.06em] md:text-[2rem] xl:text-[length:calc(50*var(--u))] xl:leading-[calc(66*var(--u))] xl:whitespace-nowrap">
@@ -104,14 +43,14 @@ export function ProcessStage({
         id={bodyId}
         expanded={open}
         collapsedHeight={`${lines}lh`}
-        className="font-helvetica-ui text-sage mt-3 text-[0.9375rem] leading-[1.6] tracking-[0.02em] opacity-[0.79] xl:mt-(--gap) xl:ml-(--dx) xl:w-(--bw) xl:text-[length:calc(22*var(--u))] xl:leading-[calc(25*var(--u))]"
+        className="font-helvetica-ui text-sage mt-3 text-[0.9375rem] leading-[1.6] tracking-[0.02em] opacity-85 xl:mt-(--gap) xl:ml-(--dx) xl:w-(--bw) xl:text-[length:calc(22*var(--u))] xl:leading-[calc(25*var(--u))] [&_p+p]:mt-[0.5lh]"
         style={vars({
           "--gap": u(g.body.gap),
           "--dx": u(g.body.dx),
           "--bw": u(g.body.width),
         })}
       >
-        <p>{children}</p>
+        {children}
       </Expandable>
 
       <button

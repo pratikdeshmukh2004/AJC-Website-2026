@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { Expandable } from "@/components/ui/Expandable";
 import OptimizedImage from "@/components/ui/OptimizedImage";
+import { PhoneCover } from "@/components/work/PhoneCover";
 import { ReadMoreCopy, useExpandReflow } from "@/components/work/ReadMoreCopy";
 import { ReadMoreLabel } from "@/components/ui/ReadMoreLabel";
 import { assetPath, cn, u } from "@/lib/utils";
@@ -83,10 +84,10 @@ export function HillTribePage() {
   const [identityExpanded, setIdentityExpanded] = useState(false);
 
   // Each expanded block pushes everything below it down by the overflow, so
-  // the longer copy never lands on the next image. 1903 / 4675 are the Figma
-  // tops of the full-bleed images that follow each block.
+  // the longer copy never lands on the next image. 1903 is the Figma top
+  // of the full-bleed image after the intro, 4537 the "Colour Palette" heading's.
   const [introRef, introShift] = useExpandReflow(introExpanded, 1903);
-  const [identityRef, identityShift] = useExpandReflow(identityExpanded, 4675);
+  const [identityRef, identityShift] = useExpandReflow(identityExpanded, 4537);
   const totalShift = introShift + identityShift;
 
   return (
@@ -119,7 +120,7 @@ export function HillTribePage() {
           <h1 className="font-cormorant text-taupe absolute top-[calc(1192*var(--u))] left-[calc(108*var(--u))] w-[calc(1088*var(--u))] text-[length:calc(97*var(--u))] leading-[calc(76*var(--u))] tracking-[calc(-5.82*var(--u))]">
             Hill Tribe
           </h1>
-          <div className="font-helvetica-regular absolute top-[calc(1381*var(--u))] left-[calc(109*var(--u))] w-[calc(575*var(--u))] text-[length:calc(28*var(--u))] leading-[normal] tracking-[calc(0.56*var(--u))] text-[#836b43] uppercase opacity-80">
+          <div className="font-helvetica-regular absolute top-[calc(1381*var(--u))] left-[calc(109*var(--u))] w-[calc(575*var(--u))] text-[length:calc(28*var(--u))] leading-[calc(32*var(--u))] tracking-[calc(0.56*var(--u))] text-[#836b43] uppercase opacity-80">
             <p>Brand Identity</p>
             <p>Narrative</p>
             <p>Packaging Design</p>
@@ -191,7 +192,7 @@ export function HillTribePage() {
 
             <ReadMoreCopy
               ref={identityRef}
-              className="top-[calc(4099*var(--u))] left-[calc(953*var(--u))] w-[calc(596*var(--u))]"
+              className="top-[calc(3868*var(--u))] left-[calc(953*var(--u))] w-[calc(596*var(--u))]"
               textClassName="text-[#a69576]"
               lead={[
                 "The branding brief for Hill Tribe, hence, was not manufactured; it was observed. It was formed from his personal narrative: a man, a mountain, and his donkey in search of Shilajit.",
@@ -265,9 +266,7 @@ export function HillTribePage() {
                 imgClassName="top-0 left-0 h-[103.32%] w-full"
               />
 
-              <h2 className="font-cormorant text-taupe absolute top-[calc(8393*var(--u))] left-[calc(108*var(--u))] w-[calc(1088*var(--u))] text-[length:calc(97*var(--u))] leading-[calc(102*var(--u))] tracking-[calc(-5.82*var(--u))]">
-                Photography &amp;
-                <br />
+              <h2 className="font-cormorant text-taupe absolute top-[calc(8426*var(--u))] left-[calc(108*var(--u))] w-[calc(1088*var(--u))] text-[length:calc(97*var(--u))] leading-[calc(76*var(--u))] tracking-[calc(-5.82*var(--u))]">
                 Creative Direction
               </h2>
               <Pic
@@ -379,24 +378,21 @@ function HillTribeMobile({
   return (
     <div className="bg-cream @container relative w-full overflow-hidden [--u:calc(100cqw/390)] md:hidden">
       {/* ============ A: HERO, TITLE, CREDITS, INTRO (page y 0 - 1252) ============ */}
-      <div className="relative w-full pt-[calc(988*var(--u))] pb-[calc(60*var(--u))]">
-        <Pic
-          src="hero.png"
-          alt="Mountains above Turtuk in Ladakh"
-          className="top-0 left-0 h-[calc(700*var(--u))] w-full"
-          imgClassName="inset-0 h-full w-full object-cover object-[51%_50%]"
-          priority
-        />
-        <p className="font-helvetica absolute top-[calc(83*var(--u))] left-0 w-full text-center text-[length:calc(15*var(--u))] leading-[calc(18*var(--u))] font-bold tracking-[0.02em] text-white uppercase opacity-80">
-          AJC in Ladakh / لداخ
-        </p>
-        <p className="font-helvetica absolute top-[calc(614*var(--u))] left-0 w-full text-center text-[length:calc(15*var(--u))] leading-[calc(18*var(--u))] font-bold tracking-[0.02em] text-white uppercase opacity-80">
-          2025 / ۲۰۲۵
-        </p>
+      <PhoneCover
+        src={`${IMG}/hero.png`}
+        alt="Mountains above Turtuk in Ladakh"
+        width={1920}
+        height={1080}
+        place="AJC in Ladakh / لداخ"
+        year="2025 / ۲۰۲۵"
+        placeAtBase
+        imgClassName="object-[51%_50%]"
+      />
+      <div className="relative -mt-[calc(700*var(--u))] w-full pt-[calc(988*var(--u))] pb-[calc(60*var(--u))]">
         <h1 className="font-cormorant text-taupe absolute top-[calc(787*var(--u))] left-[calc(49*var(--u))] w-[calc(330*var(--u))] text-[length:calc(45*var(--u))] leading-[calc(76*var(--u))] tracking-[-0.06em] whitespace-nowrap">
           Hill Tribe
         </h1>
-        <div className="font-helvetica-regular absolute top-[calc(876*var(--u))] left-[calc(55*var(--u))] w-[calc(200*var(--u))] text-[length:calc(12*var(--u))] leading-[calc(14*var(--u))] tracking-[0.02em] text-[#836b43] uppercase opacity-80">
+        <div className="font-helvetica-regular absolute top-[calc(876*var(--u))] left-[calc(55*var(--u))] w-[calc(200*var(--u))] text-[length:calc(12*var(--u))] leading-[calc(19*var(--u))] tracking-[0.02em] text-[#836b43] uppercase opacity-80">
           <p>Brand Identity</p>
           <p>Narrative</p>
           <p>Packaging Design</p>
@@ -577,8 +573,8 @@ function HillTribeMobile({
           className="top-[calc(809*var(--u))] left-[calc(194*var(--u))] h-[calc(239*var(--u))] w-[calc(196*var(--u))]"
           imgClassName="inset-0 h-full w-full object-cover object-[50%_55%]"
         />
-        <h2 className="font-cormorant text-taupe absolute top-[calc(1090*var(--u))] left-[calc(49*var(--u))] w-[calc(330*var(--u))] text-[length:calc(45*var(--u))] leading-[calc(45*var(--u))] tracking-[-0.06em] whitespace-nowrap">
-          Photography &amp;
+        <h2 className="font-cormorant text-taupe absolute top-[calc(1094*var(--u))] left-[calc(49*var(--u))] w-[calc(330*var(--u))] text-[length:calc(35*var(--u))] leading-[calc(36*var(--u))] tracking-[-0.06em] whitespace-nowrap">
+          Photography and
           <br />
           Creative Direction
         </h2>

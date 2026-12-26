@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import Link from "next/link";
 import { Expandable } from "@/components/ui/Expandable";
 import OptimizedImage from "@/components/ui/OptimizedImage";
+import { PhoneCover } from "@/components/work/PhoneCover";
 import { CanvasCopy, CanvasCredit, CanvasHeading } from "@/components/work/CanvasText";
 import { farmersHousePlaylist } from "@/config/projects";
 import { ReadMoreLabel } from "@/components/ui/ReadMoreLabel";
@@ -114,8 +115,6 @@ export function FarmersHouseCafePage() {
         }}
       />
       <FarmersHouseMobile
-        identityExpanded={identityExpanded}
-        onToggleIdentity={() => setIdentityExpanded((prev) => !prev)}
         track={track}
         playing={playing}
         onSelect={select}
@@ -732,8 +731,6 @@ export function FarmersHouseCafePage() {
   only (no player was supplied), so its play mark is decorative.
 */
 function FarmersHouseMobile({
-  identityExpanded,
-  onToggleIdentity,
   track,
   playing,
   onSelect,
@@ -742,8 +739,6 @@ function FarmersHouseMobile({
   onStop,
   onStep,
 }: {
-  identityExpanded: boolean;
-  onToggleIdentity: () => void;
   track: number;
   playing: boolean;
   onSelect: (index: number) => void;
@@ -756,24 +751,16 @@ function FarmersHouseMobile({
 
   return (
     <div className="bg-cream @container relative w-full overflow-hidden [--u:calc(100cqw/390)] md:hidden">
-      <div className="relative h-[calc(8051*var(--u))] w-full">
-        {/* ============ HERO ============ */}
-        <OptimizedImage
-          src={`${IMG}/latte-coaster.png`}
-          alt="A latte in a speckled cup beside a cork coaster printed with the Farmers’ House mark"
-          width={1920}
-          height={1076}
-          priority
-          sizes="100vw"
-          className="absolute top-0 left-0 h-[calc(700*var(--u))] w-full object-cover object-[52%_50%]"
-        />
-        <p className="font-helvetica absolute top-[calc(83*var(--u))] left-0 w-full text-center text-[length:calc(15*var(--u))] leading-[calc(18*var(--u))] font-bold tracking-[0.02em] text-white uppercase opacity-80">
-          AJC in Ladakh / لداخ
-        </p>
-        <p className="font-helvetica absolute top-[calc(614*var(--u))] left-0 w-full text-center text-[length:calc(15*var(--u))] leading-[calc(18*var(--u))] font-bold tracking-[0.02em] text-white uppercase opacity-80">
-          2025 / ٢٠٢٥
-        </p>
-
+      <PhoneCover
+        src={`${IMG}/latte-coaster.png`}
+        alt="A latte in a speckled cup beside a cork coaster printed with the Farmers’ House mark"
+        width={1920}
+        height={1076}
+        place="AJC in Ladakh / لداخ"
+        year="2025 / ٢٠٢٥"
+        imgClassName="object-[52%_50%]"
+      />
+      <div className="relative -mt-[calc(700*var(--u))] h-[calc(8249*var(--u))] w-full">
         {/* ============ TITLE + SERVICES + INTRO ============ */}
         <h1 className="font-cormorant text-taupe absolute top-[calc(773*var(--u))] left-[calc(49*var(--u))] w-[calc(330*var(--u))] text-[length:calc(45*var(--u))] leading-[calc(76*var(--u))] tracking-[-0.06em] whitespace-nowrap">
           Farmers’ House
@@ -835,26 +822,17 @@ function FarmersHouseMobile({
           className="absolute top-[calc(1735*var(--u))] left-[calc(95*var(--u))] h-[calc(168*var(--u))] w-[calc(200*var(--u))] object-contain object-cover"
         />
         <div className="font-helvetica-regular text-sage absolute top-[calc(2005*var(--u))] left-[calc(81*var(--u))] w-[calc(257*var(--u))] text-[length:calc(11*var(--u))] leading-[calc(13*var(--u))] tracking-[0.02em]">
-          <Expandable expanded={identityExpanded}>
-            <p>
-              The farmers themselves form the identity and the core of the branding brief. The
-              silhouette of the logo draws inspiration from the rugged village homes of Turtuk,
-              honoring their raw, <span className="whitespace-nowrap">non-linear</span> outlines.
-              Complementing this form are delicate flower buds that symbolize life and prosperity –
-              a visual metaphor for resilience and renewal. The entire palette embodies this living
-              heritage, utilizing warm beige and deep brown tones to pay tribute to the old
-              stone-and-mud houses of Turtuk; shelters that nurtured the roots of this café and the
-              generations behind it.
-            </p>
-          </Expandable>
-          <button
-            type="button"
-            onClick={onToggleIdentity}
-            aria-expanded={identityExpanded}
-            className="group/readmore font-helvetica text-sage mt-[calc(37*var(--u))] block cursor-pointer text-left font-bold"
-          >
-            <ReadMoreLabel expanded={identityExpanded} />
-          </button>
+          {/* Whole text, no "Read more": it would only hide one line (client review). */}
+          <p>
+            The farmers themselves form the identity and the core of the branding brief. The
+            silhouette of the logo draws inspiration from the rugged village homes of Turtuk,
+            honoring their raw, <span className="whitespace-nowrap">non-linear</span> outlines.
+            Complementing this form are delicate flower buds that symbolize life and prosperity – a
+            visual metaphor for resilience and renewal. The entire palette embodies this living
+            heritage, utilizing warm beige and deep brown tones to pay tribute to the old
+            stone-and-mud houses of Turtuk; shelters that nurtured the roots of this café and the
+            generations behind it.
+          </p>
         </div>
 
         {/* ============ COLOUR PALETTE ============ */}
@@ -995,18 +973,18 @@ function FarmersHouseMobile({
           box={{ x: 667, y: 11551, w: 583, h: 899 }}
           arrows={{ y: 11949, left: 234, right: 1571 }}
           mobile={{
-            box: { x: 115, y: 4633, w: 161, h: 247 },
-            arrows: { y: 4744, left: 59, right: 304 },
+            box: { x: 50, y: 4639, w: 289, h: 445 },
+            arrows: { y: 4848, left: 14, right: 348 },
             play: 24,
             arrowsOnImage: false,
           }}
         />
-        <p className="font-helvetica-regular text-sage absolute top-[calc(4906*var(--u))] left-0 w-full text-center text-[length:calc(12*var(--u))] leading-[calc(14*var(--u))] tracking-[0.02em] uppercase">
+        <p className="font-helvetica-regular text-sage absolute top-[calc(5104*var(--u))] left-0 w-full text-center text-[length:calc(12*var(--u))] leading-[calc(14*var(--u))] tracking-[0.02em] uppercase">
           Videography
         </p>
 
         {/* ============ SOCIAL MEDIA ============ */}
-        <h2 className="font-cormorant text-taupe absolute top-[calc(4967*var(--u))] left-[calc(49*var(--u))] w-[calc(330*var(--u))] text-[length:calc(45*var(--u))] leading-[calc(76*var(--u))] tracking-[-0.06em] whitespace-nowrap">
+        <h2 className="font-cormorant text-taupe absolute top-[calc(5165*var(--u))] left-[calc(49*var(--u))] w-[calc(330*var(--u))] text-[length:calc(45*var(--u))] leading-[calc(76*var(--u))] tracking-[-0.06em] whitespace-nowrap">
           Social Media
         </h2>
         <VirsaSlideCarousel
@@ -1015,16 +993,16 @@ function FarmersHouseMobile({
           box={{ x: 704, y: 12767, w: 513, h: 1023 }}
           arrows={{ y: 13257, left: 233, right: 1570 }}
           mobile={{
-            box: { x: 63, y: 5088, w: 263, h: 525 },
-            arrows: { y: 5366, left: 18, right: 332 },
+            box: { x: 63, y: 5286, w: 263, h: 525 },
+            arrows: { y: 5564, left: 18, right: 332 },
             play: 24,
           }}
         />
 
-        {/* ============ MUSIC CURATION (section-local coordinates: y - 5670) ============ */}
+        {/* ============ MUSIC CURATION (section-local coordinates: y - 5868) ============ */}
         <section
           aria-label="Music curation"
-          className="absolute top-[calc(5670*var(--u))] left-0 h-[calc(886*var(--u))] w-full overflow-hidden text-white"
+          className="absolute top-[calc(5868*var(--u))] left-0 h-[calc(886*var(--u))] w-full overflow-hidden text-white"
         >
           <OptimizedImage
             src={`${IMG}/music-bg.png`}
@@ -1149,7 +1127,7 @@ function FarmersHouseMobile({
         </section>
 
         {/* ============ THE SPACE ============ */}
-        <h2 className="font-cormorant text-taupe absolute top-[calc(6619*var(--u))] left-[calc(46*var(--u))] w-[calc(330*var(--u))] text-[length:calc(45*var(--u))] leading-[calc(76*var(--u))] tracking-[-0.06em] whitespace-nowrap">
+        <h2 className="font-cormorant text-taupe absolute top-[calc(6817*var(--u))] left-[calc(46*var(--u))] w-[calc(330*var(--u))] text-[length:calc(45*var(--u))] leading-[calc(76*var(--u))] tracking-[-0.06em] whitespace-nowrap">
           The Space
         </h2>
         <OptimizedImage
@@ -1158,7 +1136,7 @@ function FarmersHouseMobile({
           width={452}
           height={633}
           sizes="48vw"
-          className="absolute top-[calc(6753*var(--u))] left-[calc(0*var(--u))] h-[calc(275*var(--u))] w-[calc(188*var(--u))] object-cover"
+          className="absolute top-[calc(6951*var(--u))] left-[calc(0*var(--u))] h-[calc(275*var(--u))] w-[calc(188*var(--u))] object-cover"
         />
         <OptimizedImage
           src={`${IMG}/entrance-tools.png`}
@@ -1166,7 +1144,7 @@ function FarmersHouseMobile({
           width={452}
           height={634}
           sizes="51vw"
-          className="absolute top-[calc(6753*var(--u))] left-[calc(193*var(--u))] h-[calc(275*var(--u))] w-[calc(197*var(--u))] object-cover"
+          className="absolute top-[calc(6951*var(--u))] left-[calc(193*var(--u))] h-[calc(275*var(--u))] w-[calc(197*var(--u))] object-cover"
         />
         <OptimizedImage
           src={`${IMG}/facade.png`}
@@ -1174,7 +1152,7 @@ function FarmersHouseMobile({
           width={458}
           height={634}
           sizes="48vw"
-          className="absolute top-[calc(7032*var(--u))] left-[calc(0*var(--u))] h-[calc(276*var(--u))] w-[calc(188*var(--u))] object-cover"
+          className="absolute top-[calc(7230*var(--u))] left-[calc(0*var(--u))] h-[calc(276*var(--u))] w-[calc(188*var(--u))] object-cover"
         />
         <OptimizedImage
           src={`${IMG}/sign.png`}
@@ -1182,18 +1160,18 @@ function FarmersHouseMobile({
           width={434}
           height={634}
           sizes="51vw"
-          className="absolute top-[calc(7032*var(--u))] left-[calc(193*var(--u))] h-[calc(276*var(--u))] w-[calc(197*var(--u))] object-cover"
+          className="absolute top-[calc(7230*var(--u))] left-[calc(193*var(--u))] h-[calc(276*var(--u))] w-[calc(197*var(--u))] object-cover"
         />
 
         {/* ============ FEATURES ============ */}
-        <h2 className="font-cormorant text-taupe absolute top-[calc(7363*var(--u))] left-[calc(46*var(--u))] w-[calc(330*var(--u))] text-[length:calc(45*var(--u))] leading-[calc(76*var(--u))] tracking-[-0.06em] whitespace-nowrap">
+        <h2 className="font-cormorant text-taupe absolute top-[calc(7561*var(--u))] left-[calc(46*var(--u))] w-[calc(330*var(--u))] text-[length:calc(45*var(--u))] leading-[calc(76*var(--u))] tracking-[-0.06em] whitespace-nowrap">
           Features
         </h2>
         <a
           href="https://www.cntraveller.in/story/in-ladakhs-turtuk-this-new-cafe-offers-hand-rolled-pasta-and-katsu-burgers/"
           target="_blank"
           rel="noopener noreferrer"
-          className="absolute top-[calc(7451*var(--u))] left-[calc(47*var(--u))] block w-[calc(83*var(--u))] transition-opacity hover:opacity-70"
+          className="absolute top-[calc(7649*var(--u))] left-[calc(47*var(--u))] block w-[calc(83*var(--u))] transition-opacity hover:opacity-70"
         >
           <OptimizedImage
             src={`${IMG}/press-cnt.png`}
@@ -1208,7 +1186,7 @@ function FarmersHouseMobile({
           href="https://time.com/collections/worlds-greatest-places-2023/6261801/ladakh-india/"
           target="_blank"
           rel="noopener noreferrer"
-          className="absolute top-[calc(7451*var(--u))] left-[calc(143*var(--u))] block w-[calc(205*var(--u))] transition-opacity hover:opacity-70"
+          className="absolute top-[calc(7649*var(--u))] left-[calc(143*var(--u))] block w-[calc(205*var(--u))] transition-opacity hover:opacity-70"
         >
           <OptimizedImage
             src={`${IMG}/press-time.png`}
@@ -1221,53 +1199,53 @@ function FarmersHouseMobile({
         </a>
 
         {/* ============ TEAM ============ */}
-        <h2 className="font-cormorant text-taupe absolute top-[calc(7520*var(--u))] left-[calc(46*var(--u))] w-[calc(330*var(--u))] text-[length:calc(45*var(--u))] leading-[calc(76*var(--u))] tracking-[-0.06em] whitespace-nowrap">
+        <h2 className="font-cormorant text-taupe absolute top-[calc(7718*var(--u))] left-[calc(46*var(--u))] w-[calc(330*var(--u))] text-[length:calc(45*var(--u))] leading-[calc(76*var(--u))] tracking-[-0.06em] whitespace-nowrap">
           Team
         </h2>
-        <p className="font-helvetica text-sage absolute top-[calc(7613*var(--u))] left-[calc(58*var(--u))] w-[calc(130*var(--u))] text-[length:calc(12*var(--u))] leading-[calc(14*var(--u))] font-bold tracking-[0.02em] uppercase">
+        <p className="font-helvetica text-sage absolute top-[calc(7811*var(--u))] left-[calc(58*var(--u))] w-[calc(130*var(--u))] text-[length:calc(12*var(--u))] leading-[calc(14*var(--u))] font-bold tracking-[0.02em] uppercase">
           Photography
         </p>
-        <p className="font-helvetica-regular text-sage absolute top-[calc(7613*var(--u))] left-[calc(197*var(--u))] w-[calc(180*var(--u))] text-[length:calc(12*var(--u))] leading-[calc(14*var(--u))] tracking-[0.02em] uppercase">
+        <p className="font-helvetica-regular text-sage absolute top-[calc(7811*var(--u))] left-[calc(197*var(--u))] w-[calc(180*var(--u))] text-[length:calc(12*var(--u))] leading-[calc(14*var(--u))] tracking-[0.02em] uppercase">
           Alex Buzolic
           <br />
           Harsh Surti
           <br />
           Marie-Ève Aubertin
         </p>
-        <p className="font-helvetica text-sage absolute top-[calc(7667*var(--u))] left-[calc(58*var(--u))] w-[calc(130*var(--u))] text-[length:calc(12*var(--u))] leading-[calc(14*var(--u))] font-bold tracking-[0.02em] uppercase">
+        <p className="font-helvetica text-sage absolute top-[calc(7865*var(--u))] left-[calc(58*var(--u))] w-[calc(130*var(--u))] text-[length:calc(12*var(--u))] leading-[calc(14*var(--u))] font-bold tracking-[0.02em] uppercase">
           Visual Design
         </p>
-        <p className="font-helvetica-regular text-sage absolute top-[calc(7667*var(--u))] left-[calc(197*var(--u))] w-[calc(180*var(--u))] text-[length:calc(12*var(--u))] leading-[calc(14*var(--u))] tracking-[0.02em] uppercase">
+        <p className="font-helvetica-regular text-sage absolute top-[calc(7865*var(--u))] left-[calc(197*var(--u))] w-[calc(180*var(--u))] text-[length:calc(12*var(--u))] leading-[calc(14*var(--u))] tracking-[0.02em] uppercase">
           Praneet Selva
         </p>
-        <p className="font-helvetica text-sage absolute top-[calc(7702*var(--u))] left-[calc(58*var(--u))] w-[calc(130*var(--u))] text-[length:calc(12*var(--u))] leading-[calc(14*var(--u))] font-bold tracking-[0.02em] uppercase">
+        <p className="font-helvetica text-sage absolute top-[calc(7900*var(--u))] left-[calc(58*var(--u))] w-[calc(130*var(--u))] text-[length:calc(12*var(--u))] leading-[calc(14*var(--u))] font-bold tracking-[0.02em] uppercase">
           Menu Design
         </p>
-        <p className="font-helvetica-regular text-sage absolute top-[calc(7702*var(--u))] left-[calc(197*var(--u))] w-[calc(180*var(--u))] text-[length:calc(12*var(--u))] leading-[calc(14*var(--u))] tracking-[0.02em] uppercase">
+        <p className="font-helvetica-regular text-sage absolute top-[calc(7900*var(--u))] left-[calc(197*var(--u))] w-[calc(180*var(--u))] text-[length:calc(12*var(--u))] leading-[calc(14*var(--u))] tracking-[0.02em] uppercase">
           Beth
         </p>
-        <p className="font-helvetica text-sage absolute top-[calc(7746*var(--u))] left-[calc(58*var(--u))] w-[calc(130*var(--u))] text-[length:calc(12*var(--u))] leading-[calc(14*var(--u))] font-bold tracking-[0.02em] uppercase">
+        <p className="font-helvetica text-sage absolute top-[calc(7944*var(--u))] left-[calc(58*var(--u))] w-[calc(130*var(--u))] text-[length:calc(12*var(--u))] leading-[calc(14*var(--u))] font-bold tracking-[0.02em] uppercase">
           Founder,
           <br /> Concept Owner
         </p>
-        <p className="font-helvetica-regular text-sage absolute top-[calc(7746*var(--u))] left-[calc(197*var(--u))] w-[calc(180*var(--u))] text-[length:calc(12*var(--u))] leading-[calc(14*var(--u))] tracking-[0.02em] uppercase">
+        <p className="font-helvetica-regular text-sage absolute top-[calc(7944*var(--u))] left-[calc(197*var(--u))] w-[calc(180*var(--u))] text-[length:calc(12*var(--u))] leading-[calc(14*var(--u))] tracking-[0.02em] uppercase">
           Rashidullah Khan
         </p>
 
         {/* ============ NEXT PROJECT ============ */}
         <p
           aria-hidden
-          className="font-cormorant text-taupe absolute top-[calc(7837*var(--u))] -left-[calc(6*var(--u))] w-full text-center text-[length:calc(40*var(--u))] leading-[calc(50*var(--u))] tracking-[-0.06em]"
+          className="font-cormorant text-taupe absolute top-[calc(8035*var(--u))] -left-[calc(6*var(--u))] w-full text-center text-[length:calc(40*var(--u))] leading-[calc(50*var(--u))] tracking-[-0.06em]"
         >
           &gt;
         </p>
         <Link
           href="/work/laheke-cafe"
-          className="font-cormorant text-taupe absolute top-[calc(7881*var(--u))] -left-[calc(1*var(--u))] block w-full text-center text-[length:calc(40*var(--u))] leading-[calc(60*var(--u))] tracking-[-0.06em]"
+          className="font-cormorant text-taupe absolute top-[calc(8079*var(--u))] -left-[calc(1*var(--u))] block w-full text-center text-[length:calc(40*var(--u))] leading-[calc(60*var(--u))] tracking-[-0.06em]"
         >
           Next Project
         </Link>
-        <p className="font-helvetica-regular text-sage absolute top-[calc(7949*var(--u))] -left-[calc(1*var(--u))] w-full text-center text-[length:calc(11*var(--u))] leading-[calc(13*var(--u))] tracking-[0.02em] uppercase">
+        <p className="font-helvetica-regular text-sage absolute top-[calc(8147*var(--u))] -left-[calc(1*var(--u))] w-full text-center text-[length:calc(11*var(--u))] leading-[calc(13*var(--u))] tracking-[0.02em] uppercase">
           Laheké Cafe
         </p>
       </div>

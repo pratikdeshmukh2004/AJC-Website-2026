@@ -10,7 +10,7 @@ import { assetPath, u } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "AJC is a creative consultancy shaped by stories, spaces, cultures, and the subtle art of observation.",
+    "AJC is a creative consultancy shaped by human stories, cultures, and the subtle art of observation.",
 };
 
 // String srcs are not basePath-prefixed by next/image, so prefix them here
@@ -105,9 +105,10 @@ function AboutDesktop() {
           />
         </div>
         {/* Intro lead — Cormorant 47 / 48 / -1%, centred */}
-        <div className="font-cormorant absolute top-[calc(1225*var(--u))] left-1/2 w-[calc(610*var(--u))] -translate-x-1/2 text-center text-[length:calc(47*var(--u))] leading-[calc(48*var(--u))] font-normal tracking-[-0.01em] text-[#8b7f73]">
+        <div className="font-cormorant absolute top-[calc(1225*var(--u))] left-1/2 w-[calc(610*var(--u))] -translate-x-1/2 text-center text-[length:calc(47*var(--u))] leading-[calc(48*var(--u))] font-normal tracking-[-0.01em] whitespace-nowrap text-[#8b7f73]">
           <p>AJC is a creative consultancy</p>
-          <p>shaped by stories, spaces, cultures, and the subtle art of observation.</p>
+          <p>shaped by human stories, cultures,</p>
+          <p>and the subtle art of observation.</p>
         </div>
         {/* Portrait (310x322 square, centred) */}
         <div className="absolute top-[calc(1490*var(--u))] left-1/2 h-[calc(322*var(--u))] w-[calc(310*var(--u))] -translate-x-1/2 overflow-hidden [&_img]:h-full [&_img]:w-full [&_img]:object-cover">
@@ -120,39 +121,43 @@ function AboutDesktop() {
         </div>
         {/* Left body — Helvetica 22 / 24 / +2%, 79%; Figma line breaks pinned with <br/> */}
         <p className="font-helvetica-regular absolute top-[calc(1985*var(--u))] left-[calc(239*var(--u))] w-[calc(430*var(--u))] text-[length:calc(22*var(--u))] leading-[calc(24*var(--u))] tracking-[0.02em] text-[#8b7f73] opacity-[0.79]">
-          It is where the past and the present
+          It is where we believe luxury is nothing
           <br />
-          cross over in a modern-day India-Asia,
+          but a life well lived. In this world, brand
           <br />
-          where our lens turns toward the
+          equity works like a circular economy:
           <br />
-          overlooked.. the quiet details,
+          the same people who travel also book
           <br />
-          the folklore of regions, the threads
+          hotels, they dine, they dress, and they
           <br />
-          where history and heritage meet.
+          seek discretion across their living and
+          <br />
+          being.
         </p>
-        {/* Right quote — Figma line breaks pinned with <br/> */}
+        {/* Right body — Figma line breaks pinned with <br/> */}
         <p className="font-helvetica-regular absolute top-[calc(1990*var(--u))] left-[calc(768*var(--u))] w-[calc(420*var(--u))] text-[length:calc(22*var(--u))] leading-[calc(24*var(--u))] tracking-[0.02em] text-[#8b7f73] opacity-[0.79]">
-          &ldquo;In each project, we linger on the
+          So our practice is multidisciplinary.
           <br />
-          silhouettes that define a brand, the
+          We build brands in lifestyle, fashion,
           <br />
-          stories etched in its people,and the
+          F&amp;B, hospitality, and more, with
           <br />
-          alchemy that happens when creativity
+          strategy, story, and every identity
           <br />
-          meets cultural depth.&rdquo;
+          shaped by our intentional eye.
         </p>
         {/* Right closing — Figma line breaks pinned with <br/> */}
         <p className="font-helvetica-regular absolute top-[calc(2165*var(--u))] left-[calc(768*var(--u))] w-[calc(400*var(--u))] text-[length:calc(22*var(--u))] leading-[calc(24*var(--u))] tracking-[0.02em] text-[#8b7f73] opacity-[0.79]">
-          The result is more than design…
+          Our ground is the past and present
           <br />
-          it is an invitation into a world where
+          of India, the rich culture and folklore
           <br />
-          strategy is steeped in story, and
+          of Asia. Nothing we build is invented
           <br />
-          every identity is shaped by our eye.
+          from scratch; it is borrowed from a
+          <br />
+          history that has been ever present.
         </p>
       </div>
 
@@ -562,6 +567,8 @@ function AboutDesktop() {
   pins and animates like desktop; the frame only defines its first state.
 */
 const FRAME_TOP_STRIP = 60;
+/** Extra room between "What We Do" and "Our Work" on phones (final review). */
+const OUR_WORK_SHIFT = 64;
 
 function AboutMobile() {
   return (
@@ -593,7 +600,7 @@ function AboutMobile() {
         >
           AJC is a creative consultancy
           <br />
-          shaped by stories, spaces, cultures,
+          shaped by human stories, cultures,
           <br />
           and the subtle art of observation.
         </p>
@@ -620,23 +627,25 @@ function AboutMobile() {
             letterSpacing: "0.005em",
           }}
         >
-          It is where the past and
+          It is where we believe
           <br />
-          the present cross over in
+          luxury is nothing but a
           <br />
-          a modern-day India-Asia,
+          life well lived. In this
           <br />
-          where our lens turns
+          world, brand equity works
           <br />
-          toward the overlooked..
+          like a circular economy:
           <br />
-          the quiet details, the
+          the same people who
           <br />
-          folklore of regions, the
+          travel also book hotels,
           <br />
-          threads where history
+          they dine, they dress, and
           <br />
-          and heritage meet.
+          they seek discretion across
+          <br />
+          their living and being.
         </p>
         <p
           className="font-helvetica-regular absolute tracking-[0.02em] text-[#8b7f73] opacity-[0.79]"
@@ -649,13 +658,13 @@ function AboutMobile() {
             letterSpacing: "0.005em",
           }}
         >
-          &ldquo;In each project, we linger on the silhouettes that
+          So our practice is multidisciplinary. We build brands
           <br />
-          define a brand, the stories etched in its people,
+          in lifestyle, fashion, F&amp;B, hospitality, and more,
           <br />
-          and the alchemy that happens when creativity
+          with strategy, story, and every identity shaped by
           <br />
-          meets cultural depth.&rdquo;
+          our intentional eye.
         </p>
         <p
           className="font-helvetica-regular absolute tracking-[0.02em] text-[#8b7f73] opacity-[0.79]"
@@ -668,11 +677,13 @@ function AboutMobile() {
             letterSpacing: "0.005em",
           }}
         >
-          The result is more than design…it is an invitation
+          Our ground is the past and present of India, the rich
           <br />
-          into a world where strategy is steeped in story, and
+          culture and folklore of Asia. Nothing we build is
           <br />
-          every identity is shaped by our eye.
+          invented from scratch; it is borrowed from a history
+          <br />
+          that has been ever present.
         </p>
       </div>
       {/* Band track: the stage pins while scrolling drives the dots into a row, then
@@ -696,12 +707,12 @@ function AboutMobile() {
       </section>
       {/* Bottom slice: frame y 1940..7808. Tops stay the frame's; the inner box is
           pulled up by 1940 and clipped so only this slice shows (and blocks nothing). */}
-      <div className="relative w-full" style={{ height: u(7808 - 1940) }}>
+      <div className="relative w-full" style={{ height: u(7808 - 1940 + OUR_WORK_SHIFT) }}>
         <div
           className="absolute inset-x-0"
           style={{
             top: u(-1940),
-            height: u(7808),
+            height: u(7808 + OUR_WORK_SHIFT),
             clipPath: `inset(${u(1940)} 0 0 0)`,
           }}
         >
@@ -740,275 +751,277 @@ function AboutMobile() {
               className="h-full w-full object-cover"
             />
           </div>
-          <p
-            className="font-cormorant absolute tracking-[-0.06em] text-[#8b7f73]"
-            style={{ left: u(50), top: u(2798), fontSize: u(40), lineHeight: u(48) }}
-          >
-            Our Work
-          </p>
-          {/* Region rail: one line down the left with a dot at each region's photo.
+          <div className="absolute inset-x-0" style={{ top: u(OUR_WORK_SHIFT) }}>
+            <p
+              className="font-cormorant absolute tracking-[-0.06em] text-[#8b7f73]"
+              style={{ left: u(50), top: u(2798), fontSize: u(40), lineHeight: u(48) }}
+            >
+              Our Work
+            </p>
+            {/* Region rail: one line down the left with a dot at each region's photo.
               The line fills in as you scroll down it. */}
-          <ScrollLine style={{ left: u(50), top: u(2904), width: u(1), height: u(4829) }} />
-          <AboutRegion
-            top={2903}
-            dotTop={2899}
-            image="5"
-            alt="Bhutan — prayer flags over the valley"
-            title="In Bhutan"
-            linkTop={3494}
-            links={
-              <>
-                <p>
-                  <ProjectLink>raé by zhiwaling</ProjectLink>
-                </p>
-                <p>
-                  <ProjectLink>Ascent by ZHIWALING</ProjectLink>
-                </p>
-              </>
-            }
-          >
-            There are journeys that transform human
-            <br />
-            perspective; As you descend into the land
-            <br />
-            of the Thunder Dragon, whose belly has the
-            <br />
-            slow-moving towns of Bhutan, you enter
-            <br />
-            the world’s last Shangri-La—protected by
-            <br />
-            Himalayan mountains and dense forests.
-            <br />
-            Here, the 21st century comes to a hold and
-            <br />
-            Buddhist prophecies still live in the air.
-            <br />
-            Here, a life of balance is their spirituality.
-          </AboutRegion>
-          <AboutRegion
-            top={3598}
-            image="6"
-            alt="Ladakh — K2 under cloud"
-            title="In Ladakh"
-            linkTop={4201}
-            links={
-              <div className="flex" style={{ gap: u(37) }}>
-                <div>
+            <ScrollLine style={{ left: u(50), top: u(2904), width: u(1), height: u(4829) }} />
+            <AboutRegion
+              top={2903}
+              dotTop={2899}
+              image="5"
+              alt="Bhutan — prayer flags over the valley"
+              title="In Bhutan"
+              linkTop={3494}
+              links={
+                <>
                   <p>
-                    <ProjectLink slug="virsa-baltistan">VIRSA BALTISTAN</ProjectLink>
+                    <ProjectLink>raé by zhiwaling</ProjectLink>
                   </p>
                   <p>
-                    <ProjectLink slug="farmers-house-cafe">farmers’ house</ProjectLink>
+                    <ProjectLink>Ascent by ZHIWALING</ProjectLink>
                   </p>
-                  <p>
-                    <ProjectLink slug="hill-tribe">HILL TRIBE</ProjectLink>
-                  </p>
+                </>
+              }
+            >
+              There are journeys that transform human
+              <br />
+              perspective; As you descend into the land
+              <br />
+              of the Thunder Dragon, whose belly has the
+              <br />
+              slow-moving towns of Bhutan, you enter
+              <br />
+              the world’s last Shangri-La—protected by
+              <br />
+              Himalayan mountains and dense forests.
+              <br />
+              Here, the 21st century comes to a hold and
+              <br />
+              Buddhist prophecies still live in the air.
+              <br />
+              Here, a life of balance is their spirituality.
+            </AboutRegion>
+            <AboutRegion
+              top={3598}
+              image="6"
+              alt="Ladakh — K2 under cloud"
+              title="In Ladakh"
+              linkTop={4201}
+              links={
+                <div className="flex" style={{ gap: u(37) }}>
+                  <div>
+                    <p>
+                      <ProjectLink slug="virsa-baltistan">VIRSA BALTISTAN</ProjectLink>
+                    </p>
+                    <p>
+                      <ProjectLink slug="farmers-house-cafe">farmers’ house</ProjectLink>
+                    </p>
+                    <p>
+                      <ProjectLink slug="hill-tribe">HILL TRIBE</ProjectLink>
+                    </p>
+                  </div>
+                  <div>
+                    <p>
+                      <ProjectLink slug="silk-route-atelier">silk route</ProjectLink>
+                    </p>
+                    <p>
+                      <ProjectLink slug="balti-kitchen">balti kitchen</ProjectLink>
+                    </p>
+                    <p>
+                      <ProjectLink slug="alchi-kitchen">ALCHI KITCHEN</ProjectLink>
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <p>
-                    <ProjectLink slug="silk-route-atelier">silk route</ProjectLink>
-                  </p>
-                  <p>
-                    <ProjectLink slug="balti-kitchen">balti kitchen</ProjectLink>
-                  </p>
-                  <p>
-                    <ProjectLink slug="alchi-kitchen">ALCHI KITCHEN</ProjectLink>
-                  </p>
-                </div>
-              </div>
-            }
-          >
-            Our home for all of two years, Ladakh is
-            <br />
-            an ancient land in the shadows of the
-            <br />
-            Himalayas and the Karakoram. It is where
-            <br />
-            one feels small in front of the mountains,
-            <br />
-            and giant in the realm of possibilities.
-            <br />
-            Some say, it is the last wilderness left
-            <br />
-            wild, each relic still breathing, from the
-            <br />
-            generations that traversed these
-            <br />
-            mountains long before us. As keepers of
-            <br />
-            history, and tellers of story, we entered
-            <br />
-            Ladakh to never leave.
-          </AboutRegion>
-          <AboutRegion
-            top={4321}
-            image="7"
-            alt="Punjab — the Golden Temple"
-            title="In Punjab"
-            linkTop={4920}
-            links={
-              <p>
-                <ProjectLink slug="ranjits-svaasa">ranjit’s svaasa</ProjectLink>
-              </p>
-            }
-          >
-            Punjab is soul—it is Khatirdari, a spirit
-            <br />
-            that loosely translates to absolute
-            <br />
-            hospitality and warmth for guests. As you
-            <br />
-            walk through, you find what we call &apos;alive
-            <br />
-            archives&apos;— in local people, some old
-            <br />
-            stories, folk music, and purani Havelis
-            <br />
-            where history is as present as shared
-            <br />
-            laughter and a lot of food. That feeling of
-            <br />
-            coming home is native to here, and it is
-            <br />
-            one place where we truly felt ‘taken care
-            <br />
-            of’.
-          </AboutRegion>
-          <AboutRegion
-            top={5017}
-            image="8"
-            alt="Assam — river temple on the Brahmaputra"
-            title="In Assam"
-            linkTop={5621}
-            links={
-              <>
+              }
+            >
+              Our home for all of two years, Ladakh is
+              <br />
+              an ancient land in the shadows of the
+              <br />
+              Himalayas and the Karakoram. It is where
+              <br />
+              one feels small in front of the mountains,
+              <br />
+              and giant in the realm of possibilities.
+              <br />
+              Some say, it is the last wilderness left
+              <br />
+              wild, each relic still breathing, from the
+              <br />
+              generations that traversed these
+              <br />
+              mountains long before us. As keepers of
+              <br />
+              history, and tellers of story, we entered
+              <br />
+              Ladakh to never leave.
+            </AboutRegion>
+            <AboutRegion
+              top={4321}
+              image="7"
+              alt="Punjab — the Golden Temple"
+              title="In Punjab"
+              linkTop={4920}
+              links={
                 <p>
-                  <ProjectLink slug="laheke-cafe">laheké cafe</ProjectLink>
+                  <ProjectLink slug="ranjits-svaasa">ranjit’s svaasa</ProjectLink>
                 </p>
+              }
+            >
+              Punjab is soul—it is Khatirdari, a spirit
+              <br />
+              that loosely translates to absolute
+              <br />
+              hospitality and warmth for guests. As you
+              <br />
+              walk through, you find what we call &apos;alive
+              <br />
+              archives&apos;— in local people, some old
+              <br />
+              stories, folk music, and purani Havelis
+              <br />
+              where history is as present as shared
+              <br />
+              laughter and a lot of food. That feeling of
+              <br />
+              coming home is native to here, and it is
+              <br />
+              one place where we truly felt ‘taken care
+              <br />
+              of’.
+            </AboutRegion>
+            <AboutRegion
+              top={5017}
+              image="8"
+              alt="Assam — river temple on the Brahmaputra"
+              title="In Assam"
+              linkTop={5621}
+              links={
+                <>
+                  <p>
+                    <ProjectLink slug="laheke-cafe">laheké cafe</ProjectLink>
+                  </p>
+                  <p>
+                    <ProjectLink slug="lahe-life">lahé life</ProjectLink>
+                  </p>
+                </>
+              }
+            >
+              Assam is the wild heart of eastern India,
+              <br />
+              that can be entered through land, through
+              <br />
+              water, through loom and through the wild.
+              <br />
+              Under its dense green canopy and along
+              <br />
+              the Brahmaputra&apos;s sweeping banks, time
+              <br />
+              softens. Tea is sipped slowly, always out
+              <br />
+              of a kettle. Life is lived patiently, often in
+              <br />
+              coexistence, where birds and a gentle
+              <br />
+              breeze carry the forests across the land.
+            </AboutRegion>
+            <AboutRegion
+              top={5728}
+              image="9"
+              alt="Bengal — the Howrah Bridge"
+              title="In Bengal"
+              linkTop={6317}
+              links={
                 <p>
-                  <ProjectLink slug="lahe-life">lahé life</ProjectLink>
+                  <ProjectLink slug="assam-bengal-navigation">assam bengal navigation</ProjectLink>
                 </p>
-              </>
-            }
-          >
-            Assam is the wild heart of eastern India,
-            <br />
-            that can be entered through land, through
-            <br />
-            water, through loom and through the wild.
-            <br />
-            Under its dense green canopy and along
-            <br />
-            the Brahmaputra&apos;s sweeping banks, time
-            <br />
-            softens. Tea is sipped slowly, always out
-            <br />
-            of a kettle. Life is lived patiently, often in
-            <br />
-            coexistence, where birds and a gentle
-            <br />
-            breeze carry the forests across the land.
-          </AboutRegion>
-          <AboutRegion
-            top={5728}
-            image="9"
-            alt="Bengal — the Howrah Bridge"
-            title="In Bengal"
-            linkTop={6317}
-            links={
-              <p>
-                <ProjectLink slug="assam-bengal-navigation">assam bengal navigation</ProjectLink>
-              </p>
-            }
-          >
-            Most people look at Bengal and see soil;
-            <br />
-            we looked at the Hooghly and saw a living,
-            <br />
-            breathing artery. On those river banks, life
-            <br />
-            unfolds without a stage—raw, rooted, and
-            <br />
-            completely indifferent to modern speed.
-            <br />
-            We had never seen how differently
-            <br />
-            waterways move before, carrying daily
-            <br />
-            rituals, old trade routes, and silent dignity,
-            <br />
-            that now reflects in our visuals of them.
-          </AboutRegion>
-          <AboutRegion
-            top={6415}
-            image="10"
-            alt="Delhi — the Red Fort"
-            title="In Delhi"
-            linkTop={7031}
-            links={
-              <p>
-                <ProjectLink slug="haveli-dharampura">haveli dharampura</ProjectLink>
-              </p>
-            }
-          >
-            Delhi is our cultural chaos, our curiosity.
-            <br />
-            Home to many communities and India’s
-            <br />
-            greatest historic events, it is a city that
-            <br />
-            reciprocates love in its own kind ways.
-            <br />
-            Walking the soul of Purani Dilli’s
-            <br />
-            labyrinthine lanes, the said chaos led us
-            <br />
-            to Dharampura, where Mughal history
-            <br />
-            resides in a 200-year-old Haveli.
-            <br />
-            Century-old locals still tell its story,
-            <br />
-            opening a world of living history within
-            <br />
-            their own.
-          </AboutRegion>
-          <AboutRegion
-            top={7123}
-            dotTop={7124}
-            image="11"
-            alt="Rajasthan — the Lake Palace"
-            title="In Rajasthan"
-            linkTop={7713}
-            links={
-              <p>
-                <ProjectLink slug="neemrana-hotels">NEEMRANA HOTELs</ProjectLink>
-              </p>
-            }
-          >
-            In Rajasthan, royalty was once a rule of
-            <br />
-            India, written into fort walls, golden sands,
-            <br />
-            and generations of lineage. Standing
-            <br />
-            within architecture that has witnessed
-            <br />
-            centuries turn, we felt the monumental
-            <br />
-            weight of living history that refuses to
-            <br />
-            become a memory. Here, heritage
-            <br />
-            survives, as does the hospitality, now
-            <br />
-            shaped regally, for the modern traveler.
-          </AboutRegion>
-          <span
-            data-rail-dot
-            className="absolute rounded-full bg-[#978c7f] transition-colors duration-300 data-[reached]:bg-[#7d7062]"
-            style={{ left: u(45), top: u(7728), width: u(10), height: u(10) }}
-          />
+              }
+            >
+              Most people look at Bengal and see soil;
+              <br />
+              we looked at the Hooghly and saw a living,
+              <br />
+              breathing artery. On those river banks, life
+              <br />
+              unfolds without a stage—raw, rooted, and
+              <br />
+              completely indifferent to modern speed.
+              <br />
+              We had never seen how differently
+              <br />
+              waterways move before, carrying daily
+              <br />
+              rituals, old trade routes, and silent dignity,
+              <br />
+              that now reflects in our visuals of them.
+            </AboutRegion>
+            <AboutRegion
+              top={6415}
+              image="10"
+              alt="Delhi — the Red Fort"
+              title="In Delhi"
+              linkTop={7031}
+              links={
+                <p>
+                  <ProjectLink slug="haveli-dharampura">haveli dharampura</ProjectLink>
+                </p>
+              }
+            >
+              Delhi is our cultural chaos, our curiosity.
+              <br />
+              Home to many communities and India’s
+              <br />
+              greatest historic events, it is a city that
+              <br />
+              reciprocates love in its own kind ways.
+              <br />
+              Walking the soul of Purani Dilli’s
+              <br />
+              labyrinthine lanes, the said chaos led us
+              <br />
+              to Dharampura, where Mughal history
+              <br />
+              resides in a 200-year-old Haveli.
+              <br />
+              Century-old locals still tell its story,
+              <br />
+              opening a world of living history within
+              <br />
+              their own.
+            </AboutRegion>
+            <AboutRegion
+              top={7123}
+              dotTop={7124}
+              image="11"
+              alt="Rajasthan — the Lake Palace"
+              title="In Rajasthan"
+              linkTop={7713}
+              links={
+                <p>
+                  <ProjectLink slug="neemrana-hotels">NEEMRANA HOTELs</ProjectLink>
+                </p>
+              }
+            >
+              In Rajasthan, royalty was once a rule of
+              <br />
+              India, written into fort walls, golden sands,
+              <br />
+              and generations of lineage. Standing
+              <br />
+              within architecture that has witnessed
+              <br />
+              centuries turn, we felt the monumental
+              <br />
+              weight of living history that refuses to
+              <br />
+              become a memory. Here, heritage
+              <br />
+              survives, as does the hospitality, now
+              <br />
+              shaped regally, for the modern traveler.
+            </AboutRegion>
+            <span
+              data-rail-dot
+              className="absolute rounded-full bg-[#978c7f] transition-colors duration-300 data-[reached]:bg-[#7d7062]"
+              style={{ left: u(45), top: u(7728), width: u(10), height: u(10) }}
+            />
+          </div>
         </div>
       </div>
     </div>

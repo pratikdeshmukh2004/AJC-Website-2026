@@ -1,4 +1,5 @@
 import OptimizedImage from "@/components/ui/OptimizedImage";
+import { PhoneCover } from "@/components/work/PhoneCover";
 import Link from "next/link";
 import { NeemranaFilm } from "@/components/work/NeemranaFilm";
 import { assetPath, u } from "@/lib/utils";
@@ -140,36 +141,15 @@ export function NeemranaHotelsPage() {
 function NeemranaMobile() {
   return (
     <div className="@container relative w-full overflow-hidden bg-[#fdfbf4] [--u:calc(100cqw/390)] md:hidden">
-      <div className="relative w-full" style={{ height: u(2599) }}>
-        {/* Hero is the same still, zoomed on the fresco arch. */}
-        <div
-          className="absolute overflow-hidden"
-          style={{ left: 0, top: 0, width: u(390), height: u(698) }}
-        >
-          <OptimizedImage
-            src={`${IMG}/hero.png`}
-            alt="Frescoed gateway at Neemrana Fort-Palace"
-            width={1310}
-            height={736}
-            priority
-            sizes="100vw"
-            className="absolute max-w-none"
-            style={{ left: u(-459), top: u(-40), width: u(1310), height: u(736) }}
-          />
-        </div>
-        <p
-          className="font-helvetica absolute text-center text-[length:calc(15*var(--u))] leading-[calc(17*var(--u))] font-bold tracking-[0.02em] text-white uppercase opacity-80"
-          style={{ left: 0, top: u(90), width: u(390) }}
-        >
-          AJC in Rajasthan / राजस्थान
-        </p>
-        <p
-          className="font-helvetica absolute text-center text-[length:calc(15*var(--u))] leading-[calc(17*var(--u))] font-bold tracking-[0.02em] text-white uppercase opacity-80"
-          style={{ left: 0, top: u(615), width: u(390) }}
-        >
-          2026 / ২০২৬
-        </p>
-
+      <PhoneCover
+        src={`${IMG}/hero.png`}
+        alt="Frescoed gateway at Neemrana Fort-Palace"
+        width={1310}
+        height={736}
+        place="AJC in Rajasthan / राजस्थान"
+        year="2026 / ২০২৬"
+      />
+      <div className="relative -mt-[calc(698*var(--u))] w-full" style={{ height: u(2599) }}>
         <h1
           className="font-cormorant text-taupe absolute text-[length:calc(44*var(--u))] leading-[calc(46*var(--u))] tracking-[-0.06em]"
           style={{ left: u(50), top: u(760), width: u(300) }}
@@ -179,7 +159,7 @@ function NeemranaMobile() {
           Fort-Palace
         </h1>
         <div
-          className="font-helvetica-regular text-taupe absolute text-[length:calc(12*var(--u))] leading-[calc(14*var(--u))] tracking-[0.02em] uppercase opacity-80"
+          className="font-helvetica-regular text-taupe absolute text-[length:calc(12*var(--u))] leading-[calc(19*var(--u))] tracking-[0.02em] uppercase opacity-80"
           style={{ left: u(55), top: u(900), width: u(250) }}
         >
           <p>Brand Film</p>
@@ -288,7 +268,7 @@ function NeemranaMobile() {
           alt="Read the Neemrana feature in Architectural Digest"
           href="https://www.architecturaldigest.in/story/tijara-fort-palace-in-rajasthan-has-a-newly-launched-suite-inspired-by-cannons/"
           left={54}
-          top={2158}
+          top={2148}
           width={29}
           height={19}
         />
@@ -297,7 +277,7 @@ function NeemranaMobile() {
           alt="Read the Neemrana feature in Outlook Traveller"
           href="https://www.outlooktraveller.com/stay/head-north-with-neemrana"
           left={103}
-          top={2160}
+          top={2150}
           width={67}
           height={17}
         />
@@ -306,7 +286,7 @@ function NeemranaMobile() {
           alt="Read the Neemrana feature in Forbes India"
           href="https://www.forbesindia.com/amp/article/lifes/deserts-paradox-when-water-built-an-empire/95084/1"
           left={193}
-          top={2160}
+          top={2150}
           width={67}
           height={17}
         />
@@ -315,33 +295,33 @@ function NeemranaMobile() {
           alt="Read the Neemrana feature in Condé Nast Traveller"
           href="https://www.cntraveller.in/story/10-best-hotels-for-a-weekend-getaway-from-delhi/"
           left={283}
-          top={2160}
+          top={2150}
           width={48}
           height={17}
         />
 
         <h2
           className="font-cormorant text-taupe absolute text-[length:calc(44*var(--u))] leading-[calc(46*var(--u))] tracking-[-0.06em]"
-          style={{ left: u(50), top: u(2256), width: u(300) }}
+          style={{ left: u(50), top: u(2246), width: u(300) }}
         >
           Team
         </h2>
         <p
           className="font-helvetica text-sage absolute text-[length:calc(12*var(--u))] leading-[calc(14*var(--u))] font-bold tracking-[0.02em]"
-          style={{ left: u(62), top: u(2333), width: u(90) }}
+          style={{ left: u(62), top: u(2323), width: u(90) }}
         >
           POST PRODUCTION
         </p>
         <p
           className="font-helvetica-regular text-sage absolute text-[length:calc(12*var(--u))] leading-[calc(14*var(--u))] tracking-[0.02em] uppercase"
-          style={{ left: u(201), top: u(2333), width: u(150) }}
+          style={{ left: u(201), top: u(2323), width: u(150) }}
         >
           Pulkit Khandelwal
         </p>
 
         <div
           className="font-cormorant text-taupe absolute text-center text-[length:calc(32*var(--u))] leading-none"
-          style={{ left: u(165), top: u(2391), width: u(50) }}
+          style={{ left: u(165), top: u(2381), width: u(50) }}
           aria-hidden
         >
           &gt;
@@ -349,13 +329,13 @@ function NeemranaMobile() {
         <Link
           href="/work/ranjits-svaasa"
           className="font-cormorant text-taupe absolute block text-center text-[length:calc(40*var(--u))] leading-[calc(44*var(--u))] tracking-[-0.06em]"
-          style={{ left: 0, top: u(2462), width: u(390) }}
+          style={{ left: 0, top: u(2452), width: u(390) }}
         >
           Next Project
         </Link>
         <p
           className="font-helvetica-regular text-sage absolute text-center text-[length:calc(11*var(--u))] leading-[calc(13*var(--u))] tracking-[0.02em] uppercase"
-          style={{ left: 0, top: u(2520), width: u(390) }}
+          style={{ left: 0, top: u(2510), width: u(390) }}
         >
           Ranjit&rsquo;s Svaasa
         </p>
@@ -367,8 +347,8 @@ function NeemranaMobile() {
 function NeemranaDesktop() {
   return (
     <div className="@container relative mx-auto w-full max-w-[1920px] overflow-hidden bg-[#fdfbf4] [--u:calc(100cqw/1920)]">
-      {/* Canvas height ends at the "Ranjit's Svaasa" label (y4915) plus breathing room. */}
-      <div className="relative h-[calc(5150*var(--u))] w-full">
+      {/* Canvas height ends at the "Ranjit's Svaasa" label (y4845) plus breathing room. */}
+      <div className="relative h-[calc(5080*var(--u))] w-full">
         {/* ============ HERO ============ */}
         <CroppedPic
           src="hero.png"
@@ -403,7 +383,7 @@ function NeemranaDesktop() {
           Fort-Palace
         </h1>
         <div
-          className="font-helvetica-regular absolute text-[length:calc(28*var(--u))] leading-[0.9976] tracking-[calc(0.56*var(--u))] text-[#7d7062] uppercase opacity-80"
+          className="font-helvetica-regular absolute text-[length:calc(28*var(--u))] leading-[calc(32*var(--u))] tracking-[calc(0.56*var(--u))] text-[#7d7062] uppercase opacity-80"
           style={{ left: u(109), top: u(1436), width: u(523) }}
         >
           <p>Brand Film</p>
@@ -502,8 +482,8 @@ function NeemranaDesktop() {
 
         {/* ============ FEATURES ============ */}
         <h2
-          className="font-cormorant absolute text-[length:calc(64*var(--u))] leading-[calc(64*var(--u))] tracking-[calc(-3.84*var(--u))] text-[#7d7062]"
-          style={{ left: u(109), top: u(4218), width: u(1088) }}
+          className="font-cormorant absolute text-[length:calc(97*var(--u))] leading-[calc(76*var(--u))] tracking-[calc(-5.82*var(--u))] text-[#7d7062]"
+          style={{ left: u(109), top: u(4200), width: u(1088) }}
         >
           Features
         </h2>
@@ -512,7 +492,7 @@ function NeemranaDesktop() {
           alt="Read the Neemrana feature in Architectural Digest"
           href="https://www.architecturaldigest.in/story/tijara-fort-palace-in-rajasthan-has-a-newly-launched-suite-inspired-by-cannons/"
           left={109}
-          top={4389}
+          top={4319}
           width={116}
           height={75}
           scale={0.7}
@@ -522,7 +502,7 @@ function NeemranaDesktop() {
           alt="Read the Neemrana feature in Condé Nast Traveller"
           href="https://www.cntraveller.in/story/10-best-hotels-for-a-weekend-getaway-from-delhi/"
           left={313}
-          top={4395}
+          top={4325}
           width={193}
           height={69}
           scale={0.7}
@@ -532,7 +512,7 @@ function NeemranaDesktop() {
           alt="Read the Neemrana feature in Outlook Traveller"
           href="https://www.outlooktraveller.com/stay/head-north-with-neemrana"
           left={571}
-          top={4396}
+          top={4326}
           width={269}
           height={68}
           scale={0.7}
@@ -542,7 +522,7 @@ function NeemranaDesktop() {
           alt="Read the Neemrana feature in Forbes India"
           href="https://www.forbesindia.com/amp/article/lifes/deserts-paradox-when-water-built-an-empire/95084/1"
           left={882}
-          top={4396}
+          top={4326}
           width={269}
           height={68}
           scale={0.7}
@@ -550,20 +530,20 @@ function NeemranaDesktop() {
 
         {/* ============ TEAM ============ */}
         <h2
-          className="font-cormorant absolute text-[length:calc(64*var(--u))] leading-[calc(64*var(--u))] tracking-[calc(-3.84*var(--u))] text-[#7d7062]"
-          style={{ left: u(109), top: u(4577), width: u(1088) }}
+          className="font-cormorant absolute text-[length:calc(97*var(--u))] leading-[calc(76*var(--u))] tracking-[calc(-5.82*var(--u))] text-[#7d7062]"
+          style={{ left: u(109), top: u(4495), width: u(1088) }}
         >
           Team
         </h2>
         <p
           className="font-helvetica absolute text-[length:calc(20*var(--u))] leading-[normal] font-bold tracking-[calc(0.4*var(--u))] text-[#9b9484]"
-          style={{ left: u(965), top: u(4634), width: u(400) }}
+          style={{ left: u(965), top: u(4564), width: u(400) }}
         >
           POST PRODUCTION
         </p>
         <p
           className="font-helvetica-regular absolute text-[length:calc(20*var(--u))] leading-[normal] tracking-[calc(0.4*var(--u))] text-[#9b9484] uppercase"
-          style={{ left: u(1452), top: u(4634), width: u(260) }}
+          style={{ left: u(1452), top: u(4564), width: u(260) }}
         >
           Pulkit Khandelwal
         </p>
@@ -571,7 +551,7 @@ function NeemranaDesktop() {
         {/* ============ NEXT PROJECT ============ */}
         <div
           className="font-cormorant absolute text-center text-[length:calc(80*var(--u))] leading-none font-bold text-[#7d7062]"
-          style={{ left: u(905), top: u(4723), width: u(110) }}
+          style={{ left: u(905), top: u(4653), width: u(110) }}
           aria-hidden
         >
           &gt;
@@ -579,13 +559,13 @@ function NeemranaDesktop() {
         <Link
           href="/work/ranjits-svaasa"
           className="font-cormorant absolute block text-center text-[length:calc(80*var(--u))] leading-[calc(76*var(--u))] tracking-[calc(-4.8*var(--u))] text-[#7d7062]"
-          style={{ left: u(654), top: u(4811), width: u(612) }}
+          style={{ left: u(654), top: u(4741), width: u(612) }}
         >
           Next Project
         </Link>
         <p
           className="font-helvetica-regular absolute text-center text-[length:calc(20*var(--u))] leading-[normal] tracking-[calc(0.4*var(--u))] text-[#9b9484] uppercase"
-          style={{ left: u(810), top: u(4915), width: u(300) }}
+          style={{ left: u(810), top: u(4845), width: u(300) }}
         >
           Ranjit&rsquo;s Svaasa
         </p>

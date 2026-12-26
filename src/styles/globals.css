@@ -25,6 +25,33 @@
 }
 
 /*
+  Indic script fallbacks (Noto Sans, OFL). Helvetica and Cormorant have no
+  Devanagari / Bengali / Gurmukhi glyphs, and some browsers showed empty
+  boxes ("????") for the hero captions and the Punjabi lines. The unicode-range
+  keeps each file from loading unless a page actually uses that script.
+*/
+@font-face {
+  font-family: "Noto Sans Devanagari AJC";
+  src: url("../../public/fonts/NotoSansDevanagari.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20B9, U+25CC, U+A830-A839, U+A8E0-A8FF;
+}
+@font-face {
+  font-family: "Noto Sans Bengali AJC";
+  src: url("../../public/fonts/NotoSansBengali.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+0980-09FE, U+200C-200D, U+20B9, U+25CC;
+}
+@font-face {
+  font-family: "Noto Sans Gurmukhi AJC";
+  src: url("../../public/fonts/NotoSansGurmukhi.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+0A01-0A76, U+200C-200D, U+20B9, U+25CC, U+262C;
+}
+/*
   AJC design tokens — Tailwind v4 CSS-first theme.
   Matches the official "AJC Website Design Materials" system:
     Colours  #FDFBF4 (cream), #7D7062 (taupe-brown), #9B9484 (sage-grey)
@@ -65,16 +92,24 @@
 
   /* ---- Typography ----
      Heading & sub-heading: Cormorant Garamond. Body: Helvetica. */
-  --font-cormorant: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --font-helvetica: "Helvetica Neue AJC", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-cormorant:
+    "Cormorant Garamond", "Noto Sans Devanagari AJC", "Noto Sans Bengali AJC",
+    "Noto Sans Gurmukhi AJC", Georgia, "Times New Roman", serif;
+  --font-helvetica:
+    "Helvetica Neue AJC", "Helvetica Neue", Helvetica, Arial, "Noto Sans Devanagari AJC",
+    "Noto Sans Bengali AJC", "Noto Sans Gurmukhi AJC", sans-serif;
   /* Regular-weight body. "Helvetica Neue AJC" only ships a 700 face, so the
      browser uses it for normal weight too; this stack skips it to get true
      regular Helvetica (bold text still uses `font-helvetica font-bold`). */
-  --font-helvetica-regular: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-helvetica-regular:
+    "Helvetica Neue", Helvetica, Arial, "Noto Sans Devanagari AJC", "Noto Sans Bengali AJC",
+    "Noto Sans Gurmukhi AJC", sans-serif;
   /* Leads with plain Helvetica so glyph widths match the pixel-faithful canvas
      layouts (About / Hospitality). "Helvetica Neue" sets lines ~1.5% wider,
      which would shift the design's pinned line breaks. */
-  --font-helvetica-ui: Helvetica, "Helvetica Neue", Arial, sans-serif;
+  --font-helvetica-ui:
+    Helvetica, "Helvetica Neue", Arial, "Noto Sans Devanagari AJC", "Noto Sans Bengali AJC",
+    "Noto Sans Gurmukhi AJC", sans-serif;
   /* Page-wide default font used by Tailwind's preflight. */
   --default-font-family: var(--font-helvetica);
 
@@ -123,6 +158,17 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-helvetica);
+    /* Client review: text should not be copyable, and a long press on a phone
+       should not offer to save a photo. */
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  input,
+  textarea {
+    -webkit-user-select: text;
+    user-select: text;
   }
 
   h1,
