@@ -119,7 +119,7 @@ function FooterColumn({
 }) {
   return (
     <div className={cn("mt-[calc(27*var(--u))] flex first:mt-0 md:mt-0 md:flex-col", className)}>
-      <h2 className="font-helvetica w-[calc(156*var(--u))] shrink-0 text-[length:calc(12*var(--u))] leading-[calc(25*var(--u))] font-bold tracking-[0.02em] md:w-auto md:text-[length:clamp(0.875rem,1.0417vw,20px)] md:leading-[clamp(1.9rem,2.1354vw,41px)]">
+      <h2 className="font-helvetica w-[calc(156*var(--u))] shrink-0 text-[length:calc(12*var(--u))] leading-[calc(25*var(--u))] tracking-[0.02em] md:w-auto md:text-[length:clamp(0.875rem,1.0417vw,20px)] md:leading-[clamp(1.9rem,2.1354vw,41px)]">
         {title}
       </h2>
       <div className="md:mt-[clamp(0.5rem,0.7292vw,14px)] md:flex md:flex-1 md:flex-col md:justify-between">
@@ -175,17 +175,6 @@ function Inquire({ bar = false, className }: { bar?: boolean; className?: string
 
   return (
     <div className={cn("font-helvetica-regular font-normal", className)}>
-      <p
-        className={cn(
-          "tracking-[0.02em] normal-case",
-          bar
-            ? "mx-auto w-[calc(270*var(--u))] pb-[calc(32*var(--u))] text-center text-[length:calc(12*var(--u))] leading-[calc(18*var(--u))]"
-            : "mb-6 max-w-[clamp(13rem,15.625vw,300px)] text-[length:clamp(0.8125rem,0.8854vw,17px)] leading-[1.5]",
-        )}
-      >
-        If you’re shaping a brand, a room, or a body of work with real weight behind it, write to
-        us.
-      </p>
       <div ref={rootRef} className={cn("relative", !bar && "w-fit")}>
         <button
           ref={buttonRef}

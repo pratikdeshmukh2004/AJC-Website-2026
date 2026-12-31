@@ -22,7 +22,7 @@ export function ProjectLink({ slug, children }: { slug?: string; children: React
     <span className="group relative inline-block cursor-default">
       <span className="md:group-hover:invisible">{children}</span>
       <span className="ml-[1em] text-[0.8em] opacity-60 md:hidden">Coming Soon</span>
-      <span aria-hidden className="absolute inset-0 hidden italic md:group-hover:block">
+      <span aria-hidden className="absolute inset-0 font-helvetica-ui hidden italic md:group-hover:block">
         Coming Soon
       </span>
     </span>

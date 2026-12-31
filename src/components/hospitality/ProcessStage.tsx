@@ -34,7 +34,7 @@ export function ProcessStage({ title, children, lines, geometry: g }: ProcessSta
   const [open, setOpen] = useState(false);
   const bodyId = useId();
   return (
-    <div className="xl:absolute xl:top-(--y) xl:left-(--x) xl:m-0" style={at(g.x, g.y)}>
+    <div className="xl:absolute mt-5 xl:top-(--y) xl:left-(--x) xl:m-0" style={at(g.x, g.y)}>
       <h3 className="font-cormorant text-taupe text-[1.625rem] leading-[1.2] font-normal tracking-[-0.06em] md:text-[2rem] xl:text-[length:calc(50*var(--u))] xl:leading-[calc(66*var(--u))] xl:whitespace-nowrap">
         {title}
       </h3>

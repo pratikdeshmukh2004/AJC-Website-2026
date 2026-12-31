@@ -29,42 +29,6 @@ type Zoom = (photo: Photo) => void;
 // Same order as the client's Drive folder: 3.1 to 3.5, then the typed card with Leh.
 const SLIDES = [
   {
-    key: "birthday",
-    width: 420,
-    phone: 250,
-    body: (zoom: Zoom) => (
-      <ZoomablePhoto
-        src={birthday}
-        alt="A family at a birthday under a Happy Birthday banner: a woman, a man and three children on a bed, in black and white."
-        zoom={zoom}
-      />
-    ),
-  },
-  {
-    key: "mountain",
-    width: 297,
-    phone: 217,
-    body: (zoom: Zoom) => (
-      <ZoomablePhoto
-        src={mountain}
-        alt="Snow on a mountain ridge under heavy clouds, in black and white."
-        zoom={zoom}
-      />
-    ),
-  },
-  {
-    key: "child",
-    width: 420,
-    phone: 250,
-    body: (zoom: Zoom) => (
-      <ZoomablePhoto
-        src={child}
-        alt="A small child in a white dress on a clear inflatable chair, in black and white."
-        zoom={zoom}
-      />
-    ),
-  },
-  {
     key: "typewriter",
     width: 389,
     phone: 250,
@@ -77,13 +41,13 @@ const SLIDES = [
     ),
   },
   {
-    key: "forest",
-    width: 420,
-    phone: 250,
+    key: "mountain",
+    width: 297,
+    phone: 217,
     body: (zoom: Zoom) => (
       <ZoomablePhoto
-        src={forest}
-        alt="A woman seen from behind among pine trees, with misty mountains beyond, in black and white."
+        src={mountain}
+        alt="Snow on a mountain ridge under heavy clouds, in black and white."
         zoom={zoom}
       />
     ),
@@ -107,6 +71,47 @@ const SLIDES = [
       </div>
     ),
   },
+
+  {
+    key: "child",
+    width: 420,
+    phone: 250,
+    body: (zoom: Zoom) => (
+      <ZoomablePhoto
+        src={child}
+        alt="A small child in a white dress on a clear inflatable chair, in black and white."
+        zoom={zoom}
+      />
+    ),
+  },
+
+
+
+  {
+    key: "forest",
+    width: 420,
+    phone: 250,
+    body: (zoom: Zoom) => (
+      <ZoomablePhoto
+        src={forest}
+        alt="A woman seen from behind among pine trees, with misty mountains beyond, in black and white."
+        zoom={zoom}
+      />
+    ),
+  },
+  {
+    key: "birthday",
+    width: 420,
+    phone: 250,
+    body: (zoom: Zoom) => (
+      <ZoomablePhoto
+        src={birthday}
+        alt="A family at a birthday under a Happy Birthday banner: a woman, a man and three children on a bed, in black and white."
+        zoom={zoom}
+      />
+    ),
+  },
+
 ];
 
 /**

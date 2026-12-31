@@ -263,8 +263,7 @@ function HospitalityDesktop() {
                 more: { dx: 7, gap: 19 },
               }}
             >
-              <p>We do not believe in designing luxury from a distance.</p>
-              <p>
+              <p>We do not believe in designing luxury from a distance.
                 To truly know a hotel, we live inside its world. Staying on shared land with your
                 team and community lets us discover the small details that go on to shape an
                 irreplaceable hotel, and where the true guest experience begins.

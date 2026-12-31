@@ -8,6 +8,7 @@ import { cn, fig, u } from "@/lib/utils";
 export type Stage = {
   image: StaticImageData;
   content: ReactNode;
+  gap: number;
   mobile: { x: number; w: number };
   /** Share of the image's height that hangs below the box's base (the key). */
   overhang?: number;
@@ -210,7 +211,7 @@ export function StagedPanelMobile({ stages }: { stages: Stage[] }) {
               priority={i === 0}
               className={cn(
                 "ease-editorial col-start-1 row-start-1 h-auto max-w-none transition-opacity duration-700",
-                i === stage ? "opacity-100" : "opacity-0",
+                i === stage ? "opacity-100" : "opacity-0", "mb-"+s.gap
               )}
               style={{
                 width: u(s.mobile.w),

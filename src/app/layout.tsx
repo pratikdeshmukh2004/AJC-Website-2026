@@ -49,7 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang={siteConfig.locale} data-scroll-behavior="smooth">
       <body className="min-h-screen">
         <RouteTransitionListener />
-        <MediaGuard />
+        {/* <MediaGuard /> */}
         {/* On every page, Home included (it waits for the landing gate). */}
         <SiteHeader />
         {children}

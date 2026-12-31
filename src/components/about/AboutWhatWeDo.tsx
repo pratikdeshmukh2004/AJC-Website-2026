@@ -113,7 +113,7 @@ export function AboutWhatWeDo({ mobile = false }: { mobile?: boolean }) {
         style={
           mobile
             ? { left: u(49), top: u(2596), width: u(245) }
-            : { left: u(1195), top: u(1211), width: u(523), height: u(322) }
+            : { left: u(1195), top: u(1211), width: u(460), height: u(322) }
         }
       >
         {active === 0 && (

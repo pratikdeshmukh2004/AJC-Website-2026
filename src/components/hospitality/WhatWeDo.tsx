@@ -23,7 +23,7 @@ const STAGES: Stage[] = [
   {
     label: "Overview",
     description:
-      "We partner with founders and creative directors of small luxury hotels for their pre-opening, launch, and re-brand cycles.",
+      "We partner with founders and creative directors of small luxury hotels for their launch, pre-opening, and re-brand cycles.",
     detail:
       "As specialists, we step into the window after construction finishes and before doors open: defining the core narrative, visual and digital identity, guest journey, and global perception to protect coherence and long-term asset value.",
     services: [],
@@ -44,7 +44,7 @@ const STAGES: Stage[] = [
     alt: "A lone tree in a misty landscape",
   },
   {
-    label: "Guest Journey Design",
+    label: "Guest Journey",
     description:
       "Informed by our lived-in residencies, we shape the rituals, pacing, and quiet details that turn a stay into an experience of return.",
     services: ["Arrival to Departure Journey", "Signature Experiences Design", "F&B Curation"],

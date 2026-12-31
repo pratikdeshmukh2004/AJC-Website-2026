@@ -81,7 +81,7 @@ function CardText({ project }: { project: Project }) {
       <h2 className="font-cormorant max-md:text-taupe md:text-ink leading-none tracking-[-0.06em] max-md:text-[length:calc(30*var(--u))] md:text-[clamp(2rem,4.1667vw,80px)] md:leading-[0.8125]">
         {project.title}
       </h2>
-      <p className="font-cormorant md:text-ink-soft leading-none max-md:mt-[calc(15*var(--u))] max-md:ml-[calc(5*var(--u))] max-md:w-[calc(256*var(--u))] max-md:text-[length:calc(12*var(--u))] max-md:text-[#9b9484] md:text-[clamp(0.875rem,1.5625vw,30px)] md:tracking-[-0.06em]">
+      <p className="font-cormorant md:text-[#8B7F73] leading-none max-md:mt-[calc(15*var(--u))] max-md:ml-[calc(5*var(--u))] max-md:w-[calc(256*var(--u))] max-md:text-[length:calc(12*var(--u))] max-md:text-[#8B7F73] md:text-[clamp(0.875rem,1.5625vw,30px)] md:tracking-[-0.06em]">
         {project.description}
       </p>
     </div>

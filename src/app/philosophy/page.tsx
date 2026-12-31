@@ -33,6 +33,7 @@ const STAGES: Stage[] = [
   {
     image: boxClosed,
     mobile: { x: 101, w: 190 },
+    gap: 5,
     content: (
       <div>
         <h2
@@ -62,6 +63,7 @@ const STAGES: Stage[] = [
     image: boxKey,
     // The key hangs below the box: 333 of the image's 786px.
     overhang: 333 / 786,
+    gap: 5,
     mobile: { x: 97, w: 193 },
     content: (
       <div
@@ -74,20 +76,27 @@ const STAGES: Stage[] = [
         }}
       >
         <p>
-          When I was younger, my grandmother passed away and left me a steel box that once held her
-          life’s pieces in it. It came to me long after she was gone, too late to ask her why it was
-          meant for me.
+          When I was younger, my grandmother left <br/>
+          me a steel box that once held her life’s pieces <br/>
+          in it. It came to me long after she was gone, <br/>
+          too late to ask her why it was meant for me.
+
         </p>
         <p>
-          So I did what I could with it. I put my letters inside. Then my coins, my collectibles,
-          the small antiques I picked up along the way. Soon, it became a box of memory; her life’s
-          pieces, resting beside mine.
+          So I did what I could with it. I put my letters
+inside. Then my coins, my collectibles, the 
+small antiques I picked up along the way. 
+Soon, it became a box of memory; her life’s 
+pieces, resting beside mine.
+
         </p>
       </div>
+      
     ),
   },
   {
     image: boxOpen,
+    gap: 3,
     mobile: { x: 97, w: 193 },
     content: (
       <div
@@ -100,22 +109,25 @@ const STAGES: Stage[] = [
         }}
       >
         <p>
-          I believe every person carries a steel box within them. As they set out to build their
-          life’s work, it opens, and everything inside it.. overflows.
+          I believe every person carries a steel box 
+within them. As they set out to build their
+life’s work, it opens, and everything from
+inside it overflows.
+
+
         </p>
         <p>
-          When they choose to hand it to someone who unpacks it and holds the pieces gently
-          together, that is where partnership begins.
-        </p>
-        <p>
-          <strong className="font-helvetica font-bold">That box</strong> is our entry into your
-          world.
+          When they choose to hand it to someone
+who unpacks it and holds the pieces gently 
+together, that is where partnership begins.
+That box is our entry into your world.
         </p>
       </div>
     ),
   },
   {
     image: boxOverflowing,
+    gap: 3,
     mobile: { x: 54, w: 243 },
     content: (
       <div
@@ -128,17 +140,20 @@ const STAGES: Stage[] = [
         }}
       >
         <p>
-          AJC is all of us— <br />
-          our team, their souls, <br />
-          their deeply intentional eyes.
+          AJC is all of us— our team, their souls,
+their deeply intentional eyes.
+
         </p>
         <p>
-          Our driving force is to create what doesn’t yet <br />
-          exist, and to tell stories that outlive all of us.
+          Our driving force is to create what
+doesn't yet exist, and to tell stories
+that outlive all of us.
+
         </p>
         <p>
-          We give you a place to put your life’s pieces in, <br />
-          by slowing down enough to hear it.
+        We give you a place to put your life's pieces
+in, by slowing down enough to hear it.
+
         </p>
       </div>
     ),
@@ -213,8 +228,8 @@ function PhilosophyDesktop() {
             letterSpacing: "-0.01em",
           }}
         >
-          We are custodians of stories and kindness is our fabric. To work with us, you have to be
-          humane enough, for this is a very human process – to bare your soul, your life, and your
+          We are custodians of stories and kindness is our fabric.<br/>To work with us, you have to be
+          humane enough, for this<br/> is a very human process – to bare your soul, your life, and<br/> your
           land to us.
         </p>
 
@@ -310,14 +325,14 @@ function PhilosophyMobile() {
         {/* Final review: even out the space around the photos. The pinned panel
             above ends with about a quarter-screen of empty paper, so the photos
             are pulled up into it, and the gaps after them are opened a little. */}
-        <div style={{ marginTop: `calc(${u(58)} - 15svh)` }}>
+        <div style={{ marginTop: `calc(${u(100)} - 15svh)` }}>
           <PhotoCarousel mobile />
         </div>
         <p
           className="font-cormorant mx-auto text-center text-[#8b7f73]"
           style={{
             marginTop: u(48),
-            width: u(284),
+            width: u(253),
             fontSize: u(15),
             lineHeight: u(21),
             letterSpacing: "-0.01em",
@@ -330,7 +345,7 @@ function PhilosophyMobile() {
         <section
           aria-label="Write to us"
           className="relative w-full overflow-hidden"
-          style={{ marginTop: u(58), height: u(318) }}
+          style={{ marginTop: u(100), height: u(318) }}
         >
           <Image
             src={family}

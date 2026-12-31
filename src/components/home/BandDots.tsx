@@ -130,7 +130,7 @@ const HEADLINE_HIDE_AT = 0.01;
 
 // Autoplay cadence (final review): the first change comes after 1s, so visitors
 // see that the band moves, then every 2s.
-const FIRST_SLIDE_MS = 1000;
+const FIRST_SLIDE_MS = 2000;
 const AUTOPLAY_MS = 2000;
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;

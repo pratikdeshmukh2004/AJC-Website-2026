@@ -121,19 +121,8 @@ function AboutDesktop() {
         </div>
         {/* Left body — Helvetica 22 / 24 / +2%, 79%; Figma line breaks pinned with <br/> */}
         <p className="font-helvetica-regular absolute top-[calc(1985*var(--u))] left-[calc(239*var(--u))] w-[calc(430*var(--u))] text-[length:calc(22*var(--u))] leading-[calc(24*var(--u))] tracking-[0.02em] text-[#8b7f73] opacity-[0.79]">
-          It is where we believe luxury is nothing
-          <br />
-          but a life well lived. In this world, brand
-          <br />
-          equity works like a circular economy:
-          <br />
-          the same people who travel also book
-          <br />
-          hotels, they dine, they dress, and they
-          <br />
-          seek discretion across their living and
-          <br />
-          being.
+          It is where we believe luxury is a life<br/> well lived. In this world, it works like a circular economy: the same people who travel also book hotels, they dine, they dress, and they seek discretion across their living and being.
+
         </p>
         {/* Right body — Figma line breaks pinned with <br/> */}
         <p className="font-helvetica-regular absolute top-[calc(1990*var(--u))] left-[calc(768*var(--u))] w-[calc(420*var(--u))] text-[length:calc(22*var(--u))] leading-[calc(24*var(--u))] tracking-[0.02em] text-[#8b7f73] opacity-[0.79]">
@@ -201,8 +190,8 @@ function AboutDesktop() {
       >
         {/* Statement — Cormorant 47, centred (3918 − 3477 = 441) */}
         <div className="font-cormorant absolute top-[calc((3918-3477)*var(--u))] left-1/2 w-[calc(946*var(--u))] -translate-x-1/2 text-center text-[length:calc(47*var(--u))] leading-[calc(48*var(--u))] font-normal tracking-[-0.01em] text-[#8b7f73]">
-          <p>Our work is the crossover of the past</p>
-          <p>into the present. When done right, it belongs</p>
+          <p>Our work is the crossover of the past into</p>
+          <p>the present. When done right, it belongs</p>
           <p>back to the place where we started.</p>
         </div>
         {/* "ajc" wordmark — Helvetica 20 uppercase, centred, #887a6c */}
@@ -720,9 +709,9 @@ function AboutMobile() {
             className="font-cormorant absolute inset-x-0 text-center tracking-[-0.01em] text-[#8b7f73]"
             style={{ top: u(1995), fontSize: u(14), lineHeight: u(16) }}
           >
-            Our work is the crossover of the past
+            Our work is the crossover of the past into
             <br />
-            into the present. When done right, it belongs
+            the present. When done right, it belongs
             <br />
             back to the place where we started.
           </p>
